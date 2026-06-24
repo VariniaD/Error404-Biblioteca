@@ -1,0 +1,77 @@
+<header class="catalog-topbar">
+  <div class="catalog-shell">
+    <div class="catalog-topbar__left">
+      <a href="/" class="catalog-brand" data-brand-link>
+        <span class="material-symbols-outlined">account_balance</span>
+        <span>Biblioteca XYZ</span>
+      </a>
+
+      <nav class="catalog-topbar__nav">
+        <a href="/" class="catalog-topbar__link" data-inicio-link>Inicio</a>
+        <a href="/catalogo" class="catalog-topbar__link is-active">Catálogo</a>
+      </nav>
+    </div>
+
+    <div class="catalog-topbar__right">
+      <a href="/login" class="catalog-session-link" data-session-link>
+        Iniciar sesión
+      </a>
+
+      <a
+        href="/registro"
+        class="catalog-session-link catalog-session-link--secondary"
+        data-register-link
+      >
+        Crear cuenta
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { buildPublicNavigationState } from "../../lib/navigation.js";
+
+const state = buildPublicNavigationState({
+  currentPath: window.location.pathname,
+});
+
+const brandLink = document.querySelector(
+  "[data-brand-link]",
+) as HTMLAnchorElement | null;
+
+const inicioLink = document.querySelector(
+  "[data-inicio-link]",
+) as HTMLAnchorElement | null;
+
+const sessionLink = document.querySelector(
+  "[data-session-link]",
+) as HTMLAnchorElement | null;
+
+const registerLink = document.querySelector(
+  "[data-register-link]",
+) as HTMLAnchorElement | null;
+
+if (brandLink) {
+  brandLink.href = state.brandHref;
+}
+
+if (inicioLink) {
+  inicioLink.href = state.homeAction.href;
+  inicioLink.textContent = state.homeAction.label;
+}
+
+if (sessionLink) {
+  sessionLink.href = state.authAction.href;
+  sessionLink.textContent = state.authAction.label;
+}
+
+if (registerLink) {
+  if (state.registerAction) {
+    registerLink.href = state.registerAction.href;
+    registerLink.textContent = state.registerAction.label;
+    registerLink.style.display = "";
+  } else {
+    registerLink.style.display = "none";
+  }
+}
+</script>

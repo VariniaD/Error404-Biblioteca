@@ -1,0 +1,48 @@
+<form class="login-card__form" action="#" method="post" novalidate>
+  <div class="login-field">
+    <label for="uid">Correo electrónico</label>
+    <div class="login-input-wrap">
+      <span class="material-symbols-outlined login-input-icon">badge</span>
+      <input
+        id="uid"
+        name="uid"
+        type="text"
+        placeholder="Correo electrónico"
+        autocomplete="username"
+      />
+    </div>
+    <small class="field-error" data-field-error="uid"></small>
+  </div>
+
+  <div class="login-field">
+    <div class="login-field__header">
+      <label for="password">Password</label>
+    </div>
+
+    <div class="login-input-wrap">
+      <span class="material-symbols-outlined login-input-icon">lock</span>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Contraseña"
+        autocomplete="current-password"
+      />
+    </div>
+    <small class="field-error" data-field-error="password"></small>
+  </div>
+
+  <div class="login-options">
+    <label class="login-checkbox">
+      <input type="checkbox" />
+      <span>Recordar mi sesión</span>
+    </label>
+
+    <a href="#" class="login-link">Forgot Password?</a>
+  </div>
+
+  <button type="submit" class="login-submit">
+    <span>Sign In</span>
+    <span class="material-symbols-outlined">arrow_forward</span>
+  </button>
+</form>

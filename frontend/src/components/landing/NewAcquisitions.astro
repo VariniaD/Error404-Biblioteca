@@ -1,0 +1,69 @@
+---
+import {
+  LANDING_MESSAGES,
+  loadLatestAcquisitionsFromApi,
+  hasAcquisitions,
+} from "../../lib/landing.js";
+
+const acquisitionsResult = await loadLatestAcquisitionsFromApi({
+  limit: 4,
+});
+
+const latestBooks = acquisitionsResult.books;
+---
+
+<section class="landing-section">
+  <div class="landing-container">
+    <div class="landing-section__header">
+      <div>
+        <span class="landing-kicker">Catálogo</span>
+        <h2 class="landing-section__title">Nuevas adquisiciones</h2>
+      </div>
+
+      <div class="landing-section__actions">
+        <a
+          href="/catalogo"
+          class="landing-icon-button"
+          aria-label="Ver catálogo"
+        >
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    {
+      hasAcquisitions(latestBooks) ? (
+        <div class="landing-books">
+          {latestBooks.map((book) => (
+            <a
+              href={book.detailHref}
+              class="landing-book-card landing-book-card--link"
+            >
+              <div class="landing-book-card__image">
+                <img
+                  src={book.imagenUrl}
+                  alt={book.titulo}
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/e8e8ea/000666?text=Biblioteca+XYZ';"
+                />
+              </div>
+
+              <h3>{book.titulo}</h3>
+
+              <p>
+                {book.autor}, {book.anio}
+              </p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="landing-books-empty">
+          <p>
+            {acquisitionsResult.message || LANDING_MESSAGES.empty}
+          </p>
+
+          <a href="/catalogo">Ir al catálogo</a>
+        </div>
+      )
+    }
+  </div>
+</section>

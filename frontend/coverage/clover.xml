@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1778646847408" clover="3.2.0">
+  <project timestamp="1778646847408" name="All files">
+    <metrics statements="25" coveredstatements="25" conditionals="15" coveredconditionals="14" methods="6" coveredmethods="6" elements="46" coveredelements="45" complexity="0" loc="25" ncloc="25" packages="1" files="1" classes="1"/>
+    <file name="auth.js" path="D:\Documents\Universidad\2026\I-2026\Taller V\Biblioteca-error404-main\frontend\src\lib\auth.js">
+      <metrics statements="25" coveredstatements="25" conditionals="15" coveredconditionals="14" methods="6" coveredmethods="6"/>
+      <line num="1" count="1" type="stmt"/>
+      <line num="3" count="1" type="stmt"/>
+      <line num="5" count="1" type="stmt"/>
+      <line num="12" count="8" type="stmt"/>
+      <line num="13" count="8" type="stmt"/>
+      <line num="19" count="7" type="stmt"/>
+      <line num="21" count="7" type="cond" truecount="2" falsecount="0"/>
+      <line num="22" count="2" type="stmt"/>
+      <line num="28" count="5" type="stmt"/>
+      <line num="38" count="5" type="stmt"/>
+      <line num="40" count="5" type="stmt"/>
+      <line num="42" count="1" type="stmt"/>
+      <line num="50" count="11" type="stmt"/>
+      <line num="51" count="11" type="cond" truecount="2" falsecount="0"/>
+      <line num="52" count="7" type="stmt"/>
+      <line num="53" count="7" type="stmt"/>
+      <line num="55" count="2" type="stmt"/>
+      <line num="60" count="5" type="stmt"/>
+      <line num="61" count="5" type="cond" truecount="2" falsecount="0"/>
+      <line num="65" count="3" type="stmt"/>
+      <line num="66" count="3" type="stmt"/>
+      <line num="72" count="3" type="stmt"/>
+      <line num="77" count="3" type="stmt"/>
+      <line num="81" count="1" type="stmt"/>
+      <line num="85" count="3" type="stmt"/>
+    </file>
+  </project>
+</coverage>

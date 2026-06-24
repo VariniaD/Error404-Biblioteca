@@ -1,0 +1,889 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import RoleGuard from "../../components/auth/RoleGuard.astro";
+import "../../styles/student-dashboard.css";
+---
+
+<MainLayout title="Mi Biblioteca | Biblioteca Error404">
+  <RoleGuard allowedRoles={["estudiante"]} />
+
+  <div class="student-dashboard">
+    <aside class="student-sidebar">
+      <div class="student-sidebar__brand">
+        <span class="student-sidebar__title">Library Portal</span>
+        <span class="student-sidebar__subtitle">Academic Curator</span>
+      </div>
+
+      <nav class="student-sidebar__nav">
+        <a
+          href="/estudiante/dashboard"
+          class="student-sidebar__link is-active"
+          data-nav-link="inicio"
+        >
+          <span class="material-symbols-outlined">book_2</span>
+          <span>Mi Biblioteca</span>
+        </a>
+        <a href="/catalogo" class="student-sidebar__link">
+          <span class="material-symbols-outlined">search</span>
+          <span>Catálogo</span>
+        </a>
+        <button
+          class="student-sidebar__link student-sidebar__button"
+          data-nav-btn="prestamos"
+        >
+          <span class="material-symbols-outlined">inventory</span>
+          <span>Mis Préstamos</span>
+        </button>
+        <button
+          class="student-sidebar__link student-sidebar__button"
+          data-nav-btn="reservas"
+        >
+          <span class="material-symbols-outlined">assignment_return</span>
+          <span>Reservas</span>
+        </button>
+        <button
+          class="student-sidebar__link student-sidebar__button"
+          data-nav-btn="historial"
+        >
+          <span class="material-symbols-outlined">analytics</span>
+          <span>Historial</span>
+        </button>
+      </nav>
+
+      <div class="student-sidebar__footer">
+        <button
+          type="button"
+          class="student-sidebar__link student-sidebar__button"
+          data-logout-button
+        >
+          <span class="material-symbols-outlined">logout</span>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <header class="student-topbar">
+      <div class="student-topbar__nav">
+        <a href="/catalogo" class="student-topbar__link">Catálogo</a>
+        <button
+          class="student-topbar__link student-topbar__btn"
+          data-nav-btn="reservas">Reservas</button
+        >
+        <button
+          class="student-topbar__link student-topbar__btn"
+          data-nav-btn="historial">Historial</button
+        >
+      </div>
+      <div class="student-topbar__user">
+        <button
+          type="button"
+          class="student-topbar__icon-button"
+          data-nav-btn="notificaciones"
+          title="Notificaciones"
+        >
+          <span class="material-symbols-outlined">notifications</span>
+          <span class="notif-badge" id="notif-count" style="display:none;"
+            >0</span
+          >
+        </button>
+        <div class="student-topbar__profile">
+          <span data-session-name>Estudiante</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="student-main">
+      <div class="student-shell">
+        <section class="student-page is-active" id="page-inicio">
+          <section class="student-hero">
+            <h1>Hola, <span data-session-first-name>Estudiante</span>.</h1>
+            <p>Explora el catálogo académico de la Universidad XYZ.</p>
+            <form class="student-search-form" action="/catalogo" method="get">
+              <span class="material-symbols-outlined">search</span>
+              <input
+                type="text"
+                name="q"
+                placeholder="Busca por título, autor o ISBN"
+              />
+              <button type="submit">Buscar</button>
+            </form>
+          </section>
+
+          <section class="student-grid">
+            <div>
+              <div class="section-head">
+                <h2>Mis Préstamos Activos</h2>
+                <button class="section-link" data-nav-btn="prestamos"
+                  >Ver todos</button
+                >
+              </div>
+              <div class="loan-list" id="home-loans">
+                <div class="student-loading">Cargando préstamos...</div>
+              </div>
+            </div>
+
+            <section class="student-panel">
+              <h2>Mis Reservas</h2>
+              <div class="student-panel__content">
+                <div class="reservation-list" id="home-reservas">
+                  <div class="student-loading">Cargando reservas...</div>
+                </div>
+                <button class="student-panel__button" data-nav-btn="reservas"
+                  >Gestionar reservas</button
+                >
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <section class="student-page" id="page-prestamos">
+          <div class="section-head" style="margin-bottom:1.5rem;">
+            <h2>Todos mis Préstamos</h2>
+          </div>
+          <div class="student-table-wrap">
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th>Libro</th><th>Ejemplar</th><th>Inicio</th><th
+                    >Vencimiento</th
+                  ><th>Estado</th><th>Renov.</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-mis-prestamos">
+                <tr><td colspan="7" class="student-loading">Cargando...</td></tr
+                >
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="student-page" id="page-reservas">
+          <div class="section-head" style="margin-bottom:1.5rem;">
+            <h2>Mis Reservas</h2>
+          </div>
+          <div class="student-table-wrap">
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th>Libro</th><th>Estado</th><th>Fecha reserva</th><th
+                    >Expiración</th
+                  ><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-mis-reservas">
+                <tr><td colspan="5" class="student-loading">Cargando...</td></tr
+                >
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="student-page" id="page-historial">
+          <div class="section-head" style="margin-bottom:1.5rem;">
+            <h2>Historial de Préstamos</h2>
+          </div>
+          <div class="student-table-wrap">
+            <table class="student-table">
+              <thead>
+                <tr>
+                  <th>Libro</th><th>Ejemplar</th><th>Inicio</th><th
+                    >Devolución</th
+                  ><th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-historial">
+                <tr><td colspan="5" class="student-loading">Cargando...</td></tr
+                >
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="student-page" id="page-notificaciones">
+          <div class="section-head" style="margin-bottom:1.5rem;">
+            <h2>Notificaciones</h2>
+          </div>
+          <div id="notif-list" class="notif-list">
+            <div class="student-loading">Cargando notificaciones...</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <a href="/catalogo" class="student-fab" aria-label="Explorar catálogo">
+      <span class="material-symbols-outlined">add</span>
+    </a>
+  </div>
+</MainLayout>
+
+<script>
+  import { getSession, clearSession, apiFetch } from "../../lib/auth.js";
+
+  import {
+    loadStudentReservations,
+    cancelStudentReservation,
+    buildHomeReservationItems,
+    canCancelReservation,
+    getReservationStatusLabel,
+  } from "../../lib/studentReservations.js";
+
+  import {
+    loadStudentLoans,
+    buildHomeLoanItems,
+    getActiveLoans,
+    getHistoryLoans,
+    getLoanStatusLabel,
+    getRenewalsLabel,
+    isLoanDueSoon,
+  } from "../../lib/studentLoans.js";
+
+  const session = getSession();
+  const fullName = session?.name || "Estudiante";
+  const firstName = fullName.split(" ")[0];
+  const userId = session?.id;
+
+  document.querySelectorAll("[data-session-name]").forEach((el) => {
+    el.textContent = fullName;
+  });
+  document.querySelectorAll("[data-session-first-name]").forEach((el) => {
+    el.textContent = firstName;
+  });
+  document.querySelectorAll("[data-logout-button]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      clearSession();
+      window.location.href = "/login";
+    });
+  });
+
+  const pages = document.querySelectorAll(".student-page");
+  const sideLinks = document.querySelectorAll(
+    "[data-nav-link], [data-nav-btn]",
+  );
+
+  function showPage(id: string) {
+    pages.forEach((p) => p.classList.remove("is-active"));
+    document.getElementById(`page-${id}`)?.classList.add("is-active");
+    sideLinks.forEach((l) => l.classList.remove("is-active"));
+    const active = document.querySelector(
+      `[data-nav-link="${id}"], [data-nav-btn="${id}"]`,
+    );
+    if (active?.closest(".student-sidebar")) active.classList.add("is-active");
+
+    const loaders: Record<string, () => void> = {
+      inicio: loadHome,
+      prestamos: loadMisPrestamos,
+      reservas: loadMisReservas,
+      historial: loadHistorial,
+      notificaciones: loadNotificaciones,
+    };
+    loaders[id]?.();
+  }
+
+  document.querySelectorAll("[data-nav-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = (btn as HTMLElement).dataset.navBtn!;
+      showPage(target);
+    });
+  });
+
+  function esc(v: any) {
+    return v == null ? "—" : String(v);
+  }
+  function fdate(d: any) {
+    return d
+      ? new Date(d).toLocaleDateString("es-MX", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : "—";
+  }
+  function badgeClass(estado: string) {
+    const m: Record<string, string> = {
+      activo: "badge--green",
+      renovado: "badge--blue",
+      devuelto: "badge--gray",
+      vencido: "badge--red",
+      pendiente: "badge--yellow",
+      disponible: "badge--green",
+      completada: "badge--gray",
+      cancelada: "badge--red",
+    };
+    return m[estado] || "badge--gray";
+  }
+
+  function toast(msg: string, ok = true) {
+    const t = document.createElement("div");
+    t.className = `toast ${ok ? "toast--ok" : "toast--err"}`;
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+  /*
+  Guardamos las reservas del estudiante en memoria.
+
+  Así evitamos llamar al backend varias veces si ya cargamos los datos.
+*/
+  let studentReservationsData: any[] = [];
+
+  /*
+  Guardamos los préstamos del estudiante en memoria.
+
+  Esto evita repetir llamadas al backend desde varias secciones:
+  - Inicio
+  - Mis Préstamos
+  - Historial
+  - Notificaciones
+
+  studentLoansLoaded nos indica si ya se cargaron una vez.
+*/
+  let studentLoansData: any[] = [];
+  let studentLoansLoaded = false;
+
+  let homeLoaded = false;
+
+  /*
+  Carga préstamos una sola vez y los guarda en memoria.
+
+  Si force = true, vuelve a consultar al backend.
+
+  Esta función usa loadStudentLoans() desde studentLoans.js,
+  que ya fue probado con Jest.
+*/
+  async function getStudentLoans(force = false) {
+    if (studentLoansLoaded && !force) {
+      return {
+        ok: true,
+        message: "Préstamos cargados correctamente.",
+        loans: studentLoansData,
+      };
+    }
+
+    const result = await loadStudentLoans(userId);
+
+    if (result.ok) {
+      studentLoansData = result.loans;
+      studentLoansLoaded = true;
+    } else {
+      studentLoansData = [];
+      studentLoansLoaded = false;
+    }
+
+    return result;
+  }
+
+  async function loadHome() {
+    if (homeLoaded) return;
+    await Promise.all([loadHomeLoans(), loadHomeReservas()]);
+    homeLoaded = true;
+  }
+
+  /*
+  Carga los préstamos activos para la sección de inicio.
+
+  Antes esta función llamaba directamente al backend desde la vista.
+  Ahora usa studentLoans.js, donde ya tenemos la lógica probada con Jest.
+
+  Aquí solo nos encargamos de mostrar los datos en pantalla.
+*/
+  async function loadHomeLoans() {
+    const container = document.getElementById("home-loans");
+
+    if (!container) return;
+
+    const result = await getStudentLoans();
+
+    if (!result.ok) {
+      container.innerHTML =
+        '<p class="student-empty">Error al cargar préstamos.</p>';
+      return;
+    }
+
+    /*
+    buildHomeLoanItems prepara solo los datos necesarios para el inicio:
+    - título
+    - autor
+    - fecha de vencimiento
+    - estado
+    - si está próximo a vencer
+  */
+    const items = buildHomeLoanItems(studentLoansData, {
+      limit: 3,
+      thresholdDays: 3,
+    });
+
+    if (!items.length) {
+      container.innerHTML =
+        '<p class="student-empty">No tienes préstamos activos.</p>';
+      return;
+    }
+
+    container.innerHTML = items
+      .map(
+        (loan) => `
+        <article class="loan-card ${loan.dueSoon ? "is-urgent" : ""}">
+          <div class="loan-card__content">
+            <div>
+              <h3>${esc(loan.title)}</h3>
+              <p>${esc(loan.author)}</p>
+            </div>
+
+            <div class="loan-card__footer">
+              <div class="loan-card__due">
+                <span class="material-symbols-outlined">
+                  ${loan.dueSoon ? "schedule" : "event"}
+                </span>
+
+                <p>
+                  Devolución:
+                  <strong>${fdate(loan.dueDate)}</strong>
+                </p>
+              </div>
+
+              <div class="loan-card__actions">
+                ${
+                  loan.dueSoon
+                    ? '<span class="loan-card__tag">Próximo vencimiento</span>'
+                    : ""
+                }
+
+                <span class="badge ${badgeClass(loan.status)}">
+                  ${esc(loan.statusLabel)}
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `,
+      )
+      .join("");
+  }
+  /*
+  Carga las reservas activas para el inicio del estudiante.
+
+  Antes esta función llamaba directamente:
+  apiFetch(`/reservations/usuario/${userId}`)
+
+  Ahora usa loadStudentReservations(), que ya está probado con Jest.
+*/
+  async function loadHomeReservas() {
+    const container = document.getElementById("home-reservas")!;
+
+    const result = await loadStudentReservations(userId);
+
+    if (!result.ok) {
+      container.innerHTML =
+        '<p class="student-empty">Error al cargar reservas.</p>';
+      return;
+    }
+
+    studentReservationsData = result.reservations;
+
+    const items = buildHomeReservationItems(studentReservationsData);
+
+    if (!items.length) {
+      container.innerHTML =
+        '<p class="student-empty">No tienes reservas activas.</p>';
+      return;
+    }
+
+    container.innerHTML = items
+      .map(
+        (item) => `
+        <article class="reservation-item">
+          <h4>${esc(item.title)}</h4>
+          <p>${esc(item.author)}</p>
+
+          <div class="reservation-badge ${
+            item.tone === "ready" ? "is-ready" : "is-waiting"
+          }">
+            <span class="material-symbols-outlined">
+              ${item.tone === "ready" ? "check_circle" : "hourglass_top"}
+            </span>
+            <span>${esc(item.status)}</span>
+          </div>
+        </article>
+      `,
+      )
+      .join("");
+  }
+
+  loadHome();
+
+  let prestamosLoaded = false;
+
+  /*
+  Carga los préstamos activos del estudiante.
+
+  Antes esta función llamaba directamente al backend desde la vista.
+  Ahora reutiliza getStudentLoans(), que a su vez usa studentLoans.js.
+
+  Solo mostramos préstamos activos o renovados.
+*/
+  async function loadMisPrestamos() {
+    if (prestamosLoaded) return;
+
+    const tbody = document.getElementById("tbody-mis-prestamos");
+
+    if (!tbody) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="6" class="student-loading">Cargando préstamos...</td></tr>';
+
+    const result = await getStudentLoans();
+
+    if (!result.ok) {
+      tbody.innerHTML =
+        '<tr><td colspan="6" class="student-empty">Error al cargar préstamos.</td></tr>';
+      return;
+    }
+
+    /*
+    getActiveLoans() filtra solo:
+    - activo
+    - renovado
+  */
+    const activeLoans = getActiveLoans(studentLoansData);
+
+    renderMisPrestamos(activeLoans);
+
+    prestamosLoaded = true;
+  }
+
+  /*
+  Pinta la tabla de Mis Préstamos.
+
+  Esta función solo dibuja HTML.
+  No llama al backend directamente.
+*/
+  function renderMisPrestamos(loans: any[] = []) {
+    const tbody = document.getElementById("tbody-mis-prestamos");
+
+    if (!tbody) return;
+
+    const safeLoans = Array.isArray(loans) ? loans : [];
+
+    if (!safeLoans.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="6" class="student-empty">No tienes préstamos activos.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = safeLoans
+      .map(
+        (loan) => `
+        <tr>
+          <td>${esc(loan.ejemplar?.libro?.titulo)}</td>
+          <td>${esc(loan.ejemplar?.codigo)}</td>
+          <td>${fdate(loan.fecha_inicio)}</td>
+          <td>${fdate(loan.fecha_vencimiento)}</td>
+          <td>
+            <span class="badge ${badgeClass(loan.estado)}">
+              ${esc(getLoanStatusLabel(loan.estado))}
+            </span>
+          </td>
+          <td>${getRenewalsLabel(loan)}</td>
+        </tr>
+      `,
+      )
+      .join("");
+  }
+
+  let reservasLoaded = false;
+
+  /*
+  Carga todas las reservas del estudiante.
+
+  Esta función ahora usa studentReservations.js para:
+  - llamar al backend,
+  - normalizar reservas,
+  - manejar errores,
+  - aplicar reglas de cancelación.
+*/
+  async function loadMisReservas() {
+    if (reservasLoaded) return;
+
+    const tbody = document.getElementById("tbody-mis-reservas")!;
+
+    tbody.innerHTML =
+      '<tr><td colspan="5" class="student-loading">Cargando reservas...</td></tr>';
+
+    const result = await loadStudentReservations(userId);
+
+    if (!result.ok) {
+      tbody.innerHTML =
+        '<tr><td colspan="5" class="student-empty">Error al cargar reservas.</td></tr>';
+      return;
+    }
+
+    studentReservationsData = result.reservations;
+
+    renderMisReservas(studentReservationsData);
+
+    reservasLoaded = true;
+  }
+
+  /*
+  Pinta la tabla de reservas.
+
+  Esta función solo muestra datos.
+  No llama directamente al backend.
+*/
+  function renderMisReservas(reservas: any[] = []) {
+    const tbody = document.getElementById("tbody-mis-reservas")!;
+
+    const safeReservas = Array.isArray(reservas) ? reservas : [];
+
+    if (!safeReservas.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="5" class="student-empty">No tienes reservas.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = safeReservas
+      .map(
+        (reserva) => `
+        <tr>
+          <td>${esc(reserva.libro?.titulo)}</td>
+
+          <td>
+            <span class="badge ${badgeClass(reserva.estado)}">
+              ${esc(getReservationStatusLabel(reserva.estado))}
+            </span>
+          </td>
+
+          <td>${fdate(reserva.fecha_reserva)}</td>
+
+          <td>${fdate(reserva.fecha_expiracion)}</td>
+
+          <td>
+            ${
+              canCancelReservation(reserva)
+                ? `
+                  <button
+                    class="btn btn--danger btn--sm"
+                    data-cancel-reserva="${reserva.id}"
+                  >
+                    Cancelar
+                  </button>
+                `
+                : "—"
+            }
+          </td>
+        </tr>
+      `,
+      )
+      .join("");
+
+    attachReservaActions();
+  }
+
+  /*
+  Conecta los botones de cancelar reserva.
+
+  La cancelación ahora usa cancelStudentReservation(),
+  que ya está validado con test unitario.
+*/
+  function attachReservaActions() {
+    document.querySelectorAll("[data-cancel-reserva]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = Number((btn as HTMLElement).dataset.cancelReserva);
+
+        if (!confirm("¿Cancelar esta reserva?")) return;
+
+        const result = await cancelStudentReservation(id);
+
+        toast(result.message, result.ok);
+
+        if (!result.ok) return;
+
+        /*
+        Reiniciamos flags para refrescar:
+        - tabla de reservas,
+        - resumen del inicio.
+      */
+        reservasLoaded = false;
+        homeLoaded = false;
+
+        await loadMisReservas();
+        await loadHome();
+      });
+    });
+  }
+
+  let historialLoaded = false;
+
+  /*
+  Carga el historial de préstamos del estudiante.
+
+  En este sistema consideramos historial a los préstamos:
+  - devueltos
+  - vencidos
+
+  La lógica de clasificación vive en studentLoans.js,
+  mediante getHistoryLoans().
+*/
+  async function loadHistorial() {
+    if (historialLoaded) return;
+
+    const tbody = document.getElementById("tbody-historial");
+
+    if (!tbody) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="5" class="student-loading">Cargando historial...</td></tr>';
+
+    const result = await getStudentLoans();
+
+    if (!result.ok) {
+      tbody.innerHTML =
+        '<tr><td colspan="5" class="student-empty">Error al cargar historial.</td></tr>';
+      return;
+    }
+
+    /*
+    getHistoryLoans() filtra:
+    - devuelto
+    - vencido
+  */
+    const historyLoans = getHistoryLoans(studentLoansData);
+
+    renderHistorial(historyLoans);
+
+    historialLoaded = true;
+  }
+
+  /*
+  Pinta la tabla del historial.
+
+  Esta función solo dibuja HTML.
+  No llama al backend directamente.
+*/
+  function renderHistorial(loans: any[] = []) {
+    const tbody = document.getElementById("tbody-historial");
+
+    if (!tbody) return;
+
+    const safeLoans = Array.isArray(loans) ? loans : [];
+
+    if (!safeLoans.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="5" class="student-empty">No tienes historial aún.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = safeLoans
+      .map(
+        (loan) => `
+        <tr>
+          <td>${esc(loan.ejemplar?.libro?.titulo)}</td>
+          <td>${esc(loan.ejemplar?.codigo)}</td>
+          <td>${fdate(loan.fecha_inicio)}</td>
+          <td>${fdate(loan.fecha_devolucion || loan.fecha_vencimiento)}</td>
+          <td>
+            <span class="badge ${badgeClass(loan.estado)}">
+              ${esc(getLoanStatusLabel(loan.estado))}
+            </span>
+          </td>
+        </tr>
+      `,
+      )
+      .join("");
+  }
+
+  let notifsLoaded = false;
+  async function loadNotificaciones() {
+    if (notifsLoaded) return;
+    const container = document.getElementById("notif-list")!;
+    try {
+      let multas: any[] = [];
+      try {
+        multas = await (
+          await apiFetch(`/loans/multas/usuario/${userId}`)
+        ).json();
+      } catch {}
+
+      let proxVencimiento: any[] = [];
+
+      try {
+        /*
+    Reutilizamos los préstamos cargados en memoria.
+
+    Si todavía no se cargaron, getStudentLoans() llama al backend.
+    Si ya estaban cargados, evita otra consulta innecesaria.
+  */
+        const result = await getStudentLoans();
+
+        proxVencimiento = result.ok
+          ? studentLoansData.filter((loan) =>
+              isLoanDueSoon(loan, {
+                thresholdDays: 3,
+              }),
+            )
+          : [];
+      } catch {}
+
+      let html = "";
+
+      if (multas.length) {
+        html += multas
+          .map((m: any) => {
+            const tituloLibro = m.prestamo?.ejemplar?.libro?.titulo || "Libro";
+            const fechaVencimiento = m.prestamo?.fecha_vencimiento
+              ? new Date(m.prestamo.fecha_vencimiento).toLocaleDateString(
+                  "es-MX",
+                )
+              : "fecha no disponible";
+            const diasRetraso = Number(m.dias_retraso) || 0;
+            const diasTexto = `${diasRetraso} día${diasRetraso === 1 ? "" : "s"}`;
+
+            return `<div class="notif-item notif-item--danger">
+          <span class="material-symbols-outlined">warning</span>
+          <div>
+            <strong>Multa pendiente</strong>
+            <p>"${tituloLibro}" debía devolverse el ${fechaVencimiento}. Te pasaste por ${diasTexto}. Monto: $${m.monto}</p>
+          </div>
+        </div>`;
+          })
+          .join("");
+      }
+
+      if (proxVencimiento.length) {
+        html += proxVencimiento
+          .map(
+            (loan: any) => `
+        <div class="notif-item notif-item--info">
+          <span class="material-symbols-outlined">schedule</span>
+          <div>
+            <strong>Próximo vencimiento</strong>
+            <p>
+              "${esc(loan.ejemplar?.libro?.titulo || "Libro")}"
+              vence el ${fdate(loan.fecha_vencimiento)}.
+            </p>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      if (!html)
+        html = '<p class="student-empty">No tienes notificaciones.</p>';
+      container.innerHTML = html;
+
+      const count = multas.length;
+      const badge = document.getElementById("notif-count")!;
+      if (count > 0) {
+        badge.textContent = String(count);
+        badge.style.display = "flex";
+      }
+
+      notifsLoaded = true;
+    } catch {
+      container.innerHTML =
+        '<p class="student-empty">Error al cargar notificaciones.</p>';
+    }
+  }
+
+  loadNotificaciones();
+</script>

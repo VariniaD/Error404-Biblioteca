@@ -1,0 +1,353 @@
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f9f9fb;
+  color: #1a1c1d;
+}
+
+.register-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-main::before {
+  content: "";
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: #f3f3f5;
+  z-index: 0;
+}
+
+.register-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(26, 28, 29, 0.08);
+  border: 1px solid rgba(198, 197, 212, 0.45);
+}
+
+.register-brand {
+  padding: 3rem;
+  background: linear-gradient(135deg, #000666 0%, #1a237e 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.register-brand__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.register-brand__icon {
+  font-size: 2.8rem;
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 500,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.register-brand__name {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.register-brand h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  margin-bottom: 1.25rem;
+}
+
+.register-brand p {
+  color: #dfe2ff;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.register-brand__note {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.register-brand__note .material-symbols-outlined {
+  color: #bdc2ff;
+}
+
+.register-brand__note strong {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.register-brand__note small {
+  display: block;
+  color: #dfe2ff;
+  line-height: 1.5;
+}
+
+.register-card {
+  padding: 3rem;
+  background: #ffffff;
+}
+
+.register-card__header {
+  margin-bottom: 2rem;
+}
+
+.register-card__header span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #585c80;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.register-card__header h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.9rem;
+  color: #000666;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.6rem;
+}
+
+.register-card__header p {
+  color: #585c80;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.register-field--full {
+  grid-column: 1 / -1;
+}
+
+.register-field label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #454652;
+}
+
+.register-field input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f3f3f5;
+  padding: 0.95rem 1rem;
+  font-size: 0.95rem;
+  color: #1a1c1d;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.register-field input::placeholder {
+  color: #9ca3af;
+}
+
+.register-field input:focus {
+  background: #ffffff;
+  border-color: #000666;
+  box-shadow: 0 0 0 4px rgba(0, 6, 102, 0.08);
+}
+
+.register-field input.is-invalid {
+  border-color: #ba1a1a;
+  box-shadow: 0 0 0 4px rgba(186, 26, 26, 0.08);
+}
+
+.register-field small {
+  display: none;
+  color: #ba1a1a;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.register-field small.is-visible {
+  display: block;
+}
+
+.register-alert {
+  display: none;
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.register-alert.is-visible {
+  display: block;
+}
+
+.register-alert.is-error {
+  color: #93000a;
+  background: #ffdad6;
+  border: 1px solid rgba(186, 26, 26, 0.22);
+}
+
+.register-alert.is-success {
+  color: #14532d;
+  background: #dcfce7;
+  border: 1px solid rgba(22, 101, 52, 0.18);
+}
+
+.register-info {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #f3f3f5;
+  color: #585c80;
+}
+
+.register-info .material-symbols-outlined {
+  color: #000666;
+  font-size: 1.25rem;
+}
+
+.register-info p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.register-submit {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, #000666 0%, #1a237e 100%);
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 14px 28px rgba(0, 6, 102, 0.16);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.register-submit:hover {
+  opacity: 0.96;
+  transform: translateY(-1px);
+}
+
+.register-submit:active {
+  transform: scale(0.99);
+}
+
+.register-login-link {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #585c80;
+  font-size: 0.92rem;
+  flex-wrap: wrap;
+}
+
+.register-login-link a {
+  color: #000666;
+  font-weight: 800;
+}
+
+.register-login-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+  .register-main {
+    padding: 2rem 1rem;
+  }
+
+  .register-main::before {
+    display: none;
+  }
+
+  .register-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .register-brand {
+    padding: 2rem;
+  }
+
+  .register-brand__top {
+    margin-bottom: 2rem;
+  }
+
+  .register-card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .register-field--full {
+    grid-column: auto;
+  }
+
+  .register-card,
+  .register-brand {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,162 @@
+---
+/*
+  RoleGuard.astro
+
+  Este componente protege páginas según el rol del usuario.
+
+  Ejemplo de uso:
+  <RoleGuard allowedRoles={["administrador"]} />
+
+  O:
+  <RoleGuard allowedRoles={["estudiante"]} />
+
+  La validación real se hace en el navegador porque la sesión
+  está guardada en sessionStorage.
+*/
+
+const { allowedRoles = [], redirectTo = "/login" } = Astro.props;
+
+/*
+  Aseguramos que roles siempre sea un arreglo.
+
+  Si recibimos:
+  "administrador"
+
+  lo convertimos a:
+  ["administrador"]
+
+  Si ya recibimos:
+  ["administrador", "bibliotecario"]
+
+  lo dejamos igual.
+*/
+const roles = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
+---
+
+<!--
+  Este div no es visual.
+
+  Solo sirve para pasar datos desde Astro hacia el script del navegador:
+  - roles permitidos
+  - ruta alternativa de redirección
+-->
+<div
+  data-role-guard
+  data-allowed-roles={JSON.stringify(roles)}
+  data-redirect-to={redirectTo}
+  hidden
+></div>
+
+<script>
+  import {
+    evaluateRouteAccess,
+    buildLoginRedirect,
+  } from "../../lib/accessControl.js";
+
+  /*
+    Buscamos el elemento que contiene la configuración del guard.
+  */
+  const guardElement = document.querySelector(
+    "[data-role-guard]",
+  ) as HTMLElement | null;
+
+  /*
+    Si por alguna razón no existe el elemento,
+    no seguimos ejecutando el guard.
+  */
+  if (guardElement) {
+    /*
+      Obtenemos los roles permitidos desde data-allowed-roles.
+
+      Vienen como texto JSON, por ejemplo:
+      '["administrador"]'
+    */
+    const allowedRolesRaw = guardElement.dataset.allowedRoles || "[]";
+
+    /*
+      Ruta de redirección personalizada.
+
+      Por defecto será:
+      /login
+    */
+    const customRedirectTo = guardElement.dataset.redirectTo || "/login";
+
+    let allowedRoles: string[] = [];
+
+    /*
+      Convertimos el texto JSON a arreglo real.
+
+      Si algo falla, usamos arreglo vacío.
+      Arreglo vacío significa:
+      cualquier usuario con sesión puede entrar.
+    */
+    try {
+      allowedRoles = JSON.parse(allowedRolesRaw);
+    } catch {
+      allowedRoles = [];
+    }
+
+    /*
+      Guardamos la ruta actual completa.
+
+      Incluye:
+      - pathname
+      - search
+
+      Ejemplo:
+      /catalogo/detalle?id=5
+    */
+    const currentPath = `${window.location.pathname}${window.location.search}`;
+
+    /*
+      Evaluamos si el usuario puede acceder.
+
+      Esta función viene de accessControl.js
+      y ya está cubierta con unit test.
+    */
+    const result = evaluateRouteAccess({
+      allowedRoles,
+      currentPath,
+    });
+
+    /*
+      Si no tiene permiso, redirigimos.
+
+      Casos:
+      1. No hay sesión:
+         → /login?next=ruta_actual
+
+      2. Tiene sesión pero rol incorrecto:
+         → su propio dashboard
+    */
+    if (!result.allowed && result.redirectTo) {
+      /*
+        Si se pasó un redirectTo personalizado y el problema es que no hay sesión,
+        respetamos esa ruta personalizada.
+
+        Si no, usamos la redirección calculada por accessControl.js.
+      */
+      const finalRedirect =
+        result.reason === "not_authenticated" &&
+        customRedirectTo &&
+        customRedirectTo !== "/login"
+          ? customRedirectTo
+          : result.redirectTo;
+
+      window.location.replace(finalRedirect);
+    }
+
+    /*
+      Escuchamos cambios en sessionStorage.
+
+      Esto sirve si el usuario cierra sesión en otra pestaña.
+      Cuando se elimina biblioteca_session, esta página protegida
+      lo manda nuevamente al login.
+    */
+    window.addEventListener("storage", (event) => {
+      if (event.key === "biblioteca_session" && !event.newValue) {
+        window.location.replace(buildLoginRedirect(currentPath));
+      }
+    });
+  }
+</script>

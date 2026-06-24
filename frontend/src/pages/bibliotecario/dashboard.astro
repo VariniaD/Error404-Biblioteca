@@ -1,0 +1,1337 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import RoleGuard from "../../components/auth/RoleGuard.astro";
+import "../../styles/admin-dashboard.css";
+---
+
+<MainLayout title="Dashboard Bibliotecario | Biblioteca Error404">
+  <RoleGuard allowedRoles={["bibliotecario"]} />
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+  />
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        Scholar's Archive
+        <small>Panel de bibliotecario</small>
+      </div>
+
+      <button class="admin-nav-btn is-active" data-nav="prestamos">
+        <span class="material-symbols-outlined">swap_horiz</span> Préstamos
+      </button>
+      <button class="admin-nav-btn" data-nav="reservas">
+        <span class="material-symbols-outlined">bookmark</span> Reservas
+      </button>
+
+      <div class="admin-sidebar__spacer"></div>
+
+      <div style="padding:0.5rem 0.75rem;font-size:0.8rem;">
+        <strong data-session-name style="color:#fff;">Bibliotecario</strong>
+        <small style="display:block;color:#94a3b8;" data-session-role
+          >bibliotecario</small
+        >
+      </div>
+
+      <button class="admin-sidebar__logout" data-logout-button>
+        <span class="material-symbols-outlined">logout</span> Cerrar sesión
+      </button>
+    </aside>
+
+    <main class="admin-main">
+      <section class="admin-section is-active" id="sec-prestamos">
+        <div class="admin-main__header">
+          <div>
+            <h1>Préstamos</h1><p>
+              Gestión de préstamos, devoluciones y renovaciones
+            </p>
+          </div>
+          <button class="btn btn--primary" id="btn-nuevo-prestamo">
+            <span class="material-symbols-outlined">add</span> Nuevo Préstamo
+          </button>
+        </div>
+        <div class="stat-grid" id="stats-prestamos">
+          <div class="admin-loading">Cargando...</div>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-toolbar">
+            <h2>Préstamos del sistema</h2>
+            <div class="admin-table-actions">
+              <select
+                class="admin-search"
+                id="filtro-estado-prestamo"
+                style="width:auto;"
+              >
+                <option value="todos">Todos</option>
+                <option value="activo">Activos</option>
+                <option value="renovado">Renovados</option>
+                <option value="vencido">Vencidos</option>
+                <option value="devuelto">Devueltos</option>
+              </select>
+              <input
+                class="admin-search"
+                placeholder="Buscar préstamo..."
+                data-search="prestamos"
+              />
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Usuario</th><th>Libro</th><th>Ejemplar</th>
+                <th>Inicio</th><th>Vencimiento</th><th>Estado</th><th>Renov.</th
+                ><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-prestamos">
+              <tr><td colspan="9" class="admin-loading">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="admin-table-wrap" style="margin-top: 2rem;">
+          <div class="admin-table-toolbar">
+            <h2>Solicitudes de Préstamo Online</h2>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Usuario</th><th>Libro</th><th>Ejemplar</th>
+                <th>Fecha Solicitud</th><th>Estado</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-solicitudes">
+              <tr><td colspan="7" class="admin-loading">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-section" id="sec-reservas">
+        <div class="admin-main__header">
+          <div>
+            <h1>Reservas</h1><p>
+              Reservas pendientes, disponibles y completadas
+            </p>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-toolbar">
+            <h2>Reservas del sistema</h2>
+            <div class="admin-table-actions">
+              <select
+                class="admin-search"
+                id="filtro-estado-reserva"
+                style="width:auto;"
+              >
+                <option value="todos">Todas</option>
+                <option value="pendiente">Pendientes</option>
+                <option value="disponible">Disponibles</option>
+                <option value="completada">Completadas</option>
+                <option value="cancelada">Canceladas</option>
+              </select>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Usuario</th><th>Libro</th><th>Estado</th>
+                <th>Fecha reserva</th><th>Expiración</th><th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-reservas">
+              <tr><td colspan="7" class="admin-loading">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+</MainLayout>
+
+<script>
+  import { getSession, clearSession } from "../../lib/auth.js";
+  /*
+  Importamos la lógica probada con Jest para préstamos del bibliotecario.
+
+  El dashboard ya no tendrá que:
+  - llamar directamente a /loans para cargar préstamos,
+  - calcular vencidos manualmente,
+  - validar si se puede devolver,
+  - validar si se puede renovar.
+
+  Todo eso ahora vive en librarianLoans.js.
+*/
+  import {
+    loadLibrarianLoans,
+    filterLibrarianLoans,
+    buildLibrarianLoanSummary,
+    buildLibrarianLoanRows,
+    returnLibrarianLoan,
+    renewLibrarianLoan,
+  } from "../../lib/librarianLoans.js";
+
+  /*
+  Importamos la lógica probada con Jest para reservas y solicitudes.
+
+  Con esto el dashboard deja de manejar directamente:
+  - carga de reservas,
+  - separación entre reservas y solicitudes online,
+  - cancelación de reservas,
+  - aceptación de solicitudes,
+  - rechazo de solicitudes.
+
+  Esa lógica ahora vive en librarianReservations.js.
+*/
+  import {
+    loadLibrarianReservations,
+    getVisibleReservations,
+    getOnlineLoanRequests,
+    filterLibrarianReservations,
+    buildReservationRows,
+    buildLoanRequestRows,
+    cancelLibrarianReservation,
+    completeLibrarianReservation,
+    acceptLoanRequest,
+    rejectLoanRequest,
+  } from "../../lib/librarianReservations.js";
+
+  /*
+  Importamos la lógica probada con Jest para crear préstamos manuales.
+
+  Con esto el dashboard deja de manejar directamente:
+  - carga de usuarios,
+  - carga de libros,
+  - carga de ejemplares disponibles,
+  - validación del formulario,
+  - creación del préstamo.
+
+  Esa lógica ahora vive en librarianCreateLoan.js.
+*/
+  import {
+    loadLoanUsers,
+    loadLoanBooks,
+    loadAvailableBookCopies,
+    getDefaultLoanDates,
+    createManualLoan,
+  } from "../../lib/librarianCreateLoan.js";
+
+  const session = getSession();
+
+  document.querySelectorAll("[data-session-name]").forEach((el) => {
+    el.textContent = session?.name || "Bibliotecario";
+  });
+  document.querySelectorAll("[data-session-role]").forEach((el) => {
+    el.textContent = session?.role || "bibliotecario";
+  });
+  document.querySelectorAll("[data-logout-button]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      clearSession();
+      window.location.href = "/login";
+    });
+  });
+
+  const navButtons = document.querySelectorAll("[data-nav]");
+  const sections = document.querySelectorAll(".admin-section");
+  navButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = (btn as HTMLElement).dataset.nav!;
+      navButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      sections.forEach((s) => s.classList.remove("is-active"));
+      document.getElementById(`sec-${target}`)?.classList.add("is-active");
+      if (target === "prestamos") {
+        loadPrestamos();
+        loadSolicitudes();
+      }
+      if (target === "reservas") loadReservas();
+    });
+  });
+
+  const modalOverlay = document.getElementById("modal-overlay")!;
+  const modalTitle = document.getElementById("modal-title")!;
+  const modalBody = document.getElementById("modal-body")!;
+  const modalClose = document.getElementById("modal-close")!;
+  function openModal(title: string, html: string) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modalOverlay.classList.add("is-open");
+  }
+  function closeModal() {
+    modalOverlay.classList.remove("is-open");
+  }
+  modalClose.addEventListener("click", closeModal);
+  modalOverlay.addEventListener("click", (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  function toast(msg: string, ok = true) {
+    const t = document.createElement("div");
+    t.className = `toast ${ok ? "toast--ok" : "toast--err"}`;
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  function badgeClass(estado: string) {
+    const m: Record<string, string> = {
+      activo: "badge--green",
+      renovado: "badge--blue",
+      devuelto: "badge--gray",
+      vencido: "badge--red",
+      pendiente: "badge--yellow",
+      disponible: "badge--green",
+      completada: "badge--gray",
+      cancelada: "badge--red",
+    };
+    return m[estado] || "badge--gray";
+  }
+  function esc(v: any) {
+    return v == null ? "—" : String(v);
+  }
+  function fdate(d: any) {
+    return d ? new Date(d).toLocaleDateString("es-MX") : "—";
+  }
+
+  /*
+  Guardamos los préstamos cargados desde el backend.
+
+  Esta variable funciona como caché temporal:
+  - se llena cuando llamamos a loadLibrarianLoans(),
+  - se reutiliza para filtrar,
+  - se actualiza cuando se devuelve o renueva un préstamo.
+*/
+  let prestamosData: any[] = [];
+
+  /*
+  Indica si los préstamos ya fueron cargados.
+
+  Esto evita hacer llamadas repetidas al backend cada vez que el usuario
+  vuelve a la sección de préstamos.
+*/
+  let prestamosLoaded = false;
+
+  /*
+  Carga los préstamos del sistema para el bibliotecario.
+
+  Antes esta función llamaba directamente:
+  apiFetch("/loans")
+
+  Ahora usa loadLibrarianLoans(), que ya fue probado con Jest.
+*/
+  async function loadPrestamos(force = false) {
+    /*
+    Si ya cargamos los préstamos y no estamos forzando recarga,
+    solo aplicamos los filtros actuales.
+  */
+    if (prestamosLoaded && !force) {
+      filterPrestamos();
+      return;
+    }
+
+    const tbody = document.getElementById("tbody-prestamos");
+    const statsContainer = document.getElementById("stats-prestamos");
+
+    if (!tbody || !statsContainer) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="9" class="admin-loading">Cargando préstamos...</td></tr>';
+
+    statsContainer.innerHTML = '<div class="admin-loading">Cargando...</div>';
+
+    const result = await loadLibrarianLoans();
+
+    if (!result.ok) {
+      tbody.innerHTML =
+        '<tr><td colspan="9" class="admin-empty">Error al cargar préstamos</td></tr>';
+
+      statsContainer.innerHTML =
+        '<div class="admin-empty">Error al cargar resumen</div>';
+
+      toast(result.message, false);
+      return;
+    }
+
+    /*
+    Guardamos la lista normalizada que viene desde librarianLoans.js.
+  */
+    prestamosData = result.loans;
+    prestamosLoaded = true;
+
+    /*
+    Pintamos primero las tarjetas de resumen.
+  */
+    renderPrestamoStats(prestamosData);
+
+    /*
+    Luego aplicamos filtros actuales y pintamos la tabla.
+  */
+    filterPrestamos();
+  }
+
+  /*
+  Pinta las tarjetas superiores del módulo de préstamos.
+
+  buildLibrarianLoanSummary() nos devuelve:
+  - total
+  - activos
+  - renovados
+  - vencidos
+  - devueltos
+*/
+  function renderPrestamoStats(loans: any[] = []) {
+    const statsContainer = document.getElementById("stats-prestamos");
+
+    if (!statsContainer) return;
+
+    const summary = buildLibrarianLoanSummary(loans);
+
+    /*
+    "En curso" agrupa activos + renovados,
+    porque ambos siguen siendo préstamos vigentes.
+  */
+    const enCurso = summary.activos + summary.renovados;
+
+    statsContainer.innerHTML = `
+    <div class="stat-card stat-card--accent">
+      <div class="stat-card__label">En curso</div>
+      <div class="stat-card__value">${enCurso}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__label">Renovados</div>
+      <div class="stat-card__value">${summary.renovados}</div>
+    </div>
+
+    <div class="stat-card" style="border-left:4px solid #dc2626;">
+      <div class="stat-card__label">Vencidos</div>
+      <div class="stat-card__value">${summary.vencidos}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__label">Devueltos</div>
+      <div class="stat-card__value">${summary.devueltos}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__label">Total</div>
+      <div class="stat-card__value">${summary.total}</div>
+    </div>
+  `;
+  }
+
+  /*
+  Filtra los préstamos usando el texto de búsqueda y el estado seleccionado.
+
+  Antes el filtro estaba escrito directamente aquí.
+  Ahora reutilizamos filterLibrarianLoans(), que permite buscar por:
+  - usuario,
+  - apellido,
+  - correo,
+  - matrícula,
+  - libro,
+  - autor,
+  - código de ejemplar,
+  - estado.
+*/
+  function filterPrestamos() {
+    const searchInput = document.querySelector(
+      '[data-search="prestamos"]',
+    ) as HTMLInputElement | null;
+
+    const estadoSelect = document.getElementById(
+      "filtro-estado-prestamo",
+    ) as HTMLSelectElement | null;
+
+    const query = searchInput?.value || "";
+    const estadoValue = estadoSelect?.value || "todos";
+
+    /*
+    En el select usamos "todos", pero filterLibrarianLoans()
+    espera vacío cuando no queremos filtrar por estado.
+  */
+    const estado = estadoValue === "todos" ? "" : estadoValue;
+
+    const filtered = filterLibrarianLoans(prestamosData, {
+      query,
+      estado,
+    });
+
+    renderPrestamos(filtered);
+  }
+
+  /*
+  Pinta la tabla de préstamos.
+
+  buildLibrarianLoanRows() prepara los datos listos para mostrar:
+  - usuario,
+  - libro,
+  - ejemplar,
+  - estado,
+  - renovaciones,
+  - si puede devolver,
+  - si puede renovar,
+  - si está vencido por fecha.
+*/
+  function renderPrestamos(list: any[] = []) {
+    const tbody = document.getElementById("tbody-prestamos");
+
+    if (!tbody) return;
+
+    const rows = buildLibrarianLoanRows(list);
+
+    if (!rows.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="9" class="admin-empty">No hay préstamos</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map((loan) => {
+        /*
+        Si el préstamo está vencido por fecha, resaltamos visualmente la fila.
+        Esto ayuda al bibliotecario a detectar casos urgentes.
+      */
+        const rowStyle = loan.overdueByDate
+          ? 'style="background:#fef2f2;"'
+          : "";
+
+        const warningLabel =
+          loan.overdueByDate && loan.estado !== "vencido" ? " ⚠" : "";
+
+        return `
+        <tr ${rowStyle}>
+          <td>${loan.id}</td>
+
+          <td>
+            ${esc(loan.usuario)}
+            ${
+              loan.correo
+                ? `<small style="display:block;color:#64748b;">${esc(loan.correo)}</small>`
+                : ""
+            }
+          </td>
+
+          <td>${esc(loan.libro)}</td>
+          <td>${esc(loan.ejemplar)}</td>
+          <td>${fdate(loan.fechaInicio)}</td>
+          <td>${fdate(loan.fechaVencimiento)}</td>
+
+          <td>
+            <span class="badge ${badgeClass(loan.estado)}">
+              ${esc(loan.estadoLabel)}${warningLabel}
+            </span>
+          </td>
+
+          <td>${esc(loan.renovacionesLabel)}</td>
+
+          <td class="action-cell">
+            ${
+              loan.canReturn
+                ? `<button class="btn btn--success btn--sm" data-return="${loan.id}">Devolver</button>`
+                : ""
+            }
+
+            ${
+              loan.canRenew
+                ? `<button class="btn btn--outline btn--sm" data-renew="${loan.id}">Renovar</button>`
+                : ""
+            }
+          </td>
+        </tr>
+      `;
+      })
+      .join("");
+
+    attachPrestamoActions();
+  }
+
+  /*
+  Conecta los botones de acción de cada fila:
+  - Devolver
+  - Renovar
+
+  Ahora ya no usamos apiFetch directo aquí.
+  Usamos:
+  - returnLibrarianLoan()
+  - renewLibrarianLoan()
+
+  Ambas funciones ya están probadas con Jest.
+*/
+  function attachPrestamoActions() {
+    document.querySelectorAll("[data-return]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = (btn as HTMLElement).dataset.return;
+
+        const result = await returnLibrarianLoan(id);
+
+        if (!result.ok) {
+          toast(result.message, false);
+          return;
+        }
+
+        toast(result.message);
+
+        /*
+        Forzamos recarga para traer la información actualizada
+        después de registrar la devolución.
+      */
+        prestamosLoaded = false;
+        loadPrestamos(true);
+      });
+    });
+
+    document.querySelectorAll("[data-renew]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = (btn as HTMLElement).dataset.renew;
+
+        const result = await renewLibrarianLoan(id);
+
+        if (!result.ok) {
+          toast(result.message, false);
+          return;
+        }
+
+        toast(result.message);
+
+        /*
+        Forzamos recarga para actualizar:
+        - estado,
+        - fecha de vencimiento,
+        - cantidad de renovaciones.
+      */
+        prestamosLoaded = false;
+        loadPrestamos(true);
+      });
+    });
+  }
+
+  /*
+  Eventos del buscador y filtro de estado.
+
+  Cada vez que el bibliotecario escribe o cambia el estado,
+  no volvemos a consultar al backend.
+  Solo filtramos prestamosData en memoria.
+*/
+  document
+    .querySelector('[data-search="prestamos"]')
+    ?.addEventListener("input", filterPrestamos);
+
+  document
+    .getElementById("filtro-estado-prestamo")
+    ?.addEventListener("change", filterPrestamos);
+
+  /*
+  Guardamos todas las reservas cargadas desde el backend.
+
+  Desde esta lista separamos:
+  - reservas normales
+  - solicitudes online
+
+  Esto evita llamar varias veces a /reservations.
+*/
+  let allReservationsData: any[] = [];
+
+  /*
+  Reservas visibles en la sección "Reservas".
+
+  En nuestro flujo excluimos las que tienen estado "disponible",
+  porque esas se muestran como solicitudes online.
+*/
+  let reservasData: any[] = [];
+
+  /*
+  Solicitudes online visibles en la tabla de solicitudes.
+
+  En el flujo actual del proyecto, una solicitud online es una reserva
+  con estado "disponible".
+*/
+  let solicitudesData: any[] = [];
+
+  /*
+  Controla si las reservas ya fueron cargadas.
+
+  Así evitamos recargar cada vez que el bibliotecario cambia de sección.
+*/
+  let reservasLoaded = false;
+
+  /*
+  Recalcula las listas internas a partir de allReservationsData.
+
+  getVisibleReservations() devuelve reservas normales.
+  getOnlineLoanRequests() devuelve solicitudes online.
+*/
+  function refreshReservationCaches() {
+    reservasData = getVisibleReservations(allReservationsData);
+    solicitudesData = getOnlineLoanRequests(allReservationsData);
+  }
+
+  /*
+  Carga todas las reservas del sistema.
+
+  Antes se llamaba directamente:
+  apiFetch("/reservations")
+
+  Ahora usamos loadLibrarianReservations(), que ya fue probado con Jest.
+*/
+  async function loadReservationData(force = false) {
+    if (reservasLoaded && !force) {
+      return {
+        ok: true,
+        message: "Reservas cargadas correctamente.",
+        reservations: allReservationsData,
+      };
+    }
+
+    const result = await loadLibrarianReservations();
+
+    if (!result.ok) {
+      allReservationsData = [];
+      reservasData = [];
+      solicitudesData = [];
+      reservasLoaded = false;
+      return result;
+    }
+
+    allReservationsData = result.reservations;
+    reservasLoaded = true;
+
+    refreshReservationCaches();
+
+    return result;
+  }
+
+  /*
+  Carga las solicitudes online.
+
+  Las solicitudes online se obtienen desde la misma lista de reservas,
+  pero filtrando las que tienen estado "disponible".
+*/
+  async function loadSolicitudes(force = false) {
+    const tbody = document.getElementById("tbody-solicitudes");
+
+    if (!tbody) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="7" class="admin-loading">Cargando solicitudes...</td></tr>';
+
+    const result = await loadReservationData(force);
+
+    if (!result.ok) {
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="admin-empty">Error al cargar solicitudes</td></tr>';
+
+      toast(result.message, false);
+      return;
+    }
+
+    renderSolicitudes(solicitudesData);
+  }
+
+  /*
+  Pinta la tabla de solicitudes online.
+
+  buildLoanRequestRows() prepara los datos listos para mostrar:
+  - usuario,
+  - libro,
+  - ejemplar,
+  - fecha,
+  - si puede aceptar,
+  - si puede rechazar.
+*/
+  function renderSolicitudes(list: any[] = []) {
+    const tbody = document.getElementById("tbody-solicitudes");
+
+    if (!tbody) return;
+
+    const rows = buildLoanRequestRows(list);
+
+    if (!rows.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="admin-empty">No hay solicitudes pendientes</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map(
+        (request) => `
+        <tr>
+          <td>${request.id}</td>
+
+          <td>
+            ${esc(request.usuario)}
+            ${
+              request.correo
+                ? `<small style="display:block;color:#64748b;">${esc(request.correo)}</small>`
+                : ""
+            }
+          </td>
+
+          <td>${esc(request.libro)}</td>
+          <td>${esc(request.ejemplar)}</td>
+          <td>${fdate(request.fechaSolicitud)}</td>
+
+          <td>
+            <span class="badge badge--blue">
+              ${esc(request.estadoLabel)}
+            </span>
+          </td>
+
+          <td class="action-cell">
+            ${
+              request.canAccept
+                ? `<button class="btn btn--success btn--sm" data-accept-req="${request.id}">Aceptar</button>`
+                : ""
+            }
+
+            ${
+              request.canReject
+                ? `<button class="btn btn--outline btn--sm" data-reject-req="${request.id}">Rechazar</button>`
+                : ""
+            }
+          </td>
+        </tr>
+      `,
+      )
+      .join("");
+
+    attachSolicitudActions();
+  }
+
+  /*
+  Conecta los botones de solicitudes:
+  - Aceptar
+  - Rechazar
+
+  Aceptar solicitud:
+  1. Crea un préstamo.
+  2. Marca la reserva como completada.
+
+  Rechazar solicitud:
+  1. Marca la reserva como cancelada.
+*/
+  function attachSolicitudActions() {
+    document.querySelectorAll("[data-accept-req]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = (btn as HTMLElement).dataset.acceptReq;
+
+        /*
+        Buscamos la solicitud en memoria para enviar todos sus datos
+        a acceptLoanRequest().
+      */
+        const solicitud = solicitudesData.find(
+          (item: any) => String(item.id) === String(id),
+        );
+
+        if (!solicitud) {
+          toast("Solicitud no encontrada", false);
+          return;
+        }
+
+        const result = await acceptLoanRequest(solicitud, session?.id);
+
+        if (!result.ok) {
+          toast(result.message, false);
+          return;
+        }
+
+        toast(result.message);
+
+        /*
+        Después de aceptar:
+        - recargamos reservas,
+        - recargamos solicitudes,
+        - recargamos préstamos.
+      */
+        reservasLoaded = false;
+        prestamosLoaded = false;
+
+        await loadReservationData(true);
+        renderSolicitudes(solicitudesData);
+        filterReservas();
+        loadPrestamos(true);
+      });
+    });
+
+    document.querySelectorAll("[data-reject-req]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = (btn as HTMLElement).dataset.rejectReq;
+
+        const result = await rejectLoanRequest(id);
+
+        if (!result.ok) {
+          toast(result.message, false);
+          return;
+        }
+
+        toast(result.message);
+
+        /*
+        Después de rechazar:
+        - recargamos reservas,
+        - recargamos solicitudes.
+      */
+        reservasLoaded = false;
+
+        await loadReservationData(true);
+        renderSolicitudes(solicitudesData);
+        filterReservas();
+      });
+    });
+  }
+
+  // ── Crear préstamo ──
+
+  /*
+  Abre el modal para crear un préstamo manual.
+
+  Antes este bloque hacía directamente:
+  - apiFetch("/users")
+  - apiFetch("/libros")
+  - apiFetch("/ejemplares/libro/:id")
+  - apiFetch("/loans")
+
+  Ahora usamos funciones probadas en librarianCreateLoan.js.
+*/
+  document
+    .getElementById("btn-nuevo-prestamo")
+    ?.addEventListener("click", async () => {
+      /*
+      Cargamos usuarios y libros en paralelo.
+
+      Esto es más eficiente porque no dependemos de que primero carguen usuarios
+      para recién cargar libros.
+    */
+      const [usersResult, booksResult] = await Promise.all([
+        loadLoanUsers(),
+        loadLoanBooks(),
+      ]);
+
+      if (!usersResult.ok) {
+        toast(usersResult.message, false);
+      }
+
+      if (!booksResult.ok) {
+        toast(booksResult.message, false);
+      }
+
+      /*
+      Si alguna carga falla, igual abrimos el modal con listas vacías.
+      Así el usuario ve el problema y no se rompe la pantalla.
+    */
+      const users = usersResult.ok ? usersResult.users : [];
+      const books = booksResult.ok ? booksResult.books : [];
+
+      /*
+      Fechas por defecto:
+      - fecha_inicio = hoy
+      - fecha_vencimiento = hoy + 14 días
+
+      Esto ya está centralizado en librarianCreateLoan.js.
+    */
+      const defaultDates = getDefaultLoanDates({
+        loanDays: 14,
+      });
+
+      const userOpts = users
+        .map(
+          (user: any) =>
+            `<option value="${user.id}">
+            ${esc(user.nombre)} ${esc(user.apellido)}
+            ${user.matricula ? `(${esc(user.matricula)})` : ""}
+          </option>`,
+        )
+        .join("");
+
+      const bookOpts = books
+        .map(
+          (book: any) =>
+            `<option value="${book.id}">
+            ${esc(book.titulo)}
+            ${book.isbn ? `(${esc(book.isbn)})` : ""}
+          </option>`,
+        )
+        .join("");
+
+      openModal(
+        "Nuevo Préstamo",
+        `
+        <form id="form-prestamo" class="modal-form">
+          <label>
+            Usuario *
+            <select name="usuario_id" required>
+              <option value="">— Seleccionar usuario —</option>
+              ${userOpts}
+            </select>
+          </label>
+
+          <label>
+            Libro *
+            <select id="sel-libro-prestamo" required>
+              <option value="">— Seleccionar libro —</option>
+              ${bookOpts}
+            </select>
+          </label>
+
+          <label>
+            Ejemplar disponible *
+            <select name="ejemplar_id" id="sel-ejemplar-prestamo" required>
+              <option value="">— Seleccione libro primero —</option>
+            </select>
+          </label>
+
+          <label>
+            Fecha inicio
+            <input
+              name="fecha_inicio"
+              type="date"
+              value="${defaultDates.fecha_inicio}"
+            />
+          </label>
+
+          <label>
+            Fecha vencimiento
+            <input
+              name="fecha_vencimiento"
+              type="date"
+              value="${defaultDates.fecha_vencimiento}"
+            />
+          </label>
+
+          <label>
+            Observaciones
+            <textarea name="observaciones" rows="2"></textarea>
+          </label>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn--outline"
+              id="btn-cancelar-prestamo"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn btn--primary">
+              Crear Préstamo
+            </button>
+          </div>
+        </form>
+      `,
+      );
+
+      /*
+      Cerramos el modal usando nuestro closeModal(),
+      no con onclick dentro del HTML.
+    */
+      document
+        .getElementById("btn-cancelar-prestamo")
+        ?.addEventListener("click", closeModal);
+
+      /*
+      Cuando el bibliotecario selecciona un libro,
+      cargamos solo los ejemplares disponibles de ese libro.
+    */
+      document
+        .getElementById("sel-libro-prestamo")
+        ?.addEventListener("change", async (event) => {
+          const libroId = (event.target as HTMLSelectElement).value;
+
+          const selectEjemplar = document.getElementById(
+            "sel-ejemplar-prestamo",
+          ) as HTMLSelectElement | null;
+
+          if (!selectEjemplar) return;
+
+          if (!libroId) {
+            selectEjemplar.innerHTML =
+              '<option value="">— Seleccione libro primero —</option>';
+            return;
+          }
+
+          selectEjemplar.innerHTML =
+            '<option value="">Cargando ejemplares...</option>';
+
+          /*
+          loadAvailableBookCopies() ya valida el ID del libro,
+          llama al backend y filtra solo estado "disponible".
+        */
+          const copiesResult = await loadAvailableBookCopies(libroId);
+
+          if (!copiesResult.ok) {
+            selectEjemplar.innerHTML =
+              '<option value="">Error al cargar ejemplares</option>';
+
+            toast(copiesResult.message, false);
+            return;
+          }
+
+          if (!copiesResult.copies.length) {
+            selectEjemplar.innerHTML =
+              '<option value="">— No hay ejemplares disponibles —</option>';
+            return;
+          }
+
+          selectEjemplar.innerHTML = copiesResult.copies
+            .map(
+              (copy: any) =>
+                `<option value="${copy.id}">
+                ${esc(copy.codigo)} (${esc(copy.estado)})
+              </option>`,
+            )
+            .join("");
+        });
+
+      /*
+      Enviamos el formulario para crear el préstamo.
+
+      La validación y construcción del payload ya no vive aquí.
+      Ahora createManualLoan() se encarga de:
+      - validar usuario,
+      - validar ejemplar,
+      - validar bibliotecario,
+      - preparar fechas,
+      - enviar POST /loans.
+    */
+      document
+        .getElementById("form-prestamo")
+        ?.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const form = event.target as HTMLFormElement;
+          const formData = new FormData(form);
+
+          const data: any = {};
+
+          formData.forEach((value, key) => {
+            if (value !== "") {
+              data[key] = value;
+            }
+          });
+
+          /*
+          Agregamos el bibliotecario logueado.
+          Esto permite registrar quién creó el préstamo.
+        */
+          data.bibliotecario_id = session?.id;
+
+          const result = await createManualLoan(data);
+
+          if (!result.ok) {
+            toast(result.message, false);
+            return;
+          }
+
+          toast(result.message);
+          closeModal();
+
+          /*
+          Después de crear un préstamo:
+          - recargamos préstamos,
+          - también recargamos reservas/solicitudes por si el ejemplar cambia de estado.
+        */
+          prestamosLoaded = false;
+          reservasLoaded = false;
+
+          loadPrestamos(true);
+          loadReservationData(true).then(() => {
+            renderSolicitudes(solicitudesData);
+            filterReservas();
+          });
+        });
+    });
+
+  /*
+  Carga las reservas normales.
+
+  Las reservas normales excluyen el estado "disponible",
+  porque ese estado se usa para solicitudes online.
+*/
+  async function loadReservas(force = false) {
+    const tbody = document.getElementById("tbody-reservas");
+
+    if (!tbody) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="7" class="admin-loading">Cargando reservas...</td></tr>';
+
+    const result = await loadReservationData(force);
+
+    if (!result.ok) {
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="admin-empty">Error al cargar reservas</td></tr>';
+
+      toast(result.message, false);
+      return;
+    }
+
+    filterReservas();
+  }
+
+  /*
+  Filtra reservas por estado.
+
+  Usamos filterLibrarianReservations(), que ya fue probado con Jest.
+*/
+  function filterReservas() {
+    const estadoSelect = document.getElementById(
+      "filtro-estado-reserva",
+    ) as HTMLSelectElement | null;
+
+    const estado = estadoSelect?.value || "todos";
+
+    const filtered = filterLibrarianReservations(reservasData, {
+      estado,
+    });
+
+    renderReservas(filtered);
+  }
+
+  /*
+  Pinta la tabla de reservas normales.
+
+  buildReservationRows() prepara:
+  - usuario,
+  - libro,
+  - estado,
+  - fechas,
+  - permisos de acción.
+*/
+  function renderReservas(list: any[] = []) {
+    const tbody = document.getElementById("tbody-reservas");
+
+    if (!tbody) return;
+
+    const rows = buildReservationRows(list);
+
+    if (!rows.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="admin-empty">No hay reservas</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map(
+        (reservation) => `
+        <tr>
+          <td>${reservation.id}</td>
+
+          <td>
+            ${esc(reservation.usuario)}
+            ${
+              reservation.correo
+                ? `<small style="display:block;color:#64748b;">${esc(reservation.correo)}</small>`
+                : ""
+            }
+          </td>
+
+          <td>${esc(reservation.libro)}</td>
+
+          <td>
+            <span class="badge ${badgeClass(reservation.estado)}">
+              ${esc(reservation.estadoLabel)}
+            </span>
+          </td>
+
+          <td>${fdate(reservation.fechaReserva)}</td>
+          <td>${fdate(reservation.fechaExpiracion)}</td>
+
+          <td class="action-cell">
+            ${
+              reservation.canCancel
+                ? `<button class="btn btn--outline btn--sm" data-cancel-res="${reservation.id}">Cancelar</button>`
+                : ""
+            }
+
+            ${
+              reservation.canComplete
+                ? `<button class="btn btn--success btn--sm" data-complete-res="${reservation.id}">Completar</button>`
+                : ""
+            }
+          </td>
+        </tr>
+      `,
+      )
+      .join("");
+
+    attachReservaActions();
+  }
+
+  /*
+  Conecta los botones de reservas:
+  - Cancelar
+  - Completar
+
+  Ya no usamos apiFetch directo aquí.
+  Usamos funciones probadas en librarianReservations.js.
+*/
+  function attachReservaActions() {
+    document.querySelectorAll("[data-cancel-res]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = (btn as HTMLElement).dataset.cancelRes;
+
+        const result = await cancelLibrarianReservation(id);
+
+        if (!result.ok) {
+          toast(result.message, false);
+          return;
+        }
+
+        toast(result.message);
+
+        /*
+        Recargamos reservas y solicitudes porque ambas salen
+        del mismo endpoint /reservations.
+      */
+        reservasLoaded = false;
+
+        await loadReservationData(true);
+        filterReservas();
+        renderSolicitudes(solicitudesData);
+      });
+    });
+
+    document.querySelectorAll("[data-complete-res]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = (btn as HTMLElement).dataset.completeRes;
+
+        const result = await completeLibrarianReservation(id);
+
+        if (!result.ok) {
+          toast(result.message, false);
+          return;
+        }
+
+        toast(result.message);
+
+        reservasLoaded = false;
+
+        await loadReservationData(true);
+        filterReservas();
+        renderSolicitudes(solicitudesData);
+      });
+    });
+  }
+
+  /*
+  Evento del filtro de reservas.
+
+  No vuelve a consultar al backend.
+  Solo filtra reservasData en memoria.
+*/
+  document
+    .getElementById("filtro-estado-reserva")
+    ?.addEventListener("change", filterReservas);
+</script>

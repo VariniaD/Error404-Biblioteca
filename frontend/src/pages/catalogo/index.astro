@@ -1,0 +1,457 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import AppFooter from "../../components/shared/AppFooter.astro";
+import PublicCatalogTopbar from "../../components/catalog/PublicCatalogTopbar.astro";
+import "../../styles/catalog.css";
+---
+
+<MainLayout title="Catálogo | Biblioteca Error404">
+  <div class="catalog-page">
+    <PublicCatalogTopbar />
+
+    <main class="catalog-main catalog-shell">
+      <nav class="catalog-breadcrumb">
+        <span>Portal</span>
+        <span class="catalog-breadcrumb__line"></span>
+        <strong>Catálogo</strong>
+      </nav>
+
+      <section class="catalog-hero">
+        <div class="catalog-hero__top">
+          <div>
+            <h1>Explora el Catálogo</h1>
+            <p>Descubre y accede a la colección académica global.</p>
+          </div>
+          <div class="catalog-count-badge">
+            Mostrando <strong data-results-count>0 libros</strong>
+          </div>
+        </div>
+
+        <div class="catalog-search-wrap">
+          <span class="material-symbols-outlined">search</span>
+          <input
+            type="text"
+            placeholder="Buscar por título, autor o ISBN..."
+            data-catalog-search
+          />
+        </div>
+      </section>
+
+      <section class="catalog-layout">
+        <aside class="catalog-filters">
+          <div class="catalog-filter-block">
+            <h3>Categoría</h3>
+            <div class="catalog-filter-list" id="category-filters">
+              <button
+                type="button"
+                class="catalog-filter-chip is-active"
+                data-category-filter="all">Todas</button
+              >
+            </div>
+          </div>
+          <div class="catalog-filter-block">
+            <h3>Disponibilidad</h3>
+            <label class="catalog-checkbox">
+              <input type="checkbox" data-available-filter />
+              <span>Solo disponibles</span>
+            </label>
+          </div>
+          <div class="catalog-filter-block">
+            <h3>Año de publicación</h3>
+            <select data-year-filter class="catalog-select">
+              <option value="all">Todos los años</option>
+              <option value="recent">2024 - reciente</option>
+              <option value="2020-2023">2020 - 2023</option>
+              <option value="2010-2019">2010 - 2019</option>
+              <option value="older">Anteriores</option>
+            </select>
+          </div>
+          <div class="catalog-filter-block">
+            <h3>Libros más pedidos</h3>
+            <label class="catalog-checkbox">
+              <input type="checkbox" data-popular-filter />
+              <span>Solo más solicitados</span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="catalog-results">
+          <div class="catalog-grid" id="catalog-grid">
+            <div
+              style="grid-column:1/-1;text-align:center;padding:3rem;color:#94a3b8;"
+            >
+              Cargando catálogo...
+            </div>
+          </div>
+          <div class="catalog-empty" data-catalog-empty>
+            No se encontraron libros con los filtros actuales.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <AppFooter />
+  </div>
+</MainLayout>
+
+<script>
+  import { getSession, apiFetch } from "../../lib/auth.js";
+
+  import {
+    DEFAULT_BOOK_COVER,
+    getBookImageUrl,
+    buildCategoryCounts,
+    sortPopularBooks,
+    filterCatalogBooks,
+    loadCatalogFromApi,
+  } from "../../lib/catalog.js";
+
+  /*
+    Obtenemos la sesión actual.
+
+    Si el usuario no inició sesión:
+    session será null.
+
+    Si inició sesión:
+    session tendrá datos como:
+    - id
+    - role
+    - token
+    - dashboard
+  */
+  const session = getSession();
+
+  const searchInput = document.querySelector(
+    "[data-catalog-search]",
+  ) as HTMLInputElement | null;
+
+  const availableCheckbox = document.querySelector(
+    "[data-available-filter]",
+  ) as HTMLInputElement | null;
+
+  const yearSelect = document.querySelector(
+    "[data-year-filter]",
+  ) as HTMLSelectElement | null;
+
+  const popularCheckbox = document.querySelector(
+    "[data-popular-filter]",
+  ) as HTMLInputElement | null;
+
+  const resultsCount = document.querySelector("[data-results-count]");
+  const emptyState = document.querySelector("[data-catalog-empty]");
+  const catalogGrid = document.getElementById("catalog-grid")!;
+  const categoryContainer = document.getElementById("category-filters")!;
+
+  /*
+    Variables principales del catálogo.
+
+    allBooks:
+    Guarda todos los libros cargados desde backend.
+
+    popularBookIds:
+    Guarda los IDs de libros más solicitados.
+
+    popularBooksOrder:
+    Guarda el orden de libros más solicitados para ordenar correctamente.
+
+    currentCategory:
+    Guarda la categoría seleccionada en el filtro.
+  */
+  let allBooks: any[] = [];
+  let popularBookIds: Set<number> = new Set();
+  let popularBooksOrder: number[] = [];
+  let currentCategory = "all";
+
+  /*
+    Carga el catálogo usando la función testeada en catalog.js.
+
+    Antes esta pantalla hacía fetch manual a:
+    - /libros
+    - /catalogo/mas-solicitados
+    - /ejemplares/libro/:id
+
+    Ahora esa lógica vive en:
+    src/lib/catalog.js
+
+    Ventaja:
+    La lógica ya tiene unit test.
+  */
+  async function loadCatalog() {
+    try {
+      const result = await loadCatalogFromApi();
+
+      allBooks = result.books;
+      popularBookIds = result.popularBookIds;
+      popularBooksOrder = result.popularBooksOrder;
+
+      buildCategoryFilters();
+      renderBooks();
+    } catch {
+      catalogGrid.innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:#dc2626;">Error al cargar el catálogo</div>';
+    }
+  }
+
+  /*
+    Construye los botones de categorías.
+
+    Usa buildCategoryCounts() desde catalog.js,
+    función que ya fue testeada.
+  */
+  function buildCategoryFilters() {
+    const catMap = buildCategoryCounts(allBooks);
+
+    let html =
+      '<button type="button" class="catalog-filter-chip is-active" data-category-filter="all">Todas</button>';
+
+    Object.entries(catMap).forEach(([name, count]) => {
+      html += `
+        <button
+          type="button"
+          class="catalog-filter-chip"
+          data-category-filter="${name}"
+        >
+          <span>${name}</span>
+          <small>${count}</small>
+        </button>
+      `;
+    });
+
+    categoryContainer.innerHTML = html;
+
+    categoryContainer
+      .querySelectorAll("[data-category-filter]")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentCategory =
+            (btn as HTMLElement).dataset.categoryFilter || "all";
+
+          categoryContainer
+            .querySelectorAll("[data-category-filter]")
+            .forEach((button) => button.classList.remove("is-active"));
+
+          btn.classList.add("is-active");
+
+          renderBooks();
+        });
+      });
+  }
+
+  /*
+    Renderiza los libros en pantalla.
+
+    Aquí ya no hacemos manualmente todos los filtros.
+    Usamos filterCatalogBooks(), que ya está probado con Jest.
+  */
+  function renderBooks() {
+    const search = searchInput?.value?.trim().toLowerCase() || "";
+    const availableOnly = !!availableCheckbox?.checked;
+    const yearRange = yearSelect?.value || "all";
+    const popularOnly = !!popularCheckbox?.checked;
+
+    /*
+      Si el filtro de "más solicitados" está activo,
+      primero ordenamos los libros según el orden del backend.
+    */
+    const booksToRender = popularOnly
+      ? sortPopularBooks(allBooks, popularBooksOrder)
+      : allBooks;
+
+    /*
+      Aplicamos filtros desde catalog.js:
+      - búsqueda
+      - categoría
+      - disponibilidad
+      - año
+      - libros populares
+    */
+    const filtered = filterCatalogBooks(booksToRender, {
+      search,
+      currentCategory,
+      availableOnly,
+      yearRange,
+      popularOnly,
+      popularBookIds,
+    });
+
+    if (resultsCount) {
+      resultsCount.textContent = `${filtered.length} libros`;
+    }
+
+    if (emptyState) {
+      (emptyState as HTMLElement).classList.toggle(
+        "is-visible",
+        filtered.length === 0,
+      );
+    }
+
+    if (!filtered.length) {
+      catalogGrid.innerHTML = "";
+      return;
+    }
+
+    catalogGrid.innerHTML = filtered
+      .map((book) => {
+        /*
+          getBookImageUrl() también está testeada.
+
+          Esto evita el error anterior donde una URL externa se convertía en:
+          http://localhost:3000/uploads/https://...
+        */
+        const imgUrl = getBookImageUrl(book.imagen_url);
+        const isAvail = book._status === "Disponible";
+
+        const fechasPrestado = (book._ejemplares || [])
+          .filter(
+            (ejemplar: any) =>
+              ejemplar.estado === "prestado" &&
+              ejemplar.fecha_devolucion_estimada,
+          )
+          .map((ejemplar: any) =>
+            new Date(ejemplar.fecha_devolucion_estimada).getTime(),
+          )
+          .filter((time: number) => !Number.isNaN(time));
+
+        const fechaEstimada = fechasPrestado.length
+          ? new Date(Math.min(...fechasPrestado)).toLocaleDateString("es-MX")
+          : null;
+
+        const detailUrl = `/catalogo/detalle?id=${book.id}`;
+        const loginUrl = `/login?next=${encodeURIComponent(detailUrl)}`;
+
+        return `
+          <article class="catalog-book-card ${!isAvail ? "is-offset" : ""}">
+            <div class="catalog-book-card__image">
+              <img
+                src="${imgUrl}"
+                alt="${book.titulo || "Libro"}"
+                onerror="this.onerror=null;this.src='${DEFAULT_BOOK_COVER}';"
+              />
+
+              <div class="catalog-book-card__ref">
+                Ref. ${book.id}
+              </div>
+            </div>
+
+            <div class="catalog-book-card__body">
+              <div class="catalog-book-card__status">
+                <span class="catalog-dot ${
+                  isAvail ? "is-available" : "is-borrowed"
+                }"></span>
+
+                <span>
+                  ${book._status} ${isAvail ? `(${book._disponibles})` : ""}
+                </span>
+              </div>
+
+              <h3>${book.titulo}</h3>
+
+              <p>
+                ${book.autor || "—"}, ${book.anio || "—"}
+              </p>
+
+              ${
+                !isAvail && fechaEstimada
+                  ? `<p style="margin-top:0.25rem;color:#b45309;font-size:0.78rem;">Disponible estimado: ${fechaEstimada}</p>`
+                  : ""
+              }
+
+              <div class="catalog-book-card__actions" style="display:flex;gap:0.5rem;margin-top:auto;">
+                <a
+                  href="${detailUrl}"
+                  class="catalog-book-card__button catalog-book-card__button--primary"
+                  style="flex:1;text-align:center;text-decoration:none;"
+                >
+                  ${
+                    session?.role === "estudiante" && isAvail
+                      ? "Elegir ejemplar"
+                      : "Ver detalles"
+                  }
+                </a>
+
+                ${
+                  session?.role === "estudiante" && !isAvail
+                    ? `<button
+                        class="catalog-book-card__button catalog-book-card__button--secondary"
+                        data-reserve-book="${book.id}"
+                        style="flex:1;"
+                      >
+                        Reservar
+                      </button>`
+                    : !session
+                      ? `<a
+                          href="${loginUrl}"
+                          class="catalog-book-card__button catalog-book-card__button--secondary"
+                          style="flex:1;text-align:center;text-decoration:none;"
+                        >
+                          Iniciar sesión
+                        </a>`
+                      : ""
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    /*
+      Este bloque se mantiene porque reservar sí es una acción de usuario.
+      Usa apiFetch desde auth.js para enviar la reserva al backend.
+    */
+    if (session?.role === "estudiante") {
+      document.querySelectorAll("[data-reserve-book]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const bookId = (btn as HTMLElement).dataset.reserveBook;
+          const book = allBooks.find((item: any) => item.id === Number(bookId));
+
+          if (!confirm(`¿Reservar "${book?.titulo}"?`)) return;
+
+          try {
+            const res = await apiFetch("/reservations", {
+              method: "POST",
+              body: JSON.stringify({
+                libro_id: Number(bookId),
+                usuario_id: session.id,
+              }),
+            });
+
+            if (!res.ok) {
+              const err = await res.json();
+              throw new Error(err.error || "Error al reservar");
+            }
+
+            showToast("Reserva creada correctamente", true);
+            loadCatalog();
+          } catch (error: any) {
+            showToast(error.message || "No se pudo reservar", false);
+          }
+        });
+      });
+    }
+  }
+
+  /*
+    Cada vez que cambia un filtro,
+    volvemos a renderizar usando las funciones testeadas.
+  */
+  searchInput?.addEventListener("input", renderBooks);
+  availableCheckbox?.addEventListener("change", renderBooks);
+  yearSelect?.addEventListener("change", renderBooks);
+  popularCheckbox?.addEventListener("change", renderBooks);
+
+  /*
+    Toast simple para mostrar mensajes de éxito o error.
+  */
+  function showToast(message: string, ok: boolean) {
+    const toast = document.createElement("div");
+    toast.className = `toast ${ok ? "toast--ok" : "toast--err"}`;
+    toast.textContent = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.remove(), 3500);
+  }
+
+  loadCatalog();
+</script>

@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca subir al repositorio)
+.env
+.env.local
+.env.development
+.env.production
+Media/uploads/*
+!Media/uploads/.gitkeep
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Build / compilados (por si agregas TypeScript después)
+dist/
+build/
+/node_modules

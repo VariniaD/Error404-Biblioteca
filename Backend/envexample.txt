@@ -1,0 +1,18 @@
+# Base de datos
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=biblioteca_xyz
+DB_USER=root
+DB_PASSWORD=root
+
+# Servidor
+PORT=3000
+NODE_ENV=development
+
+#Con esto instalas todas las dependencias necesarias para el proyecto, ejecuta este comando en la terminal dentro de la carpeta Backend
+#npm install express sequelize mysql2 dotenv bcryptjs jsonwebtoken cors
+#npm install -D nodemon
+#npm install multer
+#npm instal xlsx
+#Y lo corres con 
+#nodemon index.js

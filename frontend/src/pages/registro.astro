@@ -1,0 +1,260 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import AppFooter from "../components/shared/AppFooter.astro";
+import "../styles/register.css";
+---
+
+<MainLayout title="Registro | Biblioteca XYZ">
+  <div class="register-page">
+    <main class="register-main">
+      <section class="register-shell">
+        <aside class="register-brand">
+          <div>
+            <div class="register-brand__top">
+              <span class="material-symbols-outlined register-brand__icon">
+                account_balance
+              </span>
+
+              <div class="register-brand__name">
+                Biblioteca<br />XYZ
+              </div>
+            </div>
+
+            <h1>Portal de Registro Académico</h1>
+
+            <p>
+              Crea tu cuenta para acceder al catálogo, realizar reservas y
+              consultar tus préstamos dentro del sistema bibliotecario.
+            </p>
+          </div>
+
+          <div class="register-brand__note">
+            <span class="material-symbols-outlined">verified_user</span>
+            <div>
+              <strong>Acceso estudiantil</strong>
+              <small>
+                La matrícula se genera automáticamente al completar el registro.
+              </small>
+            </div>
+          </div>
+        </aside>
+
+        <section class="register-card">
+          <header class="register-card__header">
+            <span>Formulario de afiliación</span>
+            <h2>Crea tu cuenta institucional</h2>
+            <p>
+              Completa tus datos básicos. Luego podrás iniciar sesión con tu
+              correo y contraseña.
+            </p>
+          </header>
+
+          <div class="register-alert" data-register-alert></div>
+
+          <form class="register-form" data-register-form novalidate>
+            <div class="register-grid">
+              <div class="register-field">
+                <label for="nombre">Nombre</label>
+                <input
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  placeholder="Ej. Gabriela"
+                  autocomplete="given-name"
+                />
+                <small data-field-error="nombre"></small>
+              </div>
+
+              <div class="register-field">
+                <label for="apellido">Apellido</label>
+                <input
+                  id="apellido"
+                  name="apellido"
+                  type="text"
+                  placeholder="Ej. Delgado"
+                  autocomplete="family-name"
+                />
+                <small data-field-error="apellido"></small>
+              </div>
+
+              <div class="register-field register-field--full">
+                <label for="correo">Correo electrónico</label>
+                <input
+                  id="correo"
+                  name="correo"
+                  type="email"
+                  placeholder="Ej. estudiante@universidad.edu"
+                  autocomplete="email"
+                />
+                <small data-field-error="correo"></small>
+              </div>
+
+              <div class="register-field">
+                <label for="password">Contraseña</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Mínimo 6 caracteres"
+                  autocomplete="new-password"
+                />
+                <small data-field-error="password"></small>
+              </div>
+
+              <div class="register-field">
+                <label for="confirmPassword">Confirmar contraseña</label>
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  placeholder="Repite tu contraseña"
+                  autocomplete="new-password"
+                />
+                <small data-field-error="confirmPassword"></small>
+              </div>
+            </div>
+
+            <div class="register-info">
+              <span class="material-symbols-outlined">info</span>
+              <p>
+                Tu cuenta se registrará con rol de estudiante. El administrador
+                podrá gestionar otros roles desde el panel correspondiente.
+              </p>
+            </div>
+
+            <button class="register-submit" type="submit">
+              <span>Registrar cuenta</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+
+            <div class="register-login-link">
+              <span>¿Ya tienes una cuenta?</span>
+              <a href="/login">Inicia sesión aquí</a>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <AppFooter />
+  </div>
+</MainLayout>
+
+<script>
+  import { registerUser } from "../lib/register.js";
+
+  const form = document.querySelector(
+    "[data-register-form]",
+  ) as HTMLFormElement | null;
+
+  const alertBox = document.querySelector(
+    "[data-register-alert]",
+  ) as HTMLElement | null;
+
+  const nombreInput = document.querySelector("#nombre") as HTMLInputElement | null;
+  const apellidoInput = document.querySelector("#apellido") as HTMLInputElement | null;
+  const correoInput = document.querySelector("#correo") as HTMLInputElement | null;
+  const passwordInput = document.querySelector("#password") as HTMLInputElement | null;
+  const confirmPasswordInput = document.querySelector(
+    "#confirmPassword",
+  ) as HTMLInputElement | null;
+
+  const fieldNames = [
+    "nombre",
+    "apellido",
+    "correo",
+    "password",
+    "confirmPassword",
+  ];
+
+  function showAlert(message: string, type: "error" | "success" = "error") {
+    if (!alertBox) return;
+
+    alertBox.textContent = message;
+    alertBox.className = `register-alert is-visible is-${type}`;
+  }
+
+  function clearAlert() {
+    if (!alertBox) return;
+
+    alertBox.textContent = "";
+    alertBox.className = "register-alert";
+  }
+
+  function setFieldError(fieldName: string, message: string) {
+    const errorElement = document.querySelector(
+      `[data-field-error="${fieldName}"]`,
+    ) as HTMLElement | null;
+
+    const input = document.querySelector(`#${fieldName}`) as HTMLInputElement | null;
+
+    if (errorElement) {
+      errorElement.textContent = message;
+      errorElement.classList.add("is-visible");
+    }
+
+    if (input) {
+      input.classList.add("is-invalid");
+    }
+  }
+
+  function clearFieldError(fieldName: string) {
+    const errorElement = document.querySelector(
+      `[data-field-error="${fieldName}"]`,
+    ) as HTMLElement | null;
+
+    const input = document.querySelector(`#${fieldName}`) as HTMLInputElement | null;
+
+    if (errorElement) {
+      errorElement.textContent = "";
+      errorElement.classList.remove("is-visible");
+    }
+
+    if (input) {
+      input.classList.remove("is-invalid");
+    }
+  }
+
+  function clearAllErrors() {
+    clearAlert();
+    fieldNames.forEach((fieldName) => clearFieldError(fieldName));
+  }
+
+  nombreInput?.addEventListener("input", () => clearFieldError("nombre"));
+  apellidoInput?.addEventListener("input", () => clearFieldError("apellido"));
+  correoInput?.addEventListener("input", () => clearFieldError("correo"));
+  passwordInput?.addEventListener("input", () => clearFieldError("password"));
+  confirmPasswordInput?.addEventListener("input", () =>
+    clearFieldError("confirmPassword"),
+  );
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearAllErrors();
+
+    const result = await registerUser({
+      nombre: nombreInput?.value || "",
+      apellido: apellidoInput?.value || "",
+      correo: correoInput?.value || "",
+      password: passwordInput?.value || "",
+      confirmPassword: confirmPasswordInput?.value || "",
+    });
+
+    if (!result.ok) {
+      Object.entries(result.errors || {}).forEach(([fieldName, message]) => {
+        setFieldError(fieldName, String(message));
+      });
+
+      showAlert(result.message || "No se pudo registrar la cuenta.");
+      return;
+    }
+
+    showAlert(result.message, "success");
+
+    form.reset();
+
+    setTimeout(() => {
+      window.location.href = "/login";
+    }, 1400);
+  });
+</script>

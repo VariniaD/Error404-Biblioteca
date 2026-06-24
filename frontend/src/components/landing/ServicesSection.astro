@@ -1,0 +1,44 @@
+---
+import { services, highlights } from "../../data/landingData";
+---
+
+<section class="landing-services">
+  <div class="landing-container landing-services__grid">
+    <div class="landing-services__cards">
+      {services.map((service) => (
+        <article class:list={["landing-service-card", service.tone]}>
+          <span class="material-symbols-outlined">{service.icon}</span>
+          <h4>{service.title}</h4>
+          <p>{service.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="landing-services__content">
+<span class="landing-kicker">Nuestro ecosistema</span>
+<h2 class="landing-services__title">
+  Elevando el <br />
+  estándar académico
+</h2>
+
+<p class="landing-services__text">
+  Biblioteca XYZ es más que un repositorio. Es un ecosistema moderno
+  diseñado para impulsar el aprendizaje, la investigación y el acceso
+  ordenado a recursos académicos de calidad.
+</p>
+
+      <ul class="landing-checklist">
+        {highlights.map((item) => (
+          <li>
+            <span class="material-symbols-outlined">check_circle</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <a href="/catalogo" class="landing-btn landing-btn--secondary">
+        Explorar el catálogo
+      </a>
+    </div>
+  </div>
+</section>

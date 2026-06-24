@@ -1,0 +1,25 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import LandingNavbar from "../components/landing/LandingNavbar.astro";
+import HeroSection from "../components/landing/HeroSection.astro";
+import QuickStats from "../components/landing/QuickStats.astro";
+import NewAcquisitions from "../components/landing/NewAcquisitions.astro";
+import ServicesSection from "../components/landing/ServicesSection.astro";
+import AppFooter from "../components/shared/AppFooter.astro";
+import "../styles/landing.css";
+---
+
+<MainLayout title="Biblioteca XYZ | Inicio">
+  <div class="landing-page">
+    <LandingNavbar />
+
+    <main>
+      <HeroSection />
+      <QuickStats />
+      <NewAcquisitions />
+      <ServicesSection />
+    </main>
+
+    <AppFooter />
+  </div>
+</MainLayout>
