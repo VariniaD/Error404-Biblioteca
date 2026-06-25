@@ -4,6 +4,7 @@ npm run dev Levanta el servidor con nodemon
 
 Tests unitarios
 npm test              Corre todos los tests unitarios
+
 npm run test:watch    Tests en modo watch (re-ejecuta al guardar)
 npm run test:coverage Tests unitarios + reporte de cobertura en coverage/
 npm run test:stare    Tests unitarios + s/jest-stare/index.html
