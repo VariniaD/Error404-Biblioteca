@@ -1,6 +1,6 @@
 Backend
 
-npm run dev Levanta el servidor con nodemon (reinicia al guardar)
+npm run dev Levanta el servidor con nodemon
 
 Tests unitarios
 npm test              Corre todos los tests unitarios
