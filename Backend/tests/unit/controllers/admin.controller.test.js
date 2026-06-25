@@ -23,6 +23,8 @@ jest.mock('pdfkit', () => {
     text: jest.fn().mockReturnThis(),
     moveDown: jest.fn().mockReturnThis(),
     addPage: jest.fn().mockReturnThis(),
+    font: jest.fn().mockReturnThis(),
+    fillColor: jest.fn().mockReturnThis(),
     pipe: jest.fn(),
     end: jest.fn(),
     y: 100,
@@ -54,6 +56,10 @@ const {
   obtenerLibrosMasPrestados,
   obtenerReportes,
   exportUsuariosMasPrestamos,
+  exportUsuariosMasPrestamosPdf,
+  exportUsuariosMasPrestamosExcel,
+  exportReportesPdf,
+  exportReportesExcel,
   obtenerAuditoria,
 } = require('../../../controllers/admin.controller');
 
@@ -624,6 +630,268 @@ describe('admin.controller unit tests', () => {
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
         error: 'No se pudo exportar el ranking de usuarios con m\u00e1s pr\u00e9stamos',
+      });
+    });
+  });
+
+  // ===========================================================================
+  // BLOQUE L - exportUsuariosMasPrestamosPdf
+  // Responsabilidad: generar y enviar un PDF con el ranking de usuarios;
+  //                  usa PDFDocument, hace pipe directo a la respuesta
+  // ===========================================================================
+  describe('exportUsuariosMasPrestamosPdf', () => {
+    let mockDocInstance;
+
+    // jest.resetAllMocks() del beforeEach externo limpia mockImplementation de PDFDocument,
+    // por eso se reconstruye el doc fake aqui antes de cada test del bloque
+    beforeEach(() => {
+      const PDFDocument = require('pdfkit');
+      mockDocInstance = {
+        fontSize: jest.fn().mockReturnThis(),
+        text: jest.fn().mockReturnThis(),
+        moveDown: jest.fn().mockReturnThis(),
+        addPage: jest.fn().mockReturnThis(),
+        font: jest.fn().mockReturnThis(),
+        fillColor: jest.fn().mockReturnThis(),
+        pipe: jest.fn(),
+        end: jest.fn(),
+        y: 100,
+      };
+      PDFDocument.mockImplementation(() => mockDocInstance);
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST L1 - Happy path: envia PDF con los headers y pipe correctos
+    // -------------------------------------------------------------------------
+    test('L1: genera el PDF, asigna headers y hace pipe a la respuesta', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockResolvedValue([makePrestamoConUsuario(1, 4)]);
+
+      // ACT
+      await exportUsuariosMasPrestamosPdf(req, res);
+
+      // ASSERT
+      expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'application/pdf');
+      expect(res.setHeader).toHaveBeenCalledWith(
+        'Content-Disposition',
+        'attachment; filename="usuarios-mas-prestamos.pdf"'
+      );
+      expect(mockDocInstance.pipe).toHaveBeenCalledWith(res);
+      expect(mockDocInstance.end).toHaveBeenCalled();
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST L2 - Error: retorna 500 si falla la consulta de usuarios
+    // -------------------------------------------------------------------------
+    test('L2: retorna 500 si falla la consulta', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockRejectedValue(new Error('db error'));
+
+      // ACT
+      await exportUsuariosMasPrestamosPdf(req, res);
+
+      // ASSERT
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'No se pudo exportar el ranking de usuarios con m\u00e1s pr\u00e9stamos en PDF',
+      });
+    });
+  });
+
+  // ===========================================================================
+  // BLOQUE M - exportUsuariosMasPrestamosExcel
+  // Responsabilidad: generar y enviar un Excel (.xlsx) con el ranking de usuarios
+  // ===========================================================================
+  describe('exportUsuariosMasPrestamosExcel', () => {
+
+    // jest.resetAllMocks() limpia los mockReturnValue del modulo xlsx;
+    // se restauran aqui para que cada test los tenga disponibles
+    beforeEach(() => {
+      const xlsx = require('xlsx');
+      xlsx.utils.book_new.mockReturnValue({});
+      xlsx.utils.json_to_sheet.mockReturnValue({});
+      xlsx.write.mockReturnValue(Buffer.from('excel_data'));
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST M1 - Happy path: envia el buffer Excel con los headers correctos
+    // -------------------------------------------------------------------------
+    test('M1: genera el Excel y lo envia con Content-Disposition correcto', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockResolvedValue([makePrestamoConUsuario(1, 4)]);
+
+      // ACT
+      await exportUsuariosMasPrestamosExcel(req, res);
+
+      // ASSERT
+      expect(res.setHeader).toHaveBeenCalledWith(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      );
+      expect(res.setHeader).toHaveBeenCalledWith(
+        'Content-Disposition',
+        'attachment; filename="usuarios-mas-prestamos.xlsx"'
+      );
+      expect(res.send).toHaveBeenCalledWith(Buffer.from('excel_data'));
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST M2 - Error: retorna 500 si falla la consulta de usuarios
+    // -------------------------------------------------------------------------
+    test('M2: retorna 500 si falla la consulta', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockRejectedValue(new Error('db error'));
+
+      // ACT
+      await exportUsuariosMasPrestamosExcel(req, res);
+
+      // ASSERT
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'No se pudo exportar el ranking de usuarios con m\u00e1s pr\u00e9stamos en Excel',
+      });
+    });
+  });
+
+  // ===========================================================================
+  // BLOQUE N - exportReportesExcel
+  // Responsabilidad: generar y enviar un Excel con el reporte completo de biblioteca
+  //                  (resumen de prestamos, top usuarios y top libros en hojas separadas)
+  // ===========================================================================
+  describe('exportReportesExcel', () => {
+
+    beforeEach(() => {
+      const xlsx = require('xlsx');
+      xlsx.utils.book_new.mockReturnValue({});
+      xlsx.utils.json_to_sheet.mockReturnValue({});
+      xlsx.write.mockReturnValue(Buffer.from('excel_data'));
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST N1 - Happy path: envia el buffer Excel con los headers correctos
+    // -------------------------------------------------------------------------
+    test('N1: genera el Excel de reportes y lo envia con Content-Disposition correcto', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      // getAllReports llama getLoansByStatusReport (1er findAll) y getTopUsersReport (2do findAll)
+      // en Promise.all, por lo que el orden de llamadas sigue el orden del array
+      Prestamo.findAll.mockResolvedValueOnce([makePrestamoActivo(1)]);
+      Prestamo.findAll.mockResolvedValueOnce([makePrestamoConUsuario(1, 3)]);
+      sequelize.query.mockResolvedValue([
+        { libro_id: 1, titulo: 'El Quijote', autor: 'Cervantes', cant_prestamos: '5' },
+      ]);
+
+      // ACT
+      await exportReportesExcel(req, res);
+
+      // ASSERT
+      expect(res.setHeader).toHaveBeenCalledWith(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      );
+      expect(res.setHeader).toHaveBeenCalledWith(
+        'Content-Disposition',
+        'attachment; filename="reportes-biblioteca.xlsx"'
+      );
+      expect(res.send).toHaveBeenCalledWith(Buffer.from('excel_data'));
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST N2 - Error: retorna 500 si falla alguna sub-consulta
+    // -------------------------------------------------------------------------
+    test('N2: retorna 500 si falla una consulta interna', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockRejectedValue(new Error('db error'));
+
+      // ACT
+      await exportReportesExcel(req, res);
+
+      // ASSERT
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'No se pudieron exportar los reportes en Excel',
+      });
+    });
+  });
+
+  // ===========================================================================
+  // BLOQUE O - exportReportesPdf
+  // Responsabilidad: generar y enviar un PDF con el reporte completo de biblioteca;
+  //                  incluye tablas de prestamos activos/vencidos/devueltos, top
+  //                  usuarios y top libros; usa addPdfTableSection internamente
+  // ===========================================================================
+  describe('exportReportesPdf', () => {
+    let mockDocInstance;
+
+    beforeEach(() => {
+      const PDFDocument = require('pdfkit');
+      mockDocInstance = {
+        fontSize: jest.fn().mockReturnThis(),
+        text: jest.fn().mockReturnThis(),
+        moveDown: jest.fn().mockReturnThis(),
+        addPage: jest.fn().mockReturnThis(),
+        font: jest.fn().mockReturnThis(),
+        fillColor: jest.fn().mockReturnThis(),
+        pipe: jest.fn(),
+        end: jest.fn(),
+        y: 100,
+      };
+      PDFDocument.mockImplementation(() => mockDocInstance);
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST O1 - Happy path: envia PDF con los headers y pipe correctos
+    // -------------------------------------------------------------------------
+    test('O1: genera el PDF de reportes, asigna headers y hace pipe a la respuesta', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockResolvedValueOnce([makePrestamoActivo(1)]);
+      Prestamo.findAll.mockResolvedValueOnce([makePrestamoConUsuario(1, 3)]);
+      sequelize.query.mockResolvedValue([
+        { libro_id: 1, titulo: 'El Quijote', autor: 'Cervantes', cant_prestamos: '5' },
+      ]);
+
+      // ACT
+      await exportReportesPdf(req, res);
+
+      // ASSERT
+      expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'application/pdf');
+      expect(res.setHeader).toHaveBeenCalledWith(
+        'Content-Disposition',
+        'attachment; filename="reportes-biblioteca.pdf"'
+      );
+      expect(mockDocInstance.pipe).toHaveBeenCalledWith(res);
+      expect(mockDocInstance.end).toHaveBeenCalled();
+    });
+
+    // -------------------------------------------------------------------------
+    // TEST O2 - Error: retorna 500 si falla alguna sub-consulta
+    // -------------------------------------------------------------------------
+    test('O2: retorna 500 si falla una consulta interna', async () => {
+      // ARRANGE
+      const req = { user: adminUser };
+      const res = createMockResExport();
+      Prestamo.findAll.mockRejectedValue(new Error('db error'));
+
+      // ACT
+      await exportReportesPdf(req, res);
+
+      // ASSERT
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'No se pudieron exportar los reportes en PDF',
       });
     });
   });

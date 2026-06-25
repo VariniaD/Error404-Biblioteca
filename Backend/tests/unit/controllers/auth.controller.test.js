@@ -1,5 +1,5 @@
-jest.mock('../../../controllers/user.controller', () => ({
-    crearUsuario: jest.fn(),
+jest.mock('../../../services/user.service', () => ({
+    createUser: jest.fn(),
 }));
 
 jest.mock('../../../models', () => ({
@@ -20,7 +20,7 @@ jest.mock('jsonwebtoken', () => ({
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Usuario } = require('../../../models');
-const { crearUsuario } = require('../../../controllers/user.controller');
+const userService = require('../../../services/user.service');
 const { login, register } = require('../../../controllers/auth.controller');
 
 const createMockRes = () => {
@@ -112,7 +112,7 @@ describe('auth.controller unit tests', () => {
             });
         });
 
-        test('inyecta rol_id y max_prestamos y delega en crearUsuario', async () => {
+        test('delega en userService.createUser con rol_id=3 y max_prestamos=3 y responde 201', async () => {
             const req = {
                 body: {
                     nombre: 'Ana',
@@ -122,13 +122,21 @@ describe('auth.controller unit tests', () => {
                 },
             };
             const res = createMockRes();
-            crearUsuario.mockResolvedValue(undefined);
+            const nuevoUsuario = { id: 1, nombre: 'Ana', correo: 'ana@mail.com' };
+            userService.createUser.mockResolvedValue(nuevoUsuario);
 
             await register(req, res);
 
-            expect(req.body.rol_id).toBe(3);
-            expect(req.body.max_prestamos).toBe(3);
-            expect(crearUsuario).toHaveBeenCalledWith(req, res);
+            expect(userService.createUser).toHaveBeenCalledWith({
+                nombre: 'Ana',
+                apellido: 'Perez',
+                correo: 'ana@mail.com',
+                password: '123456',
+                rol_id: 3,
+                max_prestamos: 3,
+            });
+            expect(res.status).toHaveBeenCalledWith(201);
+            expect(res.json).toHaveBeenCalledWith(nuevoUsuario);
         });
     });
 });
