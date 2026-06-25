@@ -7,7 +7,8 @@
     "test": "cross-env NODE_ENV=test jest --runInBand",
     "test:watch": "cross-env NODE_ENV=test jest --watch",
     "test:coverage": "cross-env NODE_ENV=test jest --coverage",
-    "test:stare": "cross-env NODE_ENV=test jest --runInBand --reporters=default --reporters=jest-stare"
+    "test:stare": "cross-env NODE_ENV=test jest --runInBand --reporters=default --reporters=jest-stare",
+    "test:integration": "cross-env NODE_ENV=test DB_NAME=biblioteca_test jest --config jest.integration.config.js --runInBand"
   },
   "keywords": [],
   "author": "",
@@ -33,6 +34,10 @@
     "supertest": "^7.2.2"
   },
   "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/tests/integration/"
+    ],
     "reporters": [
       "default",
       "jest-stare"
