@@ -632,7 +632,7 @@ describe("librarianReservations.js - filtros y filas", () => {
         ejemplar: "CC-001",
         fechaSolicitud: "2026-06-08T00:00:00.000Z",
         estado: "disponible",
-        estadoLabel: "Pendiente",
+        estadoLabel: "Disponible",
         canAccept: true,
         canReject: true,
       },
@@ -893,33 +893,15 @@ describe("librarianReservations.js - rejectLoanRequest()", () => {
 });
 
 describe("librarianReservations.js - acceptLoanRequest()", () => {
-  test("debe aceptar solicitud creando préstamo y completando reserva", async () => {
-    /*
-      Primera llamada:
-      POST /loans
-
-      Segunda llamada:
-      PUT /reservations/:id
-    */
-    apiFetchMock
-      .mockResolvedValueOnce(
-        createMockResponse({
-          prestamo: {
-            id: 100,
-            usuario_id: 7,
-            ejemplar_id: 20,
-            estado: "activo",
-          },
+  test("debe aceptar solicitud completando la reserva", async () => {
+    apiFetchMock.mockResolvedValueOnce(
+      createMockResponse({
+        reserva: buildReservation({
+          id: 2,
+          estado: "completada",
         }),
-      )
-      .mockResolvedValueOnce(
-        createMockResponse({
-          reserva: buildReservation({
-            id: 2,
-            estado: "completada",
-          }),
-        }),
-      );
+      }),
+    );
 
     const result = await acceptLoanRequest(
       buildOnlineRequest({
@@ -934,18 +916,7 @@ describe("librarianReservations.js - acceptLoanRequest()", () => {
       },
     );
 
-    expect(apiFetchMock).toHaveBeenNthCalledWith(1, "/loans", {
-      method: "POST",
-      body: JSON.stringify({
-        usuario_id: 7,
-        ejemplar_id: 20,
-        bibliotecario_id: 2,
-        fecha_inicio: "2026-06-08",
-        fecha_vencimiento: "2026-06-22",
-      }),
-    });
-
-    expect(apiFetchMock).toHaveBeenNthCalledWith(2, "/reservations/2", {
+    expect(apiFetchMock).toHaveBeenCalledWith("/reservations/2", {
       method: "PUT",
       body: JSON.stringify({
         estado: "completada",
@@ -954,7 +925,7 @@ describe("librarianReservations.js - acceptLoanRequest()", () => {
 
     expect(result.ok).toBe(true);
     expect(result.message).toBe(LIBRARIAN_RESERVATION_MESSAGES.requestAccepted);
-    expect(result.loan.estado).toBe("activo");
+    expect(result.loan).toBeNull();
     expect(result.reservation.estado).toBe("completada");
   });
 
@@ -999,11 +970,11 @@ test("no debe llamar al backend si la solicitud no tiene ejemplar", async () => 
   expect(apiFetchMock).not.toHaveBeenCalled();
 });
 
-  test("debe manejar error del backend al crear préstamo", async () => {
+  test("debe manejar error del backend al completar la reserva", async () => {
     apiFetchMock.mockResolvedValueOnce(
       createMockResponse(
         {
-          error: "El ejemplar no está disponible",
+          error: "No se pudo completar la reserva",
         },
         false,
         400,
@@ -1023,51 +994,11 @@ test("no debe llamar al backend si la solicitud no tiene ejemplar", async () => 
     );
 
     expect(result.ok).toBe(false);
-    expect(result.message).toBe("El ejemplar no está disponible");
+    expect(result.message).toBe("No se pudo completar la reserva");
     expect(result.loan).toBeNull();
     expect(result.reservation).toBeNull();
 
     expect(apiFetchMock).toHaveBeenCalledTimes(1);
-  });
-
-  test("debe manejar error al completar reserva después de crear préstamo", async () => {
-    apiFetchMock
-      .mockResolvedValueOnce(
-        createMockResponse({
-          prestamo: {
-            id: 100,
-            estado: "activo",
-          },
-        }),
-      )
-      .mockResolvedValueOnce(
-        createMockResponse(
-          {
-            error: "No se pudo completar la reserva",
-          },
-          false,
-          400,
-        ),
-      );
-
-    const result = await acceptLoanRequest(
-      buildOnlineRequest({
-        id: 2,
-        usuario_id: 7,
-        ejemplar_id: 20,
-      }),
-      2,
-      {
-        currentDate: new Date(2026, 5, 8),
-      },
-    );
-
-    expect(result.ok).toBe(false);
-    expect(result.message).toBe("No se pudo completar la reserva");
-    expect(result.loan.estado).toBe("activo");
-    expect(result.reservation).toBeNull();
-
-    expect(apiFetchMock).toHaveBeenCalledTimes(2);
   });
 
   test("debe manejar error de conexión al aceptar solicitud", async () => {

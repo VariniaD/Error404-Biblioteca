@@ -475,7 +475,7 @@ export function buildLoanRequestRows(requests = []) {
     ejemplar: request.ejemplar.codigo || request.ejemplar_id,
     fechaSolicitud: request.fecha_reserva,
     estado: request.estado,
-    estadoLabel: "Pendiente",
+    estadoLabel: getReservationStatusLabel(request.estado),
     canAccept: canAcceptLoanRequest(request),
     canReject: canRejectLoanRequest(request),
   }));
@@ -713,19 +713,16 @@ export async function rejectLoanRequest(reservationId) {
 }
 
 /*
-  Acepta una solicitud online y la convierte en préstamo.
+  Acepta una solicitud online y la completa.
 
   Flujo:
   1. Valida que la solicitud tenga usuario y ejemplar.
-  2. Crea préstamo con POST /loans.
-  3. Marca la reserva como completada con PUT /reservations/:id.
+  2. Marca la reserva como completada con PUT /reservations/:id.
 
-  Nota importante:
-  La operación idealmente debería ser una transacción en backend.
-  Como el dashboard actual lo hace desde frontend, aquí centralizamos
-  ese flujo para que no quede mezclado en la vista.
-*/
-export async function acceptLoanRequest(reservation, librarianId, options = {}) {
+  El backend ya se encarga de crear el préstamo y mover el ejemplar
+  a "prestado" cuando una reserva pasa a "completada".
+ */
+export async function acceptLoanRequest(reservation, librarianId, _options = {}) {
   const normalized = normalizeLibrarianReservation(reservation);
 
   const reservationValidation = validateReservationId(normalized.id);
@@ -742,49 +739,33 @@ export async function acceptLoanRequest(reservation, librarianId, options = {}) 
     };
   }
 
-  const payloadResult = buildLoanPayloadFromRequest(
-    normalized,
-    librarianId,
-    options,
-  );
-
-  if (!payloadResult.ok) {
+  if (!canAcceptLoanRequest(normalized)) {
     return {
       ok: false,
-      message: payloadResult.message,
-      errors: payloadResult.errors,
+      message: "La solicitud no tiene los datos necesarios para crear préstamo.",
+      errors: {
+        reservation: "Solicitud inválida.",
+      },
+      loan: null,
+      reservation: null,
+    };
+  }
+
+  const librarianValidation = validateLibrarianId(librarianId);
+
+  if (!librarianValidation.ok) {
+    return {
+      ok: false,
+      message: LIBRARIAN_RESERVATION_MESSAGES.validationError,
+      errors: {
+        librarianId: librarianValidation.message,
+      },
       loan: null,
       reservation: null,
     };
   }
 
   try {
-    /*
-      Primero creamos el préstamo.
-    */
-    const loanResponse = await apiFetch("/loans", {
-      method: "POST",
-      body: JSON.stringify(payloadResult.payload),
-    });
-
-    const loanData = await readJsonSafe(loanResponse);
-
-    if (!loanResponse.ok) {
-      return {
-        ok: false,
-        message: getErrorMessage(
-          loanData,
-          LIBRARIAN_RESERVATION_MESSAGES.createLoanError,
-        ),
-        errors: {},
-        loan: null,
-        reservation: null,
-      };
-    }
-
-    /*
-      Luego marcamos la solicitud como completada.
-    */
     const reservationResponse = await apiFetch(
       `/reservations/${reservationValidation.reservationId}`,
       {
@@ -805,7 +786,7 @@ export async function acceptLoanRequest(reservation, librarianId, options = {}) 
           LIBRARIAN_RESERVATION_MESSAGES.completeError,
         ),
         errors: {},
-        loan: loanData.prestamo || loanData,
+        loan: null,
         reservation: null,
       };
     }
@@ -814,7 +795,7 @@ export async function acceptLoanRequest(reservation, librarianId, options = {}) 
       ok: true,
       message: LIBRARIAN_RESERVATION_MESSAGES.requestAccepted,
       errors: {},
-      loan: loanData.prestamo || loanData,
+      loan: null,
       reservation: normalizeLibrarianReservation(
         reservationData.reserva || reservationData,
       ),
