@@ -31,9 +31,7 @@ beforeAll(async () => {
   ejemplar = await createEjemplar(libro.id, 'EJ-LOAN-001');
 });
 
-// ===========================================================================
-// POST /api/loans
-// ===========================================================================
+
 describe('POST /api/loans', () => {
 
   test('L1: bibliotecario crea un préstamo activo', async () => {
@@ -61,9 +59,7 @@ describe('POST /api/loans', () => {
   });
 });
 
-// ===========================================================================
-// GET /api/loans
-// ===========================================================================
+
 describe('GET /api/loans', () => {
 
   test('L3: bibliotecario lista todos los préstamos activos', async () => {
@@ -87,9 +83,6 @@ describe('GET /api/loans', () => {
   });
 });
 
-// ===========================================================================
-// POST /api/loans/:id/renew  — debe ir antes de devolver (L6)
-// ===========================================================================
 describe('POST /api/loans/:id/renew', () => {
 
   test('L5: renueva un préstamo activo (renovaciones pasa a 1)', async () => {
@@ -102,9 +95,7 @@ describe('POST /api/loans/:id/renew', () => {
   });
 });
 
-// ===========================================================================
-// PUT /api/loans/:id
-// ===========================================================================
+
 describe('PUT /api/loans/:id', () => {
 
   test('L6: registra la devolución y el ejemplar vuelve a disponible', async () => {

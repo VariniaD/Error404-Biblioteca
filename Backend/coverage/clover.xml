@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1782943617835" clover="3.2.0">
-  <project timestamp="1782943617835" name="All files">
+<coverage generated="1782947588267" clover="3.2.0">
+  <project timestamp="1782947588267" name="All files">
     <metrics statements="897" coveredstatements="869" conditionals="463" coveredconditionals="361" methods="132" coveredmethods="130" elements="1492" coveredelements="1360" complexity="0" loc="897" ncloc="897" packages="3" files="18" classes="18"/>
     <package name="controllers">
       <metrics statements="376" coveredstatements="364" conditionals="116" coveredconditionals="80" methods="63" coveredmethods="61"/>
-      <file name="Ejemplar.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\Ejemplar.controller.js">
+      <file name="Ejemplar.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\Ejemplar.controller.js">
         <metrics statements="25" coveredstatements="25" conditionals="12" coveredconditionals="11" methods="5" coveredmethods="5"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -32,7 +32,7 @@
         <line num="39" count="1" type="stmt"/>
         <line num="43" count="1" type="stmt"/>
       </file>
-      <file name="admin.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\admin.controller.js">
+      <file name="admin.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\admin.controller.js">
         <metrics statements="147" coveredstatements="145" conditionals="36" coveredconditionals="20" methods="24" coveredmethods="22"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -182,7 +182,7 @@
         <line num="216" count="1" type="stmt"/>
         <line num="220" count="1" type="stmt"/>
       </file>
-      <file name="auth.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\auth.controller.js">
+      <file name="auth.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\auth.controller.js">
         <metrics statements="16" coveredstatements="12" conditionals="8" coveredconditionals="4" methods="2" coveredmethods="2"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -201,7 +201,7 @@
         <line num="21" count="0" type="stmt"/>
         <line num="25" count="1" type="stmt"/>
       </file>
-      <file name="catalogo.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\catalogo.controller.js">
+      <file name="catalogo.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\catalogo.controller.js">
         <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="1" type="stmt"/>
         <line num="3" count="1" type="stmt"/>
@@ -210,7 +210,7 @@
         <line num="7" count="1" type="stmt"/>
         <line num="11" count="1" type="stmt"/>
       </file>
-      <file name="libro.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\libro.controller.js">
+      <file name="libro.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\libro.controller.js">
         <metrics statements="28" coveredstatements="22" conditionals="12" coveredconditionals="5" methods="5" coveredmethods="5"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -241,7 +241,7 @@
         <line num="45" count="0" type="stmt"/>
         <line num="49" count="1" type="stmt"/>
       </file>
-      <file name="loan.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\loan.controller.js">
+      <file name="loan.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\loan.controller.js">
         <metrics statements="62" coveredstatements="62" conditionals="18" coveredconditionals="15" methods="11" coveredmethods="11"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -306,7 +306,7 @@
         <line num="100" count="1" type="stmt"/>
         <line num="104" count="1" type="stmt"/>
       </file>
-      <file name="reservation.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\reservation.controller.js">
+      <file name="reservation.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\reservation.controller.js">
         <metrics statements="44" coveredstatements="44" conditionals="14" coveredconditionals="11" methods="8" coveredmethods="8"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -353,7 +353,7 @@
         <line num="70" count="1" type="stmt"/>
         <line num="74" count="1" type="stmt"/>
       </file>
-      <file name="user.controller.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\controllers\user.controller.js">
+      <file name="user.controller.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\controllers\user.controller.js">
         <metrics statements="48" coveredstatements="48" conditionals="16" coveredconditionals="14" methods="7" coveredmethods="7"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -407,7 +407,7 @@
     </package>
     <package name="middlewares">
       <metrics statements="29" coveredstatements="29" conditionals="16" coveredconditionals="16" methods="3" coveredmethods="3"/>
-      <file name="auth.middleware.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\middlewares\auth.middleware.js">
+      <file name="auth.middleware.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\middlewares\auth.middleware.js">
         <metrics statements="29" coveredstatements="29" conditionals="16" coveredconditionals="16" methods="3" coveredmethods="3"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -442,7 +442,7 @@
     </package>
     <package name="services">
       <metrics statements="492" coveredstatements="476" conditionals="331" coveredconditionals="265" methods="66" coveredmethods="66"/>
-      <file name="admin.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\admin.service.js">
+      <file name="admin.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\admin.service.js">
         <metrics statements="65" coveredstatements="65" conditionals="35" coveredconditionals="22" methods="24" coveredmethods="24"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -510,7 +510,7 @@
         <line num="150" count="3" type="stmt"/>
         <line num="153" count="1" type="stmt"/>
       </file>
-      <file name="auth.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\auth.service.js">
+      <file name="auth.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\auth.service.js">
         <metrics statements="22" coveredstatements="22" conditionals="20" coveredconditionals="19" methods="2" coveredmethods="2"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -535,7 +535,7 @@
         <line num="50" count="1" type="stmt"/>
         <line num="60" count="1" type="stmt"/>
       </file>
-      <file name="catalogo.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\catalogo.service.js">
+      <file name="catalogo.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\catalogo.service.js">
         <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -544,7 +544,7 @@
         <line num="6" count="3" type="stmt"/>
         <line num="20" count="1" type="stmt"/>
       </file>
-      <file name="ejemplar.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\ejemplar.service.js">
+      <file name="ejemplar.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\ejemplar.service.js">
         <metrics statements="46" coveredstatements="46" conditionals="27" coveredconditionals="23" methods="7" coveredmethods="7"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -593,7 +593,7 @@
         <line num="89" count="1" type="stmt"/>
         <line num="92" count="1" type="stmt"/>
       </file>
-      <file name="libro.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\libro.service.js">
+      <file name="libro.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\libro.service.js">
         <metrics statements="50" coveredstatements="47" conditionals="34" coveredconditionals="17" methods="5" coveredmethods="5"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -646,7 +646,7 @@
         <line num="89" count="1" type="stmt"/>
         <line num="92" count="1" type="stmt"/>
       </file>
-      <file name="loan.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\loan.service.js">
+      <file name="loan.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\loan.service.js">
         <metrics statements="141" coveredstatements="130" conditionals="81" coveredconditionals="66" methods="12" coveredmethods="12"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -790,7 +790,7 @@
         <line num="232" count="2" type="stmt"/>
         <line num="235" count="1" type="stmt"/>
       </file>
-      <file name="reservation.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\reservation.service.js">
+      <file name="reservation.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\reservation.service.js">
         <metrics statements="112" coveredstatements="110" conditionals="96" coveredconditionals="85" methods="7" coveredmethods="7"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
@@ -905,7 +905,7 @@
         <line num="179" count="2" type="stmt"/>
         <line num="182" count="1" type="stmt"/>
       </file>
-      <file name="serviceError.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\serviceError.js">
+      <file name="serviceError.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\serviceError.js">
         <metrics statements="5" coveredstatements="5" conditionals="3" coveredconditionals="2" methods="1" coveredmethods="1"/>
         <line num="3" count="50" type="cond" truecount="2" falsecount="1"/>
         <line num="4" count="50" type="stmt"/>
@@ -913,7 +913,7 @@
         <line num="6" count="50" type="stmt"/>
         <line num="10" count="7" type="stmt"/>
       </file>
-      <file name="user.service.js" path="C:\Users\leonardo\Repositories\Error404-Biblioteca\Backend\services\user.service.js">
+      <file name="user.service.js" path="C:\Users\gabid\Documents\GitHub\Error404-Biblioteca1\Backend\services\user.service.js">
         <metrics statements="45" coveredstatements="45" conditionals="35" coveredconditionals="31" methods="7" coveredmethods="7"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>

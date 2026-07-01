@@ -26,7 +26,7 @@
     "unmatched": 0,
     "updated": 0
   },
-  "startTime": 1782943672526,
+  "startTime": 1782947611191,
   "success": false,
   "testResults": [
     {
@@ -37,16 +37,16 @@
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943673259,
-        "loadTestEnvironmentEnd": 1782943672649,
-        "loadTestEnvironmentStart": 1782943672575,
-        "runtime": 609,
-        "setupAfterEnvEnd": 1782943672828,
-        "setupAfterEnvStart": 1782943672828,
-        "setupFilesEnd": 1782943672650,
-        "setupFilesStart": 1782943672650,
+        "end": 1782947611794,
+        "loadTestEnvironmentEnd": 1782947611290,
+        "loadTestEnvironmentStart": 1782947611229,
+        "runtime": 503,
+        "setupAfterEnvEnd": 1782947611477,
+        "setupAfterEnvStart": 1782947611477,
+        "setupFilesEnd": 1782947611291,
+        "setupFilesStart": 1782947611291,
         "slow": false,
-        "start": 1782943672650
+        "start": 1782947611291
       },
       "skipped": false,
       "snapshot": {
@@ -58,14 +58,14 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\admin.controller.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\admin.controller.test.js",
       "testResults": [
         {
           "ancestorTitles": [
             "admin.controller unit tests",
             "obtenerResumenAdmin"
           ],
-          "duration": 4,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -74,7 +74,7 @@
           "location": null,
           "numPassingAsserts": 1,
           "retryReasons": [],
-          "startAt": 1782943673156,
+          "startAt": 1782947611706,
           "status": "passed",
           "title": "A1: retorna resumen con todos los conteos"
         },
@@ -83,7 +83,7 @@
             "admin.controller unit tests",
             "obtenerResumenAdmin"
           ],
-          "duration": 32,
+          "duration": 25,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -92,7 +92,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673161,
+          "startAt": 1782947611709,
           "status": "passed",
           "title": "A2: retorna 500 si falla una consulta"
         },
@@ -101,7 +101,7 @@
             "admin.controller unit tests",
             "obtenerResumenAdminSummary"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -110,7 +110,7 @@
           "location": null,
           "numPassingAsserts": 1,
           "retryReasons": [],
-          "startAt": 1782943673194,
+          "startAt": 1782947611735,
           "status": "passed",
           "title": "B1: retorna el resumen administrativo"
         },
@@ -119,7 +119,7 @@
             "admin.controller unit tests",
             "listarRoles"
           ],
-          "duration": 4,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -128,7 +128,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673195,
+          "startAt": 1782947611736,
           "status": "passed",
           "title": "C1: retorna lista de roles"
         },
@@ -137,7 +137,7 @@
             "admin.controller unit tests",
             "listarRoles"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -146,7 +146,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673199,
+          "startAt": 1782947611737,
           "status": "passed",
           "title": "C2: retorna 500 si falla"
         },
@@ -164,7 +164,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673201,
+          "startAt": 1782947611738,
           "status": "passed",
           "title": "D1: retorna 400 si falta el nombre"
         },
@@ -182,7 +182,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673203,
+          "startAt": 1782947611739,
           "status": "passed",
           "title": "D2: crea el rol y responde 201"
         },
@@ -191,7 +191,7 @@
             "admin.controller unit tests",
             "crearRol"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -200,7 +200,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673204,
+          "startAt": 1782947611740,
           "status": "passed",
           "title": "D3: retorna 500 si falla la BD"
         },
@@ -218,7 +218,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673206,
+          "startAt": 1782947611741,
           "status": "passed",
           "title": "E1: retorna lista de categorias"
         },
@@ -236,7 +236,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673208,
+          "startAt": 1782947611742,
           "status": "passed",
           "title": "E2: retorna 500 si falla"
         },
@@ -254,7 +254,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673210,
+          "startAt": 1782947611743,
           "status": "passed",
           "title": "F1: retorna 400 si falta el nombre"
         },
@@ -272,7 +272,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673211,
+          "startAt": 1782947611744,
           "status": "passed",
           "title": "F2: crea la categoria y responde 201"
         },
@@ -290,7 +290,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673212,
+          "startAt": 1782947611745,
           "status": "passed",
           "title": "F3: retorna 500 si falla la BD"
         },
@@ -308,7 +308,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673214,
+          "startAt": 1782947611746,
           "status": "passed",
           "title": "G1: retorna el ranking de usuarios con mas prestamos"
         },
@@ -326,7 +326,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673215,
+          "startAt": 1782947611747,
           "status": "passed",
           "title": "G2: retorna 500 si falla"
         },
@@ -335,7 +335,7 @@
             "admin.controller unit tests",
             "obtenerLibrosMasPrestados"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -344,7 +344,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673217,
+          "startAt": 1782947611748,
           "status": "passed",
           "title": "H1: retorna el ranking de libros mas prestados"
         },
@@ -362,27 +362,9 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673218,
+          "startAt": 1782947611749,
           "status": "passed",
           "title": "H2: retorna 500 si falla"
-        },
-        {
-          "ancestorTitles": [
-            "admin.controller unit tests",
-            "obtenerReportes"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "admin.controller unit tests obtenerReportes I1: retorna objeto con prestamos, usuarios y libros",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryReasons": [],
-          "startAt": 1782943673219,
-          "status": "passed",
-          "title": "I1: retorna objeto con prestamos, usuarios y libros"
         },
         {
           "ancestorTitles": [
@@ -393,12 +375,30 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
+          "fullName": "admin.controller unit tests obtenerReportes I1: retorna objeto con prestamos, usuarios y libros",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "startAt": 1782947611750,
+          "status": "passed",
+          "title": "I1: retorna objeto con prestamos, usuarios y libros"
+        },
+        {
+          "ancestorTitles": [
+            "admin.controller unit tests",
+            "obtenerReportes"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
           "fullName": "admin.controller unit tests obtenerReportes I2: retorna 500 si falla",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673221,
+          "startAt": 1782947611752,
           "status": "passed",
           "title": "I2: retorna 500 si falla"
         },
@@ -416,7 +416,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673222,
+          "startAt": 1782947611753,
           "status": "passed",
           "title": "J1: retorna toda la auditoria sin filtros"
         },
@@ -425,7 +425,7 @@
             "admin.controller unit tests",
             "obtenerAuditoria"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -434,7 +434,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673223,
+          "startAt": 1782947611755,
           "status": "passed",
           "title": "J2: filtra la auditoria por usuario_id si viene en la query"
         },
@@ -443,7 +443,7 @@
             "admin.controller unit tests",
             "obtenerAuditoria"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -452,7 +452,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673224,
+          "startAt": 1782947611756,
           "status": "passed",
           "title": "J3: retorna 500 si falla"
         },
@@ -470,7 +470,7 @@
           "location": null,
           "numPassingAsserts": 5,
           "retryReasons": [],
-          "startAt": 1782943673226,
+          "startAt": 1782947611757,
           "status": "passed",
           "title": "K1: genera y envia el CSV con Content-Disposition correcto"
         },
@@ -488,7 +488,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673227,
+          "startAt": 1782947611758,
           "status": "passed",
           "title": "K2: retorna 500 si falla la consulta"
         },
@@ -506,7 +506,7 @@
           "location": null,
           "numPassingAsserts": 4,
           "retryReasons": [],
-          "startAt": 1782943673229,
+          "startAt": 1782947611759,
           "status": "passed",
           "title": "L1: genera el PDF, asigna headers y hace pipe a la respuesta"
         },
@@ -515,7 +515,7 @@
             "admin.controller unit tests",
             "exportUsuariosMasPrestamosPdf"
           ],
-          "duration": 2,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -524,7 +524,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673230,
+          "startAt": 1782947611761,
           "status": "passed",
           "title": "L2: retorna 500 si falla la consulta"
         },
@@ -542,7 +542,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673232,
+          "startAt": 1782947611762,
           "status": "passed",
           "title": "M1: genera el Excel y lo envia con Content-Disposition correcto"
         },
@@ -551,7 +551,7 @@
             "admin.controller unit tests",
             "exportUsuariosMasPrestamosExcel"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -560,7 +560,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673233,
+          "startAt": 1782947611763,
           "status": "passed",
           "title": "M2: retorna 500 si falla la consulta"
         },
@@ -578,7 +578,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673235,
+          "startAt": 1782947611764,
           "status": "passed",
           "title": "N1: genera el Excel de reportes y lo envia con Content-Disposition correcto"
         },
@@ -596,7 +596,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673236,
+          "startAt": 1782947611765,
           "status": "passed",
           "title": "N2: retorna 500 si falla una consulta interna"
         },
@@ -605,7 +605,7 @@
             "admin.controller unit tests",
             "exportReportesPdf"
           ],
-          "duration": 18,
+          "duration": 24,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -614,7 +614,7 @@
           "location": null,
           "numPassingAsserts": 4,
           "retryReasons": [],
-          "startAt": 1782943673237,
+          "startAt": 1782947611766,
           "status": "passed",
           "title": "O1: genera el PDF de reportes, asigna headers y hace pipe a la respuesta"
         },
@@ -632,7 +632,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673255,
+          "startAt": 1782947611791,
           "status": "passed",
           "title": "O2: retorna 500 si falla una consulta interna"
         }
@@ -647,16 +647,16 @@
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943673697,
-        "loadTestEnvironmentEnd": 1782943673329,
-        "loadTestEnvironmentStart": 1782943673324,
-        "runtime": 367,
-        "setupAfterEnvEnd": 1782943673437,
-        "setupAfterEnvStart": 1782943673437,
-        "setupFilesEnd": 1782943673330,
-        "setupFilesStart": 1782943673330,
+        "end": 1782947612101,
+        "loadTestEnvironmentEnd": 1782947611854,
+        "loadTestEnvironmentStart": 1782947611850,
+        "runtime": 247,
+        "setupAfterEnvEnd": 1782947611898,
+        "setupAfterEnvStart": 1782947611898,
+        "setupFilesEnd": 1782947611854,
+        "setupFilesStart": 1782947611854,
         "slow": false,
-        "start": 1782943673330
+        "start": 1782947611854
       },
       "skipped": false,
       "snapshot": {
@@ -668,7 +668,7 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\loan.controller.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\loan.controller.test.js",
       "testResults": [
         {
           "ancestorTitles": [
@@ -684,7 +684,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673599,
+          "startAt": 1782947612017,
           "status": "passed",
           "title": "A1: retorna lista de prestamos"
         },
@@ -693,7 +693,7 @@
             "loan.controller unit tests",
             "listarPrestamos"
           ],
-          "duration": 44,
+          "duration": 23,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -702,7 +702,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673601,
+          "startAt": 1782947612019,
           "status": "passed",
           "title": "A2: retorna 500 si falla"
         },
@@ -720,7 +720,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673646,
+          "startAt": 1782947612043,
           "status": "passed",
           "title": "B1: retorna prestamo por id"
         },
@@ -729,7 +729,7 @@
             "loan.controller unit tests",
             "obtenerPrestamo"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -738,7 +738,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673647,
+          "startAt": 1782947612045,
           "status": "passed",
           "title": "B2: retorna 404 si no existe"
         },
@@ -756,7 +756,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673649,
+          "startAt": 1782947612046,
           "status": "passed",
           "title": "B3: retorna 500 si falla"
         },
@@ -774,7 +774,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673650,
+          "startAt": 1782947612047,
           "status": "passed",
           "title": "C1: retorna prestamos del usuario"
         },
@@ -783,7 +783,7 @@
             "loan.controller unit tests",
             "listarPrestamosPorUsuario"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -792,7 +792,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673652,
+          "startAt": 1782947612049,
           "status": "passed",
           "title": "C2: retorna 500 si falla"
         },
@@ -810,7 +810,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673654,
+          "startAt": 1782947612050,
           "status": "passed",
           "title": "D1: retorna lista de prestamos vencidos"
         },
@@ -819,7 +819,7 @@
             "loan.controller unit tests",
             "listarPrestamosVencidos"
           ],
-          "duration": 1,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -828,7 +828,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673656,
+          "startAt": 1782947612051,
           "status": "passed",
           "title": "D2: retorna 500 si falla"
         },
@@ -846,7 +846,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673658,
+          "startAt": 1782947612053,
           "status": "passed",
           "title": "E1: retorna multas del usuario"
         },
@@ -855,7 +855,7 @@
             "loan.controller unit tests",
             "listarMultasPorUsuario"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -864,7 +864,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673659,
+          "startAt": 1782947612055,
           "status": "passed",
           "title": "E2: retorna 500 si falla"
         },
@@ -873,7 +873,7 @@
             "loan.controller unit tests",
             "notificarVencimientosYRetrasos"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -882,7 +882,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673662,
+          "startAt": 1782947612057,
           "status": "passed",
           "title": "F1: procesa prestamos y crea notificaciones de vencimiento proximo"
         },
@@ -900,7 +900,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673664,
+          "startAt": 1782947612058,
           "status": "passed",
           "title": "F2: crea notificacion multa_pendiente para prestamos vencidos"
         },
@@ -918,7 +918,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673666,
+          "startAt": 1782947612060,
           "status": "passed",
           "title": "F3: retorna 500 si falla"
         },
@@ -936,7 +936,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673668,
+          "startAt": 1782947612062,
           "status": "passed",
           "title": "G1: 400 si faltan ejemplar_id o usuario_id"
         },
@@ -945,7 +945,7 @@
             "loan.controller unit tests",
             "crearPrestamo"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -954,7 +954,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673669,
+          "startAt": 1782947612064,
           "status": "passed",
           "title": "G2: 404 si ejemplar no existe"
         },
@@ -963,7 +963,7 @@
             "loan.controller unit tests",
             "crearPrestamo"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -972,7 +972,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673670,
+          "startAt": 1782947612065,
           "status": "passed",
           "title": "G3: 400 si ejemplar no esta disponible"
         },
@@ -981,7 +981,7 @@
             "loan.controller unit tests",
             "crearPrestamo"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -990,7 +990,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673671,
+          "startAt": 1782947612066,
           "status": "passed",
           "title": "G4: 404 si usuario no existe"
         },
@@ -999,7 +999,7 @@
             "loan.controller unit tests",
             "crearPrestamo"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1008,7 +1008,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673672,
+          "startAt": 1782947612067,
           "status": "passed",
           "title": "G5: 400 si usuario alcanzo max_prestamos"
         },
@@ -1026,7 +1026,7 @@
           "location": null,
           "numPassingAsserts": 5,
           "retryReasons": [],
-          "startAt": 1782943673673,
+          "startAt": 1782947612068,
           "status": "passed",
           "title": "G6: crea prestamo y responde 201"
         },
@@ -1044,7 +1044,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673675,
+          "startAt": 1782947612070,
           "status": "passed",
           "title": "G7: si existe reserva activa del usuario la completa"
         },
@@ -1062,7 +1062,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673676,
+          "startAt": 1782947612071,
           "status": "passed",
           "title": "G8: retorna 500 si falla internamente"
         },
@@ -1080,7 +1080,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673677,
+          "startAt": 1782947612073,
           "status": "passed",
           "title": "H1: 404 si prestamo no existe"
         },
@@ -1089,7 +1089,7 @@
             "loan.controller unit tests",
             "actualizarPrestamo"
           ],
-          "duration": 0,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1098,7 +1098,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673678,
+          "startAt": 1782947612074,
           "status": "passed",
           "title": "H2: actualiza observaciones y retorna prestamo"
         },
@@ -1107,7 +1107,7 @@
             "loan.controller unit tests",
             "actualizarPrestamo"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1116,7 +1116,7 @@
           "location": null,
           "numPassingAsserts": 1,
           "retryReasons": [],
-          "startAt": 1782943673679,
+          "startAt": 1782947612076,
           "status": "passed",
           "title": "H3: estado renovado con renovaciones < 2 extiende fecha"
         },
@@ -1134,7 +1134,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673680,
+          "startAt": 1782947612078,
           "status": "passed",
           "title": "H4: estado renovado con renovaciones >= 2 retorna 400"
         },
@@ -1152,7 +1152,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673680,
+          "startAt": 1782947612079,
           "status": "passed",
           "title": "H5: estado devuelto crea notificacion y libera ejemplar"
         },
@@ -1170,7 +1170,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673681,
+          "startAt": 1782947612080,
           "status": "passed",
           "title": "H6: devolucion con retraso crea multa y retorna {prestamo, multa}"
         },
@@ -1179,7 +1179,7 @@
             "loan.controller unit tests",
             "actualizarPrestamo"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1188,7 +1188,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673682,
+          "startAt": 1782947612082,
           "status": "passed",
           "title": "H7: retorna 500 si falla"
         },
@@ -1197,7 +1197,7 @@
             "loan.controller unit tests",
             "renovarPrestamo"
           ],
-          "duration": 3,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1206,7 +1206,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673683,
+          "startAt": 1782947612083,
           "status": "passed",
           "title": "I1: 404 si prestamo no existe"
         },
@@ -1224,7 +1224,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673687,
+          "startAt": 1782947612084,
           "status": "passed",
           "title": "I2: 400 si prestamo ya fue devuelto"
         },
@@ -1242,7 +1242,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673688,
+          "startAt": 1782947612085,
           "status": "passed",
           "title": "I3: 400 si renovaciones >= 2"
         },
@@ -1260,27 +1260,9 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673689,
+          "startAt": 1782947612087,
           "status": "passed",
           "title": "I4: 400 si hay reservas pendientes para el libro"
-        },
-        {
-          "ancestorTitles": [
-            "loan.controller unit tests",
-            "renovarPrestamo"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "loan.controller unit tests renovarPrestamo I5: renueva correctamente y extiende fecha 7 dias",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 5,
-          "retryReasons": [],
-          "startAt": 1782943673690,
-          "status": "passed",
-          "title": "I5: renueva correctamente y extiende fecha 7 dias"
         },
         {
           "ancestorTitles": [
@@ -1291,12 +1273,30 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
+          "fullName": "loan.controller unit tests renovarPrestamo I5: renueva correctamente y extiende fecha 7 dias",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryReasons": [],
+          "startAt": 1782947612088,
+          "status": "passed",
+          "title": "I5: renueva correctamente y extiende fecha 7 dias"
+        },
+        {
+          "ancestorTitles": [
+            "loan.controller unit tests",
+            "renovarPrestamo"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
           "fullName": "loan.controller unit tests renovarPrestamo I6: retorna 500 si falla",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673691,
+          "startAt": 1782947612089,
           "status": "passed",
           "title": "I6: retorna 500 si falla"
         },
@@ -1305,7 +1305,7 @@
             "loan.controller unit tests",
             "eliminarPrestamo"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1314,7 +1314,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673692,
+          "startAt": 1782947612093,
           "status": "passed",
           "title": "J1: 404 si prestamo no existe"
         },
@@ -1323,7 +1323,7 @@
             "loan.controller unit tests",
             "eliminarPrestamo"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1332,7 +1332,7 @@
           "location": null,
           "numPassingAsserts": 4,
           "retryReasons": [],
-          "startAt": 1782943673693,
+          "startAt": 1782947612095,
           "status": "passed",
           "title": "J2: elimina prestamo devuelto sin liberar ejemplar"
         },
@@ -1341,7 +1341,7 @@
             "loan.controller unit tests",
             "eliminarPrestamo"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1350,7 +1350,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943673694,
+          "startAt": 1782947612096,
           "status": "passed",
           "title": "J3: elimina prestamo activo y libera ejemplar"
         },
@@ -1368,473 +1368,9 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943673695,
+          "startAt": 1782947612098,
           "status": "passed",
           "title": "J4: retorna 500 si falla"
-        }
-      ],
-      "failureMessage": null
-    },
-    {
-      "leaks": false,
-      "numFailingTests": 0,
-      "numPassingTests": 16,
-      "numPendingTests": 0,
-      "numTodoTests": 0,
-      "openHandles": [],
-      "perfStats": {
-        "end": 1782943674061,
-        "loadTestEnvironmentEnd": 1782943673742,
-        "loadTestEnvironmentStart": 1782943673737,
-        "runtime": 318,
-        "setupAfterEnvEnd": 1782943673837,
-        "setupAfterEnvStart": 1782943673837,
-        "setupFilesEnd": 1782943673743,
-        "setupFilesStart": 1782943673743,
-        "slow": false,
-        "start": 1782943673743
-      },
-      "skipped": false,
-      "snapshot": {
-        "added": 0,
-        "fileDeleted": false,
-        "matched": 0,
-        "unchecked": 0,
-        "uncheckedKeys": [],
-        "unmatched": 0,
-        "updated": 0
-      },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\Ejemplar.controller.test.js",
-      "testResults": [
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "crearEjemplar"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests crearEjemplar A1: retorna 404 si el libro no existe",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674010,
-          "status": "passed",
-          "title": "A1: retorna 404 si el libro no existe"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "crearEjemplar"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests crearEjemplar A2: crea el ejemplar y responde 201 con el objeto creado",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryReasons": [],
-          "startAt": 1782943674013,
-          "status": "passed",
-          "title": "A2: crea el ejemplar y responde 201 con el objeto creado"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "crearEjemplar"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests crearEjemplar A3: retorna 500 si falla la BD",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674015,
-          "status": "passed",
-          "title": "A3: retorna 500 si falla la BD"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "cambiarEstado"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests cambiarEstado B1: retorna 400 si el estado enviado no es valido",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674017,
-          "status": "passed",
-          "title": "B1: retorna 400 si el estado enviado no es valido"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "cambiarEstado"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests cambiarEstado B2: retorna 400 si no se envia estado ni notas",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674023,
-          "status": "passed",
-          "title": "B2: retorna 400 si no se envia estado ni notas"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "cambiarEstado"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests cambiarEstado B3: retorna 404 si el ejemplar no existe",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674024,
-          "status": "passed",
-          "title": "B3: retorna 404 si el ejemplar no existe"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "cambiarEstado"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests cambiarEstado B4: actualiza el ejemplar y responde con mensaje de exito",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674029,
-          "status": "passed",
-          "title": "B4: actualiza el ejemplar y responde con mensaje de exito"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "cambiarEstado"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests cambiarEstado B5: retorna 500 si falla la BD",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674032,
-          "status": "passed",
-          "title": "B5: retorna 500 si falla la BD"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "getEjemplaresPorLibro"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C1: retorna ejemplares con fecha estimada si hay prestamo activo",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryReasons": [],
-          "startAt": 1782943674038,
-          "status": "passed",
-          "title": "C1: retorna ejemplares con fecha estimada si hay prestamo activo"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "getEjemplaresPorLibro"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C2: fecha_devolucion_estimada es null si no hay prestamos activos",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryReasons": [],
-          "startAt": 1782943674044,
-          "status": "passed",
-          "title": "C2: fecha_devolucion_estimada es null si no hay prestamos activos"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "getEjemplaresPorLibro"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C3: retorna array vacio si el libro no tiene ejemplares",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674046,
-          "status": "passed",
-          "title": "C3: retorna array vacio si el libro no tiene ejemplares"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "getEjemplaresPorLibro"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C4: retorna 500 si falla la consulta",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674048,
-          "status": "passed",
-          "title": "C4: retorna 500 si falla la consulta"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "eliminarEjemplar"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D1: retorna 404 si el ejemplar no existe",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674051,
-          "status": "passed",
-          "title": "D1: retorna 404 si el ejemplar no existe"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "eliminarEjemplar"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D2: retorna 400 si el ejemplar no esta en estado disponible",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674053,
-          "status": "passed",
-          "title": "D2: retorna 400 si el ejemplar no esta en estado disponible"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "eliminarEjemplar"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D3: elimina el ejemplar disponible y responde con mensaje de exito",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674055,
-          "status": "passed",
-          "title": "D3: elimina el ejemplar disponible y responde con mensaje de exito"
-        },
-        {
-          "ancestorTitles": [
-            "Ejemplar.controller unit tests",
-            "eliminarEjemplar"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D4: retorna 500 si falla la BD",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674058,
-          "status": "passed",
-          "title": "D4: retorna 500 si falla la BD"
-        }
-      ],
-      "failureMessage": null
-    },
-    {
-      "leaks": false,
-      "numFailingTests": 0,
-      "numPassingTests": 6,
-      "numPendingTests": 0,
-      "numTodoTests": 0,
-      "openHandles": [],
-      "perfStats": {
-        "end": 1782943674379,
-        "loadTestEnvironmentEnd": 1782943674091,
-        "loadTestEnvironmentStart": 1782943674087,
-        "runtime": 288,
-        "setupAfterEnvEnd": 1782943674192,
-        "setupAfterEnvStart": 1782943674192,
-        "setupFilesEnd": 1782943674091,
-        "setupFilesStart": 1782943674091,
-        "slow": false,
-        "start": 1782943674091
-      },
-      "skipped": false,
-      "snapshot": {
-        "added": 0,
-        "fileDeleted": false,
-        "matched": 0,
-        "unchecked": 0,
-        "uncheckedKeys": [],
-        "unmatched": 0,
-        "updated": 0
-      },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\libro.controller.test.js",
-      "testResults": [
-        {
-          "ancestorTitles": [
-            "libro.controller unit tests",
-            "getLibros"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "libro.controller unit tests getLibros retorna lista de libros",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674362,
-          "status": "passed",
-          "title": "retorna lista de libros"
-        },
-        {
-          "ancestorTitles": [
-            "libro.controller unit tests",
-            "getLibroPorId"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "libro.controller unit tests getLibroPorId retorna 404 si no existe libro",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674366,
-          "status": "passed",
-          "title": "retorna 404 si no existe libro"
-        },
-        {
-          "ancestorTitles": [
-            "libro.controller unit tests",
-            "crearLibro"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "libro.controller unit tests crearLibro crea libro y retorna 201",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryReasons": [],
-          "startAt": 1782943674367,
-          "status": "passed",
-          "title": "crea libro y retorna 201"
-        },
-        {
-          "ancestorTitles": [
-            "libro.controller unit tests",
-            "actualizarLibro"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "libro.controller unit tests actualizarLibro retorna 404 si no existe el libro",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674369,
-          "status": "passed",
-          "title": "retorna 404 si no existe el libro"
-        },
-        {
-          "ancestorTitles": [
-            "libro.controller unit tests",
-            "actualizarLibro"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "libro.controller unit tests actualizarLibro actualiza libro y renombra imagen si llega archivo",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 4,
-          "retryReasons": [],
-          "startAt": 1782943674371,
-          "status": "passed",
-          "title": "actualiza libro y renombra imagen si llega archivo"
-        },
-        {
-          "ancestorTitles": [
-            "libro.controller unit tests",
-            "eliminarLibro"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "libro.controller unit tests eliminarLibro elimina libro y su imagen",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryReasons": [],
-          "startAt": 1782943674373,
-          "status": "passed",
-          "title": "elimina libro y su imagen"
         }
       ],
       "failureMessage": null
@@ -1847,16 +1383,16 @@
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943674639,
-        "loadTestEnvironmentEnd": 1782943674419,
-        "loadTestEnvironmentStart": 1782943674414,
-        "runtime": 220,
-        "setupAfterEnvEnd": 1782943674531,
-        "setupAfterEnvStart": 1782943674531,
-        "setupFilesEnd": 1782943674419,
-        "setupFilesStart": 1782943674419,
+        "end": 1782947612296,
+        "loadTestEnvironmentEnd": 1782947612153,
+        "loadTestEnvironmentStart": 1782947612147,
+        "runtime": 143,
+        "setupAfterEnvEnd": 1782947612198,
+        "setupAfterEnvStart": 1782947612198,
+        "setupFilesEnd": 1782947612153,
+        "setupFilesStart": 1782947612153,
         "slow": false,
-        "start": 1782943674419
+        "start": 1782947612153
       },
       "skipped": false,
       "snapshot": {
@@ -1868,7 +1404,7 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\reservation.controller.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\reservation.controller.test.js",
       "testResults": [
         {
           "ancestorTitles": [
@@ -1884,7 +1420,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674546,
+          "startAt": 1782947612217,
           "status": "passed",
           "title": "A1: retorna lista de reservas"
         },
@@ -1893,7 +1429,7 @@
             "reservation.controller unit tests",
             "listarReservas"
           ],
-          "duration": 32,
+          "duration": 28,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1902,7 +1438,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674548,
+          "startAt": 1782947612219,
           "status": "passed",
           "title": "A2: retorna 500 si falla findAll"
         },
@@ -1911,7 +1447,7 @@
             "reservation.controller unit tests",
             "listarReservasPendientes"
           ],
-          "duration": 1,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1920,7 +1456,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674582,
+          "startAt": 1782947612247,
           "status": "passed",
           "title": "B1: retorna solo reservas pendientes"
         },
@@ -1938,9 +1474,27 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674584,
+          "startAt": 1782947612249,
           "status": "passed",
           "title": "B2: retorna 500 en error"
+        },
+        {
+          "ancestorTitles": [
+            "reservation.controller unit tests",
+            "listarReservasPorUsuario"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "reservation.controller unit tests listarReservasPorUsuario C1: retorna reservas del usuario indicado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612251,
+          "status": "passed",
+          "title": "C1: retorna reservas del usuario indicado"
         },
         {
           "ancestorTitles": [
@@ -1951,30 +1505,12 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
-          "fullName": "reservation.controller unit tests listarReservasPorUsuario C1: retorna reservas del usuario indicado",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674586,
-          "status": "passed",
-          "title": "C1: retorna reservas del usuario indicado"
-        },
-        {
-          "ancestorTitles": [
-            "reservation.controller unit tests",
-            "listarReservasPorUsuario"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
           "fullName": "reservation.controller unit tests listarReservasPorUsuario C2: retorna 500 en error",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674589,
+          "startAt": 1782947612252,
           "status": "passed",
           "title": "C2: retorna 500 en error"
         },
@@ -1992,7 +1528,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674592,
+          "startAt": 1782947612254,
           "status": "passed",
           "title": "D1: retorna reserva por id"
         },
@@ -2001,7 +1537,7 @@
             "reservation.controller unit tests",
             "obtenerReserva"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2010,7 +1546,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674594,
+          "startAt": 1782947612256,
           "status": "passed",
           "title": "D2: retorna 404 si no existe"
         },
@@ -2028,7 +1564,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674595,
+          "startAt": 1782947612257,
           "status": "passed",
           "title": "D3: retorna 500 si falla"
         },
@@ -2046,7 +1582,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674597,
+          "startAt": 1782947612260,
           "status": "passed",
           "title": "E1: retorna 400 si faltan libro_id o usuario_id"
         },
@@ -2055,7 +1591,7 @@
             "reservation.controller unit tests",
             "crearReserva"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2064,7 +1600,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674599,
+          "startAt": 1782947612262,
           "status": "passed",
           "title": "E2: retorna 404 si libro no existe"
         },
@@ -2082,7 +1618,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674601,
+          "startAt": 1782947612263,
           "status": "passed",
           "title": "E3: retorna 404 si usuario no existe"
         },
@@ -2091,7 +1627,7 @@
             "reservation.controller unit tests",
             "crearReserva"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2100,7 +1636,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674602,
+          "startAt": 1782947612264,
           "status": "passed",
           "title": "E4: retorna 400 si usuario alcanzo max_prestamos"
         },
@@ -2118,7 +1654,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674603,
+          "startAt": 1782947612265,
           "status": "passed",
           "title": "E5: retorna 400 si hay ejemplares disponibles y no solicitar_prestamo"
         },
@@ -2136,27 +1672,9 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674604,
+          "startAt": 1782947612266,
           "status": "passed",
           "title": "E6: retorna 400 si no hay ejemplares registrados"
-        },
-        {
-          "ancestorTitles": [
-            "reservation.controller unit tests",
-            "crearReserva"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "reservation.controller unit tests crearReserva E7: retorna 400 si ya existe reserva activa del usuario",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943674606,
-          "status": "passed",
-          "title": "E7: retorna 400 si ya existe reserva activa del usuario"
         },
         {
           "ancestorTitles": [
@@ -2167,12 +1685,30 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
+          "fullName": "reservation.controller unit tests crearReserva E7: retorna 400 si ya existe reserva activa del usuario",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612267,
+          "status": "passed",
+          "title": "E7: retorna 400 si ya existe reserva activa del usuario"
+        },
+        {
+          "ancestorTitles": [
+            "reservation.controller unit tests",
+            "crearReserva"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
           "fullName": "reservation.controller unit tests crearReserva E8: crea reserva pendiente y responde 201",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 4,
           "retryReasons": [],
-          "startAt": 1782943674607,
+          "startAt": 1782947612269,
           "status": "passed",
           "title": "E8: crea reserva pendiente y responde 201"
         },
@@ -2181,7 +1717,7 @@
             "reservation.controller unit tests",
             "crearReserva"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2190,7 +1726,7 @@
           "location": null,
           "numPassingAsserts": 4,
           "retryReasons": [],
-          "startAt": 1782943674608,
+          "startAt": 1782947612270,
           "status": "passed",
           "title": "E9: solicitud online con ejemplar_id valido crea reserva disponible (201)"
         },
@@ -2208,7 +1744,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674610,
+          "startAt": 1782947612272,
           "status": "passed",
           "title": "E10: retorna 400 si ejemplar_id no pertenece al libro"
         },
@@ -2226,7 +1762,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674613,
+          "startAt": 1782947612273,
           "status": "passed",
           "title": "E11: retorna 400 si ejemplar seleccionado no esta disponible"
         },
@@ -2244,7 +1780,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674614,
+          "startAt": 1782947612274,
           "status": "passed",
           "title": "E12: retorna 500 si falla operacion interna"
         },
@@ -2253,7 +1789,7 @@
             "reservation.controller unit tests",
             "actualizarReserva"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2262,7 +1798,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674616,
+          "startAt": 1782947612277,
           "status": "passed",
           "title": "F1: 404 si reserva no existe"
         },
@@ -2280,7 +1816,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674617,
+          "startAt": 1782947612278,
           "status": "passed",
           "title": "F2: estudiante no puede modificar reserva ajena (403)"
         },
@@ -2298,7 +1834,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674619,
+          "startAt": 1782947612279,
           "status": "passed",
           "title": "F3: estudiante solo puede cancelar su reserva (403 si pide otro estado)"
         },
@@ -2316,7 +1852,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674620,
+          "startAt": 1782947612280,
           "status": "passed",
           "title": "F4: actualiza campos permitidos y responde la reserva"
         },
@@ -2334,7 +1870,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674621,
+          "startAt": 1782947612282,
           "status": "passed",
           "title": "F5: estado disponible + ejemplar_id marca ejemplar como reservado"
         },
@@ -2352,7 +1888,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674622,
+          "startAt": 1782947612283,
           "status": "passed",
           "title": "F6: estado completada sin ejemplar asignado => 400"
         },
@@ -2370,7 +1906,7 @@
           "location": null,
           "numPassingAsserts": 4,
           "retryReasons": [],
-          "startAt": 1782943674623,
+          "startAt": 1782947612285,
           "status": "passed",
           "title": "F7: estado completada crea prestamo y pone ejemplar en prestado"
         },
@@ -2388,7 +1924,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674625,
+          "startAt": 1782947612286,
           "status": "passed",
           "title": "F8: estado cancelada libera ejemplar reservado"
         },
@@ -2397,7 +1933,7 @@
             "reservation.controller unit tests",
             "actualizarReserva"
           ],
-          "duration": 4,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2406,7 +1942,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674626,
+          "startAt": 1782947612287,
           "status": "passed",
           "title": "F9: retorna 500 si falla internamente"
         },
@@ -2424,7 +1960,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674631,
+          "startAt": 1782947612289,
           "status": "passed",
           "title": "G1: 404 si reserva no existe"
         },
@@ -2442,7 +1978,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674633,
+          "startAt": 1782947612290,
           "status": "passed",
           "title": "G2: elimina reserva sin ejemplar y responde mensaje ok"
         },
@@ -2460,7 +1996,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674635,
+          "startAt": 1782947612292,
           "status": "passed",
           "title": "G3: libera ejemplar reservado antes de eliminar"
         },
@@ -2478,9 +2014,331 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674636,
+          "startAt": 1782947612293,
           "status": "passed",
           "title": "G4: retorna 500 si falla eliminacion"
+        }
+      ],
+      "failureMessage": null
+    },
+    {
+      "leaks": false,
+      "numFailingTests": 0,
+      "numPassingTests": 16,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "openHandles": [],
+      "perfStats": {
+        "end": 1782947612540,
+        "loadTestEnvironmentEnd": 1782947612332,
+        "loadTestEnvironmentStart": 1782947612326,
+        "runtime": 208,
+        "setupAfterEnvEnd": 1782947612389,
+        "setupAfterEnvStart": 1782947612389,
+        "setupFilesEnd": 1782947612332,
+        "setupFilesStart": 1782947612332,
+        "slow": false,
+        "start": 1782947612332
+      },
+      "skipped": false,
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\Ejemplar.controller.test.js",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "crearEjemplar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests crearEjemplar A1: retorna 404 si el libro no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612519,
+          "status": "passed",
+          "title": "A1: retorna 404 si el libro no existe"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "crearEjemplar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests crearEjemplar A2: crea el ejemplar y responde 201 con el objeto creado",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryReasons": [],
+          "startAt": 1782947612521,
+          "status": "passed",
+          "title": "A2: crea el ejemplar y responde 201 con el objeto creado"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "crearEjemplar"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests crearEjemplar A3: retorna 500 si falla la BD",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612523,
+          "status": "passed",
+          "title": "A3: retorna 500 si falla la BD"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "cambiarEstado"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests cambiarEstado B1: retorna 400 si el estado enviado no es valido",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612524,
+          "status": "passed",
+          "title": "B1: retorna 400 si el estado enviado no es valido"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "cambiarEstado"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests cambiarEstado B2: retorna 400 si no se envia estado ni notas",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612526,
+          "status": "passed",
+          "title": "B2: retorna 400 si no se envia estado ni notas"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "cambiarEstado"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests cambiarEstado B3: retorna 404 si el ejemplar no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612527,
+          "status": "passed",
+          "title": "B3: retorna 404 si el ejemplar no existe"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "cambiarEstado"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests cambiarEstado B4: actualiza el ejemplar y responde con mensaje de exito",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612528,
+          "status": "passed",
+          "title": "B4: actualiza el ejemplar y responde con mensaje de exito"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "cambiarEstado"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests cambiarEstado B5: retorna 500 si falla la BD",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612529,
+          "status": "passed",
+          "title": "B5: retorna 500 si falla la BD"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "getEjemplaresPorLibro"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C1: retorna ejemplares con fecha estimada si hay prestamo activo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "startAt": 1782947612531,
+          "status": "passed",
+          "title": "C1: retorna ejemplares con fecha estimada si hay prestamo activo"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "getEjemplaresPorLibro"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C2: fecha_devolucion_estimada es null si no hay prestamos activos",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "startAt": 1782947612532,
+          "status": "passed",
+          "title": "C2: fecha_devolucion_estimada es null si no hay prestamos activos"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "getEjemplaresPorLibro"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C3: retorna array vacio si el libro no tiene ejemplares",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612533,
+          "status": "passed",
+          "title": "C3: retorna array vacio si el libro no tiene ejemplares"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "getEjemplaresPorLibro"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests getEjemplaresPorLibro C4: retorna 500 si falla la consulta",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612534,
+          "status": "passed",
+          "title": "C4: retorna 500 si falla la consulta"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "eliminarEjemplar"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D1: retorna 404 si el ejemplar no existe",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612535,
+          "status": "passed",
+          "title": "D1: retorna 404 si el ejemplar no existe"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "eliminarEjemplar"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D2: retorna 400 si el ejemplar no esta en estado disponible",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612536,
+          "status": "passed",
+          "title": "D2: retorna 400 si el ejemplar no esta en estado disponible"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "eliminarEjemplar"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D3: elimina el ejemplar disponible y responde con mensaje de exito",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612537,
+          "status": "passed",
+          "title": "D3: elimina el ejemplar disponible y responde con mensaje de exito"
+        },
+        {
+          "ancestorTitles": [
+            "Ejemplar.controller unit tests",
+            "eliminarEjemplar"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "Ejemplar.controller unit tests eliminarEjemplar D4: retorna 500 si falla la BD",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612538,
+          "status": "passed",
+          "title": "D4: retorna 500 si falla la BD"
         }
       ],
       "failureMessage": null
@@ -2493,16 +2351,16 @@
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943674951,
-        "loadTestEnvironmentEnd": 1782943674684,
-        "loadTestEnvironmentStart": 1782943674680,
-        "runtime": 266,
-        "setupAfterEnvEnd": 1782943674842,
-        "setupAfterEnvStart": 1782943674842,
-        "setupFilesEnd": 1782943674685,
-        "setupFilesStart": 1782943674685,
+        "end": 1782947612753,
+        "loadTestEnvironmentEnd": 1782947612565,
+        "loadTestEnvironmentStart": 1782947612560,
+        "runtime": 188,
+        "setupAfterEnvEnd": 1782947612627,
+        "setupAfterEnvStart": 1782947612627,
+        "setupFilesEnd": 1782947612565,
+        "setupFilesStart": 1782947612565,
         "slow": false,
-        "start": 1782943674685
+        "start": 1782947612565
       },
       "skipped": false,
       "snapshot": {
@@ -2514,13 +2372,13 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\middlewares\\auth.middleware.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\middlewares\\auth.middleware.test.js",
       "testResults": [
         {
           "ancestorTitles": [
             "authenticate"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2529,7 +2387,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674923,
+          "startAt": 1782947612722,
           "status": "passed",
           "title": "retorna 401 si no se envia token"
         },
@@ -2537,7 +2395,7 @@
           "ancestorTitles": [
             "authenticate"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2546,7 +2404,7 @@
           "location": null,
           "numPassingAsserts": 5,
           "retryReasons": [],
-          "startAt": 1782943674926,
+          "startAt": 1782947612724,
           "status": "passed",
           "title": "extrae token del header Bearer y llama next con req.user cargado"
         },
@@ -2563,7 +2421,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674927,
+          "startAt": 1782947612725,
           "status": "passed",
           "title": "extrae token del query string y llama next con req.user cargado"
         },
@@ -2571,7 +2429,7 @@
           "ancestorTitles": [
             "authenticate"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2580,7 +2438,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674928,
+          "startAt": 1782947612726,
           "status": "passed",
           "title": "retorna 401 si el usuario del token no existe en la BD"
         },
@@ -2588,7 +2446,7 @@
           "ancestorTitles": [
             "authenticate"
           ],
-          "duration": 14,
+          "duration": 20,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2597,7 +2455,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674929,
+          "startAt": 1782947612728,
           "status": "passed",
           "title": "retorna 401 si el token es invalido o esta expirado"
         },
@@ -2614,7 +2472,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674944,
+          "startAt": 1782947612749,
           "status": "passed",
           "title": "retorna 401 si req.user no esta definido"
         },
@@ -2622,7 +2480,7 @@
           "ancestorTitles": [
             "authorize"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2631,7 +2489,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943674945,
+          "startAt": 1782947612750,
           "status": "passed",
           "title": "retorna 403 si el rol del usuario no tiene permiso"
         },
@@ -2639,7 +2497,7 @@
           "ancestorTitles": [
             "authorize"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2648,7 +2506,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674948,
+          "startAt": 1782947612751,
           "status": "passed",
           "title": "llama next si el rol del usuario esta permitido"
         },
@@ -2656,7 +2514,7 @@
           "ancestorTitles": [
             "authorize"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2665,7 +2523,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943674949,
+          "startAt": 1782947612752,
           "status": "passed",
           "title": "llama next si hay un solo rol permitido y el usuario lo tiene"
         }
@@ -2675,21 +2533,21 @@
     {
       "leaks": false,
       "numFailingTests": 0,
-      "numPassingTests": 3,
+      "numPassingTests": 6,
       "numPendingTests": 0,
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943675141,
-        "loadTestEnvironmentEnd": 1782943674987,
-        "loadTestEnvironmentStart": 1782943674982,
-        "runtime": 153,
-        "setupAfterEnvEnd": 1782943675126,
-        "setupAfterEnvStart": 1782943675126,
-        "setupFilesEnd": 1782943674988,
-        "setupFilesStart": 1782943674988,
+        "end": 1782947612986,
+        "loadTestEnvironmentEnd": 1782947612781,
+        "loadTestEnvironmentStart": 1782947612777,
+        "runtime": 205,
+        "setupAfterEnvEnd": 1782947612842,
+        "setupAfterEnvStart": 1782947612842,
+        "setupFilesEnd": 1782947612781,
+        "setupFilesStart": 1782947612781,
         "slow": false,
-        "start": 1782943674988
+        "start": 1782947612781
       },
       "skipped": false,
       "snapshot": {
@@ -2701,61 +2559,115 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\catalogo.controller.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\libro.controller.test.js",
       "testResults": [
         {
           "ancestorTitles": [
-            "catalogo.controller unit tests",
-            "getMasSolicitados"
+            "libro.controller unit tests",
+            "getLibros"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "libro.controller unit tests getLibros retorna lista de libros",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947612973,
+          "status": "passed",
+          "title": "retorna lista de libros"
+        },
+        {
+          "ancestorTitles": [
+            "libro.controller unit tests",
+            "getLibroPorId"
           ],
           "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
-          "fullName": "catalogo.controller unit tests getMasSolicitados A1: retorna lista de libros mas solicitados",
+          "fullName": "libro.controller unit tests getLibroPorId retorna 404 si no existe libro",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675137,
+          "startAt": 1782947612976,
           "status": "passed",
-          "title": "A1: retorna lista de libros mas solicitados"
+          "title": "retorna 404 si no existe libro"
         },
         {
           "ancestorTitles": [
-            "catalogo.controller unit tests",
-            "getMasSolicitados"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "catalogo.controller unit tests getMasSolicitados A2: retorna array vacio si no hay libros",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryReasons": [],
-          "startAt": 1782943675139,
-          "status": "passed",
-          "title": "A2: retorna array vacio si no hay libros"
-        },
-        {
-          "ancestorTitles": [
-            "catalogo.controller unit tests",
-            "getMasSolicitados"
+            "libro.controller unit tests",
+            "crearLibro"
           ],
           "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
-          "fullName": "catalogo.controller unit tests getMasSolicitados A3: retorna 500 si falla la consulta a la BD",
+          "fullName": "libro.controller unit tests crearLibro crea libro y retorna 201",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryReasons": [],
+          "startAt": 1782947612978,
+          "status": "passed",
+          "title": "crea libro y retorna 201"
+        },
+        {
+          "ancestorTitles": [
+            "libro.controller unit tests",
+            "actualizarLibro"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "libro.controller unit tests actualizarLibro retorna 404 si no existe el libro",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675140,
+          "startAt": 1782947612980,
           "status": "passed",
-          "title": "A3: retorna 500 si falla la consulta a la BD"
+          "title": "retorna 404 si no existe el libro"
+        },
+        {
+          "ancestorTitles": [
+            "libro.controller unit tests",
+            "actualizarLibro"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "libro.controller unit tests actualizarLibro actualiza libro y renombra imagen si llega archivo",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryReasons": [],
+          "startAt": 1782947612982,
+          "status": "passed",
+          "title": "actualiza libro y renombra imagen si llega archivo"
+        },
+        {
+          "ancestorTitles": [
+            "libro.controller unit tests",
+            "eliminarLibro"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "libro.controller unit tests eliminarLibro elimina libro y su imagen",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryReasons": [],
+          "startAt": 1782947612983,
+          "status": "passed",
+          "title": "elimina libro y su imagen"
         }
       ],
       "failureMessage": null
@@ -2768,16 +2680,16 @@
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943675507,
-        "loadTestEnvironmentEnd": 1782943675172,
-        "loadTestEnvironmentStart": 1782943675167,
-        "runtime": 335,
-        "setupAfterEnvEnd": 1782943675418,
-        "setupAfterEnvStart": 1782943675418,
-        "setupFilesEnd": 1782943675172,
-        "setupFilesStart": 1782943675172,
+        "end": 1782947613172,
+        "loadTestEnvironmentEnd": 1782947613012,
+        "loadTestEnvironmentStart": 1782947613008,
+        "runtime": 160,
+        "setupAfterEnvEnd": 1782947613075,
+        "setupAfterEnvStart": 1782947613075,
+        "setupFilesEnd": 1782947613012,
+        "setupFilesStart": 1782947613012,
         "slow": false,
-        "start": 1782943675172
+        "start": 1782947613012
       },
       "skipped": false,
       "snapshot": {
@@ -2789,14 +2701,14 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\user.controller.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\user.controller.test.js",
       "testResults": [
         {
           "ancestorTitles": [
             "user.controller unit tests",
             "listarUsuarios"
           ],
-          "duration": 1,
+          "duration": 3,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2805,7 +2717,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675432,
+          "startAt": 1782947613098,
           "status": "passed",
           "title": "A1: retorna lista de usuarios"
         },
@@ -2814,7 +2726,7 @@
             "user.controller unit tests",
             "listarUsuarios"
           ],
-          "duration": 19,
+          "duration": 25,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2823,7 +2735,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675433,
+          "startAt": 1782947613102,
           "status": "passed",
           "title": "A2: retorna 500 si falla la BD"
         },
@@ -2832,7 +2744,7 @@
             "user.controller unit tests",
             "obtenerUsuario"
           ],
-          "duration": 1,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2841,7 +2753,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675453,
+          "startAt": 1782947613127,
           "status": "passed",
           "title": "B1: retorna 404 si el usuario no existe"
         },
@@ -2859,7 +2771,7 @@
           "location": null,
           "numPassingAsserts": 1,
           "retryReasons": [],
-          "startAt": 1782943675454,
+          "startAt": 1782947613130,
           "status": "passed",
           "title": "B2: retorna el usuario encontrado"
         },
@@ -2868,7 +2780,7 @@
             "user.controller unit tests",
             "obtenerUsuario"
           ],
-          "duration": 0,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2877,7 +2789,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675456,
+          "startAt": 1782947613132,
           "status": "passed",
           "title": "B3: retorna 500 si falla la BD"
         },
@@ -2886,7 +2798,7 @@
             "user.controller unit tests",
             "crearUsuario"
           ],
-          "duration": 1,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2895,7 +2807,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675457,
+          "startAt": 1782947613135,
           "status": "passed",
           "title": "C1: retorna 400 si faltan campos requeridos"
         },
@@ -2913,7 +2825,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675458,
+          "startAt": 1782947613138,
           "status": "passed",
           "title": "C2: retorna 404 si el rol no existe"
         },
@@ -2931,7 +2843,7 @@
           "location": null,
           "numPassingAsserts": 5,
           "retryReasons": [],
-          "startAt": 1782943675459,
+          "startAt": 1782947613140,
           "status": "passed",
           "title": "C3: crea el usuario con password hasheada y responde 201"
         },
@@ -2940,7 +2852,7 @@
             "user.controller unit tests",
             "crearUsuario"
           ],
-          "duration": 7,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2949,7 +2861,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675461,
+          "startAt": 1782947613142,
           "status": "passed",
           "title": "C4: retorna 500 si falla la BD"
         },
@@ -2967,7 +2879,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675472,
+          "startAt": 1782947613144,
           "status": "passed",
           "title": "D1: retorna 404 si el usuario no existe"
         },
@@ -2976,7 +2888,7 @@
             "user.controller unit tests",
             "actualizarUsuario"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2985,7 +2897,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943675477,
+          "startAt": 1782947613146,
           "status": "passed",
           "title": "D2: actualiza el usuario y regenera la matricula"
         },
@@ -2994,7 +2906,7 @@
             "user.controller unit tests",
             "actualizarUsuario"
           ],
-          "duration": 3,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3003,7 +2915,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675480,
+          "startAt": 1782947613148,
           "status": "passed",
           "title": "D3: retorna 500 si falla la BD"
         },
@@ -3021,9 +2933,27 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675484,
+          "startAt": 1782947613150,
           "status": "passed",
           "title": "E1: retorna 404 si el usuario no existe"
+        },
+        {
+          "ancestorTitles": [
+            "user.controller unit tests",
+            "eliminarUsuario"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "user.controller unit tests eliminarUsuario E2: elimina el usuario y responde con mensaje de exito",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947613152,
+          "status": "passed",
+          "title": "E2: elimina el usuario y responde con mensaje de exito"
         },
         {
           "ancestorTitles": [
@@ -3034,30 +2964,12 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
-          "fullName": "user.controller unit tests eliminarUsuario E2: elimina el usuario y responde con mensaje de exito",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943675486,
-          "status": "passed",
-          "title": "E2: elimina el usuario y responde con mensaje de exito"
-        },
-        {
-          "ancestorTitles": [
-            "user.controller unit tests",
-            "eliminarUsuario"
-          ],
-          "duration": 3,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
           "fullName": "user.controller unit tests eliminarUsuario E3: retorna 500 si falla la BD",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675487,
+          "startAt": 1782947613155,
           "status": "passed",
           "title": "E3: retorna 500 si falla la BD"
         },
@@ -3075,27 +2987,9 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675491,
+          "startAt": 1782947613157,
           "status": "passed",
           "title": "F1: retorna 404 si el usuario no existe"
-        },
-        {
-          "ancestorTitles": [
-            "user.controller unit tests",
-            "hacerAdmin"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "user.controller unit tests hacerAdmin F2: retorna 400 si el usuario ya es administrador",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943675493,
-          "status": "passed",
-          "title": "F2: retorna 400 si el usuario ya es administrador"
         },
         {
           "ancestorTitles": [
@@ -3106,12 +3000,30 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
+          "fullName": "user.controller unit tests hacerAdmin F2: retorna 400 si el usuario ya es administrador",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947613158,
+          "status": "passed",
+          "title": "F2: retorna 400 si el usuario ya es administrador"
+        },
+        {
+          "ancestorTitles": [
+            "user.controller unit tests",
+            "hacerAdmin"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
           "fullName": "user.controller unit tests hacerAdmin F3: actualiza el rol a administrador y responde con el usuario",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675494,
+          "startAt": 1782947613160,
           "status": "passed",
           "title": "F3: actualiza el rol a administrador y responde con el usuario"
         },
@@ -3120,7 +3032,7 @@
             "user.controller unit tests",
             "hacerAdmin"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3129,7 +3041,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675496,
+          "startAt": 1782947613161,
           "status": "passed",
           "title": "F4: retorna 500 si falla la BD"
         },
@@ -3147,7 +3059,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675498,
+          "startAt": 1782947613163,
           "status": "passed",
           "title": "G1: retorna 404 si el usuario no existe"
         },
@@ -3165,7 +3077,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675500,
+          "startAt": 1782947613165,
           "status": "passed",
           "title": "G2: retorna 400 si el usuario ya es bibliotecario"
         },
@@ -3174,7 +3086,7 @@
             "user.controller unit tests",
             "hacerBibliotecario"
           ],
-          "duration": 1,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3183,7 +3095,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943675501,
+          "startAt": 1782947613166,
           "status": "passed",
           "title": "G3: actualiza el rol a bibliotecario con nueva matricula"
         },
@@ -3192,7 +3104,7 @@
             "user.controller unit tests",
             "hacerBibliotecario"
           ],
-          "duration": 1,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3201,7 +3113,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675504,
+          "startAt": 1782947613168,
           "status": "passed",
           "title": "G4: retorna 500 si falla la BD"
         }
@@ -3216,16 +3128,16 @@
       "numTodoTests": 0,
       "openHandles": [],
       "perfStats": {
-        "end": 1782943675660,
-        "loadTestEnvironmentEnd": 1782943675546,
-        "loadTestEnvironmentStart": 1782943675541,
-        "runtime": 113,
-        "setupAfterEnvEnd": 1782943675646,
-        "setupAfterEnvStart": 1782943675646,
-        "setupFilesEnd": 1782943675547,
-        "setupFilesStart": 1782943675547,
+        "end": 1782947613312,
+        "loadTestEnvironmentEnd": 1782947613215,
+        "loadTestEnvironmentStart": 1782947613208,
+        "runtime": 97,
+        "setupAfterEnvEnd": 1782947613277,
+        "setupAfterEnvStart": 1782947613277,
+        "setupFilesEnd": 1782947613215,
+        "setupFilesStart": 1782947613215,
         "slow": false,
-        "start": 1782943675547
+        "start": 1782947613215
       },
       "skipped": false,
       "snapshot": {
@@ -3237,8 +3149,26 @@
         "unmatched": 0,
         "updated": 0
       },
-      "testFilePath": "C:\\Users\\leonardo\\Repositories\\Error404-Biblioteca\\Backend\\tests\\unit\\controllers\\auth.controller.test.js",
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\auth.controller.test.js",
       "testResults": [
+        {
+          "ancestorTitles": [
+            "auth.controller unit tests",
+            "login"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "auth.controller unit tests login retorna 400 si faltan correo o password",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947613295,
+          "status": "passed",
+          "title": "retorna 400 si faltan correo o password"
+        },
         {
           "ancestorTitles": [
             "auth.controller unit tests",
@@ -3248,30 +3178,12 @@
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
-          "fullName": "auth.controller unit tests login retorna 400 si faltan correo o password",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryReasons": [],
-          "startAt": 1782943675654,
-          "status": "passed",
-          "title": "retorna 400 si faltan correo o password"
-        },
-        {
-          "ancestorTitles": [
-            "auth.controller unit tests",
-            "login"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
           "fullName": "auth.controller unit tests login retorna 401 si el usuario no existe",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675656,
+          "startAt": 1782947613300,
           "status": "passed",
           "title": "retorna 401 si el usuario no existe"
         },
@@ -3280,7 +3192,7 @@
             "auth.controller unit tests",
             "login"
           ],
-          "duration": 0,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3289,7 +3201,7 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943675657,
+          "startAt": 1782947613302,
           "status": "passed",
           "title": "retorna 200 y token si las credenciales son válidas"
         },
@@ -3298,7 +3210,7 @@
             "auth.controller unit tests",
             "register"
           ],
-          "duration": 0,
+          "duration": 2,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3307,7 +3219,7 @@
           "location": null,
           "numPassingAsserts": 2,
           "retryReasons": [],
-          "startAt": 1782943675658,
+          "startAt": 1782947613306,
           "status": "passed",
           "title": "retorna 400 si faltan campos requeridos"
         },
@@ -3316,7 +3228,7 @@
             "auth.controller unit tests",
             "register"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3325,9 +3237,97 @@
           "location": null,
           "numPassingAsserts": 3,
           "retryReasons": [],
-          "startAt": 1782943675659,
+          "startAt": 1782947613309,
           "status": "passed",
           "title": "delega en userService.createUser con rol_id=3 y max_prestamos=3 y responde 201"
+        }
+      ],
+      "failureMessage": null
+    },
+    {
+      "leaks": false,
+      "numFailingTests": 0,
+      "numPassingTests": 3,
+      "numPendingTests": 0,
+      "numTodoTests": 0,
+      "openHandles": [],
+      "perfStats": {
+        "end": 1782947613478,
+        "loadTestEnvironmentEnd": 1782947613372,
+        "loadTestEnvironmentStart": 1782947613364,
+        "runtime": 105,
+        "setupAfterEnvEnd": 1782947613443,
+        "setupAfterEnvStart": 1782947613443,
+        "setupFilesEnd": 1782947613373,
+        "setupFilesStart": 1782947613373,
+        "slow": false,
+        "start": 1782947613373
+      },
+      "skipped": false,
+      "snapshot": {
+        "added": 0,
+        "fileDeleted": false,
+        "matched": 0,
+        "unchecked": 0,
+        "uncheckedKeys": [],
+        "unmatched": 0,
+        "updated": 0
+      },
+      "testFilePath": "C:\\Users\\gabid\\Documents\\GitHub\\Error404-Biblioteca1\\Backend\\tests\\unit\\controllers\\catalogo.controller.test.js",
+      "testResults": [
+        {
+          "ancestorTitles": [
+            "catalogo.controller unit tests",
+            "getMasSolicitados"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "catalogo.controller unit tests getMasSolicitados A1: retorna lista de libros mas solicitados",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947613466,
+          "status": "passed",
+          "title": "A1: retorna lista de libros mas solicitados"
+        },
+        {
+          "ancestorTitles": [
+            "catalogo.controller unit tests",
+            "getMasSolicitados"
+          ],
+          "duration": 2,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "catalogo.controller unit tests getMasSolicitados A2: retorna array vacio si no hay libros",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "startAt": 1782947613471,
+          "status": "passed",
+          "title": "A2: retorna array vacio si no hay libros"
+        },
+        {
+          "ancestorTitles": [
+            "catalogo.controller unit tests",
+            "getMasSolicitados"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "catalogo.controller unit tests getMasSolicitados A3: retorna 500 si falla la consulta a la BD",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "startAt": 1782947613475,
+          "status": "passed",
+          "title": "A3: retorna 500 si falla la consulta a la BD"
         }
       ],
       "failureMessage": null

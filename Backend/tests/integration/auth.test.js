@@ -13,9 +13,7 @@ beforeAll(async () => {
   });
 });
 
-// ===========================================================================
-// POST /api/auth/login
-// ===========================================================================
+
 describe('POST /api/auth/login', () => {
 
   test('A1: retorna 200 y token con credenciales válidas', async () => {
@@ -37,9 +35,7 @@ describe('POST /api/auth/login', () => {
   });
 });
 
-// ===========================================================================
-// POST /api/auth/register
-// ===========================================================================
+
 describe('POST /api/auth/register', () => {
 
   test('A3: registra un nuevo usuario, retorna 201 y genera matrícula', async () => {
@@ -66,9 +62,7 @@ describe('POST /api/auth/register', () => {
   });
 });
 
-// ===========================================================================
-// Acceso a rutas protegidas sin token
-// ===========================================================================
+
 describe('Rutas protegidas sin token', () => {
 
   test('A5: retorna 401 al acceder al panel admin sin Authorization header', async () => {

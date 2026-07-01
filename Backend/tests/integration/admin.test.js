@@ -26,9 +26,7 @@ beforeAll(async () => {
   estudianteToken = res.body.token;
 });
 
-// ===========================================================================
-// GET /api/admin  — dashboard
-// ===========================================================================
+
 describe('GET /api/admin', () => {
 
   test('AD1: admin obtiene el resumen del dashboard con todos los conteos', async () => {
@@ -56,9 +54,7 @@ describe('GET /api/admin', () => {
   });
 });
 
-// ===========================================================================
-// GET /api/admin/usuarios-mas-prestamos
-// ===========================================================================
+
 describe('GET /api/admin/usuarios-mas-prestamos', () => {
 
   test('AD2: admin obtiene el ranking de usuarios con más préstamos', async () => {

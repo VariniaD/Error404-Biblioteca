@@ -19,9 +19,6 @@ beforeAll(async () => {
   biblioToken = res.body.token;
 });
 
-// ===========================================================================
-// GET /api/libros
-// ===========================================================================
 describe('GET /api/libros', () => {
 
   test('B1: catálogo público accesible sin autenticación', async () => {
@@ -32,9 +29,7 @@ describe('GET /api/libros', () => {
   });
 });
 
-// ===========================================================================
-// POST /api/libros
-// ===========================================================================
+
 describe('POST /api/libros', () => {
 
   test('B2: bibliotecario crea un libro y retorna 201', async () => {
@@ -55,9 +50,7 @@ describe('POST /api/libros', () => {
   });
 });
 
-// ===========================================================================
-// POST /api/ejemplares/:libro_id
-// ===========================================================================
+
 describe('POST /api/ejemplares/:libro_id', () => {
 
   test('B3: agrega un ejemplar al libro y retorna 201 con estado disponible', async () => {
@@ -71,9 +64,7 @@ describe('POST /api/ejemplares/:libro_id', () => {
   });
 });
 
-// ===========================================================================
-// GET /api/libros/:id
-// ===========================================================================
+
 describe('GET /api/libros/:id', () => {
 
   test('B4: retorna el libro con sus datos completos', async () => {

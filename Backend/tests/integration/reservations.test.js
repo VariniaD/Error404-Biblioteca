@@ -37,9 +37,7 @@ beforeAll(async () => {
   ejemplarConCopia = await createEjemplar(bookConCopia.id, 'EJ-RES-002', 'disponible');
 });
 
-// ===========================================================================
-// R1 – Reserva pendiente (sin copias disponibles)
-// ===========================================================================
+
 describe('POST /api/reservations - sin copias disponibles', () => {
 
   test('R1: crea reserva con estado pendiente cuando no hay ejemplares disponibles', async () => {
@@ -54,9 +52,7 @@ describe('POST /api/reservations - sin copias disponibles', () => {
   });
 });
 
-// ===========================================================================
-// R2 – solicitar_prestamo=true asigna ejemplar y cambia estado a disponible
-// ===========================================================================
+
 describe('POST /api/reservations - solicitar_prestamo=true', () => {
 
   test('R2: asigna ejemplar y retorna estado disponible', async () => {
@@ -71,9 +67,7 @@ describe('POST /api/reservations - solicitar_prestamo=true', () => {
   });
 });
 
-// ===========================================================================
-// R3 – Cancelar reserva pendiente
-// ===========================================================================
+
 describe('DELETE /api/reservations/:id', () => {
 
   test('R3: cancela la reserva pendiente y retorna 200', async () => {
@@ -85,10 +79,7 @@ describe('DELETE /api/reservations/:id', () => {
   });
 });
 
-// ===========================================================================
-// R4 – Reserva duplicada rechazada
-// bookConCopia ya tiene una reserva 'disponible' activa del test R2
-// ===========================================================================
+
 describe('POST /api/reservations - reserva duplicada', () => {
 
   test('R4: rechaza segunda reserva activa del mismo usuario para el mismo libro', async () => {

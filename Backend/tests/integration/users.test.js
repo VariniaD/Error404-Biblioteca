@@ -34,9 +34,7 @@ beforeAll(async () => {
   estudianteToken = res.body.token;
 });
 
-// ===========================================================================
-// PUT /api/users/:id  — edición de perfil propio
-// ===========================================================================
+
 describe('PUT /api/users/:id', () => {
 
   test('U1: estudiante edita su propio perfil y retorna datos actualizados', async () => {
@@ -49,9 +47,7 @@ describe('PUT /api/users/:id', () => {
   });
 });
 
-// ===========================================================================
-// PUT /api/users/:id/hacer-bibliotecario  — cambio de rol
-// ===========================================================================
+
 describe('PUT /api/users/:id/hacer-bibliotecario', () => {
 
   test('U2: admin promueve un estudiante a bibliotecario', async () => {
@@ -63,9 +59,7 @@ describe('PUT /api/users/:id/hacer-bibliotecario', () => {
   });
 });
 
-// ===========================================================================
-// GET /api/users  — control de acceso por rol
-// ===========================================================================
+
 describe('GET /api/users - control de acceso', () => {
 
   test('U3: estudiante recibe 403 al intentar listar todos los usuarios', async () => {
