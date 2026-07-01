@@ -2,9 +2,32 @@ const {
   sequelize, Rol, Usuario, Libro, Ejemplar,
 } = require('../../../models');
 const bcrypt = require('bcryptjs');
+const mysql = require('mysql2/promise');
+
+const ensureTestDatabase = async () => {
+  const databaseName = process.env.DB_NAME;
+
+  if (!databaseName) return;
+
+  const connection = await mysql.createConnection({
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+  });
+
+  try {
+    await connection.query(
+      `CREATE DATABASE IF NOT EXISTS \`${databaseName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+    );
+  } finally {
+    await connection.end();
+  }
+};
 
 // Recrea todas las tablas y siembra los roles fijos del sistema
 const setupDB = async () => {
+  await ensureTestDatabase();
   await sequelize.sync({ force: true });
   await Rol.bulkCreate([
     { nombre: 'administrador' },

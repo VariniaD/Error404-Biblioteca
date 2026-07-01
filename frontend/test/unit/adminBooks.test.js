@@ -1,14 +1,5 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  Este test valida la Fase Admin 2.
-
-  adminBooks.js usa:
-  - apiFetch para peticiones JSON.
-  - fetch directo para FormData cuando se crean o editan libros con imagen.
-
-  Por eso mockeamos apiFetch, getToken y global.fetch.
-*/
 const apiFetchMock = jest.fn();
 const getTokenMock = jest.fn();
 
@@ -17,10 +8,6 @@ jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   getToken: getTokenMock,
 }));
 
-/*
-  Importamos después de crear los mocks.
-  Este orden es obligatorio con ES Modules y jest.unstable_mockModule.
-*/
 const {
   ADMIN_COPY_STATES,
   ADMIN_BOOK_MESSAGES,
@@ -45,9 +32,7 @@ const {
   loadBookCategories,
 } = await import("../../src/lib/adminBooks.js");
 
-/*
-  Simula una respuesta del backend.
-*/
+
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -56,9 +41,6 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Libro base para las pruebas.
-*/
 function buildBook(overrides = {}) {
   return {
     id: 10,
@@ -89,9 +71,7 @@ function buildBook(overrides = {}) {
   };
 }
 
-/*
-  Ejemplar base para las pruebas.
-*/
+
 function buildCopy(overrides = {}) {
   return {
     id: 5,

@@ -1,25 +1,13 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  accessControl.js importa getSession desde auth.js.
 
-  Para pruebas unitarias no queremos usar una sesión real.
-  Por eso mockeamos getSession.
-
-  Como el frontend usa "type": "module",
-  usamos jest.unstable_mockModule.
-*/
 const getSessionMock = jest.fn();
 
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   getSession: getSessionMock,
 }));
 
-/*
-  Importamos accessControl.js después de declarar el mock.
 
-  Si lo importamos antes, usaría getSession real.
-*/
 const {
   ROLE_DASHBOARDS,
   ACCESS_MESSAGES,
@@ -35,11 +23,6 @@ const {
   getRoleAccessConfig,
 } = await import("../../src/lib/accessControl.js");
 
-/*
-  Helper para crear sesiones de prueba.
-
-  Simula una sesión real guardada después del login.
-*/
 function buildSession(role = "estudiante", overrides = {}) {
   return {
     id: 1,
@@ -51,11 +34,6 @@ function buildSession(role = "estudiante", overrides = {}) {
   };
 }
 
-/*
-  beforeEach limpia el mock antes de cada test.
-
-  Así cada prueba es independiente.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -249,10 +227,6 @@ describe("accessControl.js - evaluateRouteAccess()", () => {
     });
 
     expect(result.allowed).toBe(true);
-
-    /*
-      Como pasamos session manualmente, getSession no debe llamarse.
-    */
     expect(getSessionMock).not.toHaveBeenCalled();
   });
 });
