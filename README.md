@@ -31,6 +31,8 @@ npm run test:watch    Tests en modo watch
 
 npm run test:coverage Tests unitarios + reporte de cobertura
 
+start coverage/index.html para ejecutar la visualizacion del test en frontend
+
 
 Tests E2E (Cypress)
 
