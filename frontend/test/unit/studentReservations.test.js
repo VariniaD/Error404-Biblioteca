@@ -1,34 +1,10 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
-
-/*
-  FASE ESTUDIANTE 1 - TEST UNITARIO DE RESERVAS
-
-  Este archivo prueba la lógica de studentReservations.js.
-
-  No probamos HTML.
-  No probamos botones reales.
-  No llamamos al backend real.
-
-  Probamos funciones puras y funciones que llaman al backend usando mocks.
-*/
-
 const apiFetchMock = jest.fn();
 
-/*
-  Mockeamos auth.js porque studentReservations.js usa apiFetch.
-
-  La idea es simular respuestas del backend sin depender del servidor real.
-*/
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos después del mock.
-
-  Este orden es obligatorio cuando usamos jest.unstable_mockModule
-  con ES Modules.
-*/
 const {
   STUDENT_RESERVATION_STATES,
   STUDENT_RESERVATION_MESSAGES,
@@ -49,12 +25,7 @@ const {
   cancelStudentReservation,
 } = await import("../../src/lib/studentReservations.js");
 
-/*
-  Simula una respuesta del backend.
 
-  Ejemplo:
-  createMockResponse([{ id: 1 }])
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -63,9 +34,6 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Libro base para usar dentro de una reserva.
-*/
 function buildBook(overrides = {}) {
   return {
     id: 10,
@@ -77,9 +45,6 @@ function buildBook(overrides = {}) {
   };
 }
 
-/*
-  Ejemplar base para usar dentro de una reserva.
-*/
 function buildCopy(overrides = {}) {
   return {
     id: 20,
@@ -89,9 +54,7 @@ function buildCopy(overrides = {}) {
   };
 }
 
-/*
-  Reserva base para reutilizar en las pruebas.
-*/
+
 function buildReservation(overrides = {}) {
   return {
     id: 1,
@@ -111,11 +74,7 @@ function buildReservation(overrides = {}) {
 }
 
 beforeEach(() => {
-  /*
-    Limpiamos los mocks antes de cada test.
 
-    Esto evita que una prueba herede llamadas de otra.
-  */
   jest.clearAllMocks();
 });
 

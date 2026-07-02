@@ -1,39 +1,17 @@
 /// <reference types="cypress" />
 
-/*
-  E2E - Fase 7: Control de acceso por roles
-
-  Objetivo:
-  Validar que las rutas protegidas respeten el rol del usuario.
-
-  Ya probamos que cada usuario puede entrar a su propio dashboard.
-  Ahora probamos lo contrario:
-  que un usuario NO pueda entrar a dashboards que no le corresponden.
-
-  Esto es importante para demostrar seguridad básica en frontend:
-  - rutas protegidas,
-  - roles correctos,
-  - redirección cuando no hay permiso.
-*/
 
 describe("Fase 7 - Control de acceso por roles", () => {
-  /*
-    URL base del backend.
-  */
+
   const API_URL = "http://localhost:3000/api";
 
-  /*
-    Usuario admin base del sistema.
-  */
+
   const adminUser = {
     correo: "admin@biblioteca.com",
     password: "admin123",
   };
 
-  /*
-    Creamos usuarios únicos para esta ejecución.
-    Esto evita problemas si ejecutamos Cypress varias veces.
-  */
+
   const uniqueId = Date.now();
 
   const studentUser = {
@@ -50,16 +28,9 @@ describe("Fase 7 - Control de acceso por roles", () => {
     password: "biblio123",
   };
 
-  /*
-    Antes de ejecutar los tests:
-    1. Creamos un estudiante.
-    2. Creamos otro usuario.
-    3. Convertimos el segundo usuario en bibliotecario.
-  */
+  
   before(() => {
-    /*
-      Creamos estudiante.
-    */
+    
     cy.request({
       method: "POST",
       url: `${API_URL}/auth/register`,
@@ -67,10 +38,6 @@ describe("Fase 7 - Control de acceso por roles", () => {
     }).then((response) => {
       expect(response.status).to.eq(201);
     });
-
-    /*
-      Creamos usuario que luego será bibliotecario.
-    */
     cy.request({
       method: "POST",
       url: `${API_URL}/auth/register`,
@@ -79,9 +46,7 @@ describe("Fase 7 - Control de acceso por roles", () => {
       expect(response.status).to.eq(201);
     });
 
-    /*
-      Login admin para obtener token.
-    */
+  
     cy.request({
       method: "POST",
       url: `${API_URL}/auth/login`,
@@ -91,9 +56,7 @@ describe("Fase 7 - Control de acceso por roles", () => {
 
       const token = loginResponse.body.token;
 
-      /*
-        Buscamos el usuario bibliotecario creado.
-      */
+      
       cy.request({
         method: "GET",
         url: `${API_URL}/users`,
@@ -109,9 +72,7 @@ describe("Fase 7 - Control de acceso por roles", () => {
 
         expect(createdUser, "usuario para bibliotecario").to.exist;
 
-        /*
-          Lo convertimos en bibliotecario.
-        */
+        
         cy.request({
           method: "PUT",
           url: `${API_URL}/users/${createdUser.id}/hacer-bibliotecario`,
@@ -125,9 +86,6 @@ describe("Fase 7 - Control de acceso por roles", () => {
     });
   });
 
-  /*
-    Limpia sesión antes de cada prueba.
-  */
   beforeEach(() => {
     cy.visit("/login", {
       onBeforeLoad(window) {
@@ -137,25 +95,14 @@ describe("Fase 7 - Control de acceso por roles", () => {
     });
   });
 
-  /*
-    Helper para iniciar sesión desde UI.
-  */
+  
   function loginFromUi(correo, password) {
     cy.get("#uid").clear().type(correo);
     cy.get("#password").clear().type(password);
     cy.get(".login-submit").click();
   }
 
-  /*
-    Helper para validar que una ruta protegida NO quede accesible.
-
-    No exigimos una URL exacta porque RoleGuard puede redirigir a:
-    - /login
-    - /login?next=...
-    - dashboard propio del usuario
-
-    Lo importante para esta prueba es que NO se quede en la ruta prohibida.
-  */
+ 
   function expectNotAllowedRoute(forbiddenPath) {
     cy.location("pathname", { timeout: 10000 }).should((pathname) => {
       expect(pathname).to.not.eq(forbiddenPath);
@@ -163,9 +110,7 @@ describe("Fase 7 - Control de acceso por roles", () => {
   }
 
   it("debe bloquear dashboards protegidos cuando no hay sesión", () => {
-    /*
-      Limpiamos sesión antes de visitar rutas protegidas.
-    */
+   
     cy.visit("/admin/dashboard", {
       onBeforeLoad(window) {
         window.sessionStorage.clear();

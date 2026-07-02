@@ -1,25 +1,12 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  navigation.js importa getSession desde auth.js.
-
-  No queremos depender de una sesión real del navegador.
-  Por eso mockeamos getSession.
-
-  Como el proyecto usa "type": "module",
-  usamos jest.unstable_mockModule.
-*/
 const getSessionMock = jest.fn();
 
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   getSession: getSessionMock,
 }));
 
-/*
-  Importamos navigation.js después de declarar el mock.
 
-  Si lo importamos antes, usaría el getSession real de auth.js.
-*/
 const {
   APP_BRAND_NAME,
   PUBLIC_NAV_LINKS,
@@ -37,9 +24,7 @@ const {
   buildPublicNavigationState,
 } = await import("../../src/lib/navigation.js");
 
-/*
-  Sesiones de prueba para simular distintos roles.
-*/
+
 function buildSession(role = "estudiante", overrides = {}) {
   return {
     id: 1,
@@ -51,11 +36,6 @@ function buildSession(role = "estudiante", overrides = {}) {
   };
 }
 
-/*
-  beforeEach limpia el mock antes de cada prueba.
-
-  Así cada test empieza desde cero.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -208,9 +188,7 @@ describe("navigation.js - getBrandHref()", () => {
 
     expect(getBrandHref(session)).toBe("/admin/dashboard");
 
-    /*
-      Como enviamos session manualmente, getSession no debería llamarse.
-    */
+    
     expect(getSessionMock).not.toHaveBeenCalled();
   });
 });
@@ -352,9 +330,7 @@ describe("navigation.js - buildPublicNavigationState()", () => {
       type: "dashboard",
     });
 
-    /*
-      Con sesión activa ya no debe mostrarse Crear cuenta.
-    */
+    
     expect(result.registerAction).toBeNull();
   });
 });

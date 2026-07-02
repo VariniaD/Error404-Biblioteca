@@ -1,41 +1,11 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  FASE BIBLIOTECARIO 1 - TEST UNITARIO DE PRÉSTAMOS
-
-  Este archivo prueba la lógica de librarianLoans.js.
-
-  No probamos HTML.
-  No probamos botones reales.
-  No llamamos al backend real.
-
-  Aquí validamos:
-  - normalización de usuario, libro, ejemplar y préstamo,
-  - reglas de devolución,
-  - reglas de renovación,
-  - filtros,
-  - resumen de préstamos,
-  - carga desde /loans,
-  - devolución con PUT /loans/:id,
-  - renovación con POST /loans/:id/renew.
-*/
-
 const apiFetchMock = jest.fn();
 
-/*
-  Mockeamos auth.js porque librarianLoans.js usa apiFetch.
-
-  Esto evita llamar al backend real durante las pruebas.
-*/
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
     apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos después del mock.
-
-  Este orden es obligatorio con ES Modules y jest.unstable_mockModule.
-*/
 const {
     LIBRARIAN_LOAN_STATES,
     LIBRARIAN_LOAN_MESSAGES,
@@ -66,12 +36,7 @@ const {
     renewLibrarianLoan,
 } = await import("../../src/lib/librarianLoans.js");
 
-/*
-  Simula una respuesta del backend.
 
-  Ejemplo:
-  createMockResponse([{ id: 1 }])
-*/
 function createMockResponse(body, ok = true, status = 200) {
     return {
         ok,
@@ -80,9 +45,7 @@ function createMockResponse(body, ok = true, status = 200) {
     };
 }
 
-/*
-  Usuario base asociado al préstamo.
-*/
+
 function buildUser(overrides = {}) {
     return {
         id: 7,
@@ -94,9 +57,7 @@ function buildUser(overrides = {}) {
     };
 }
 
-/*
-  Libro base asociado al ejemplar.
-*/
+
 function buildBook(overrides = {}) {
     return {
         id: 10,
@@ -108,9 +69,7 @@ function buildBook(overrides = {}) {
     };
 }
 
-/*
-  Ejemplar base asociado al préstamo.
-*/
+
 function buildCopy(overrides = {}) {
     return {
         id: 20,
@@ -122,9 +81,6 @@ function buildCopy(overrides = {}) {
     };
 }
 
-/*
-  Préstamo base para reutilizar en pruebas.
-*/
 function buildLoan(overrides = {}) {
     return {
         id: 1,
@@ -146,11 +102,7 @@ function buildLoan(overrides = {}) {
 }
 
 beforeEach(() => {
-    /*
-      Limpiamos los mocks antes de cada prueba.
-  
-      Así evitamos que una prueba contamine a otra.
-    */
+ 
     jest.clearAllMocks();
 });
 

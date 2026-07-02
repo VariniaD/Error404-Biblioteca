@@ -1,33 +1,12 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  En este proyecto el frontend usa módulos ES porque package.json tiene:
-  "type": "module"
-
-  Por eso usamos jest.unstable_mockModule, que es la forma compatible
-  de Jest para mockear módulos en ESM.
-
-  Esto cumple la misma función que jest.mock en proyectos CommonJS.
-
-  ¿Qué vamos a mockear?
-  register.js importa apiFetch desde auth.js.
-
-  En unit test NO queremos llamar al backend real.
-  Queremos controlar la respuesta nosotros.
-*/
 const apiFetchMock = jest.fn();
 
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos register.js después de declarar el mock.
 
-  Esto es importante:
-  si importamos register.js antes del mock, register.js usaría el apiFetch real.
-  Como lo importamos después, usará apiFetchMock.
-*/
 const {
   REGISTER_MESSAGES,
   MIN_PASSWORD_LENGTH,
@@ -37,15 +16,7 @@ const {
   registerUser,
 } = await import("../../src/lib/register.js");
 
-/*
-  Helper para simular una respuesta HTTP del backend.
 
-  En el sistema real, apiFetch devuelve un objeto Response.
-  Para el test, fabricamos ese objeto con:
-  - ok: true/false
-  - status: código HTTP
-  - json(): función que devuelve datos simulados
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -54,12 +25,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Helper con datos válidos para registrar usuario.
 
-  Lo usamos para no repetir los mismos datos en todos los tests.
-  Si necesitamos cambiar un campo, usamos overrides.
-*/
 function buildValidRegisterForm(overrides = {}) {
   return {
     nombre: "Ana",
@@ -71,12 +37,7 @@ function buildValidRegisterForm(overrides = {}) {
   };
 }
 
-/*
-  beforeEach corre antes de cada test.
 
-  Limpia llamadas previas al mock.
-  Así cada prueba empieza desde cero.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -208,10 +169,7 @@ describe("register.js - registerUser()", () => {
     expect(result.type).toBe("validation");
     expect(result.message).toBe(REGISTER_MESSAGES.validation);
 
-    /*
-      Esta verificación es clave:
-      si los datos están mal, el frontend no debe consumir la API.
-    */
+  
     expect(apiFetchMock).not.toHaveBeenCalled();
   });
 
@@ -226,15 +184,7 @@ describe("register.js - registerUser()", () => {
 
     expect(result.ok).toBe(true);
 
-    /*
-      Validamos que se llame al endpoint correcto.
-
-      Como register.js usa apiFetch(), enviamos solo:
-      /auth/register
-
-      apiFetch internamente completa:
-      http://localhost:3000/api/auth/register
-    */
+    
     expect(apiFetchMock).toHaveBeenCalledWith("/auth/register", {
       method: "POST",
       body: JSON.stringify({
@@ -254,10 +204,7 @@ describe("register.js - registerUser()", () => {
     const [, options] = apiFetchMock.mock.calls[0];
     const body = JSON.parse(options.body);
 
-    /*
-      confirmPassword solo sirve para validar en frontend.
-      No debe enviarse al backend.
-    */
+    
     expect(body.confirmPassword).toBeUndefined();
   });
 

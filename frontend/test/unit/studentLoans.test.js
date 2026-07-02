@@ -1,39 +1,13 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  FASE ESTUDIANTE 2 - TEST UNITARIO DE PRÉSTAMOS
 
-  Este archivo prueba la lógica de studentLoans.js.
-
-  No probamos HTML.
-  No probamos botones.
-  No llamamos al backend real.
-
-  Aquí validamos:
-  - limpieza de datos,
-  - normalización de préstamos,
-  - separación de préstamos activos,
-  - separación de historial,
-  - cálculo de vencimientos,
-  - carga desde el backend usando mock.
-*/
 
 const apiFetchMock = jest.fn();
 
-/*
-  Mockeamos auth.js porque studentLoans.js usa apiFetch.
-
-  Esto permite simular respuestas del backend sin levantar el servidor.
-*/
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos studentLoans.js después del mock.
-
-  Este orden es obligatorio cuando usamos ES Modules con Jest.
-*/
 const {
   STUDENT_LOAN_STATES,
   STUDENT_LOAN_MESSAGES,
@@ -57,12 +31,7 @@ const {
   loadStudentLoans,
 } = await import("../../src/lib/studentLoans.js");
 
-/*
-  Simula una respuesta del backend.
 
-  Ejemplo:
-  createMockResponse([{ id: 1 }])
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -71,9 +40,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Libro base asociado al préstamo.
-*/
+
 function buildBook(overrides = {}) {
   return {
     id: 10,
@@ -85,12 +52,6 @@ function buildBook(overrides = {}) {
   };
 }
 
-/*
-  Ejemplar base asociado al préstamo.
-
-  El libro normalmente viene dentro de:
-  prestamo.ejemplar.libro
-*/
 function buildCopy(overrides = {}) {
   return {
     id: 20,
@@ -102,9 +63,7 @@ function buildCopy(overrides = {}) {
   };
 }
 
-/*
-  Préstamo base para reutilizar en pruebas.
-*/
+
 function buildLoan(overrides = {}) {
   return {
     id: 1,
@@ -125,11 +84,7 @@ function buildLoan(overrides = {}) {
 }
 
 beforeEach(() => {
-  /*
-    Limpiamos mocks antes de cada prueba.
-
-    Así evitamos que una prueba contamine a otra.
-  */
+  
   jest.clearAllMocks();
 });
 

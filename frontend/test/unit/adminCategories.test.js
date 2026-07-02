@@ -1,38 +1,14 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  FASE ADMIN 3 - TEST UNITARIO DE CATEGORÍAS
-
-  Este archivo prueba la lógica de:
-  - limpieza de datos,
-  - normalización,
-  - validación,
-  - carga de categorías,
-  - creación de categorías,
-  - manejo de errores.
-
-  No probamos HTML aquí.
-  Solo probamos la lógica de adminCategories.js.
-*/
 
 const apiFetchMock = jest.fn();
 
-/*
-  Mockeamos auth.js porque adminCategories.js usa apiFetch.
 
-  En otras palabras:
-  no queremos llamar al backend real durante el test.
-  Queremos simular respuestas controladas.
-*/
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos adminCategories.js después del mock.
 
-  Este orden es importante porque estamos usando ES Modules.
-*/
 const {
   ADMIN_CATEGORY_MESSAGES,
   toSafeText,
@@ -45,12 +21,7 @@ const {
   createAdminCategory,
 } = await import("../../src/lib/adminCategories.js");
 
-/*
-  Función auxiliar para simular respuestas del backend.
 
-  Ejemplo:
-  createMockResponse([{ id: 1, nombre: "Novela" }])
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -59,9 +30,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Categoría base para reutilizar en pruebas.
-*/
+
 function buildCategory(overrides = {}) {
   return {
     id: 1,
@@ -74,11 +43,7 @@ function buildCategory(overrides = {}) {
 }
 
 beforeEach(() => {
-  /*
-    Limpiamos los mocks antes de cada prueba.
-
-    Así evitamos que una prueba contamine a otra.
-  */
+  
   jest.clearAllMocks();
 });
 

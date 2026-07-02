@@ -10,16 +10,7 @@ import {
   isLoggedIn,
 } from "../../src/lib/auth.js";
 
-/*
-  Este helper simula una respuesta HTTP del backend.
 
-  En el proyecto real, fetch() devuelve un objeto Response.
-  Para unit test, no llamamos al backend real.
-  Creamos una respuesta falsa con:
-  - ok: true o false
-  - status: código HTTP
-  - json(): función que devuelve el cuerpo de la respuesta
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -28,10 +19,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Este helper genera una respuesta de login correcta.
-  Lo usamos para no repetir el mismo objeto en cada test.
-*/
+
 function buildLoginResponse(role = "administrador") {
   return {
     token: `token-${role}`,
@@ -46,12 +34,7 @@ function buildLoginResponse(role = "administrador") {
   };
 }
 
-/*
-  beforeEach se ejecuta antes de cada prueba.
 
-  Aquí limpiamos sessionStorage para que una prueba no contamine a otra.
-  También limpiamos mocks y reemplazamos fetch por una función falsa.
-*/
 beforeEach(() => {
   sessionStorage.clear();
   jest.clearAllMocks();
@@ -61,23 +44,13 @@ beforeEach(() => {
 
 describe("auth.js - login()", () => {
   test("debe llamar al endpoint de login enviando correo y contraseña", async () => {
-    /*
-      Simulamos que el backend responde correctamente.
-      No usamos la base de datos real ni el backend real.
-    */
+    
     global.fetch.mockResolvedValue(
       createMockResponse(buildLoginResponse("administrador")),
     );
 
     await login("admin@biblioteca.com", "admin123");
 
-    /*
-      Verificamos que fetch fue llamado con:
-      - URL correcta
-      - método POST
-      - header JSON
-      - body con correo y password
-    */
     expect(global.fetch).toHaveBeenCalledWith(
       "http://localhost:3000/api/auth/login",
       {
@@ -98,22 +71,14 @@ describe("auth.js - login()", () => {
 
     const result = await login("admin@biblioteca.com", "admin123");
 
-    /*
-      Esperamos que la función login indique éxito.
-    */
+   
     expect(result.ok).toBe(true);
 
-    /*
-      Revisamos que haya guardado datos en sessionStorage.
-    */
     const rawSession = sessionStorage.getItem(SESSION_KEY);
     expect(rawSession).not.toBeNull();
 
     const session = JSON.parse(rawSession);
 
-    /*
-      Validamos que la sesión tenga los datos importantes.
-    */
     expect(session).toEqual({
       id: 1,
       name: "Admin Sistema",
@@ -132,10 +97,7 @@ describe("auth.js - login()", () => {
   ])(
     "debe asignar el dashboard correcto para el rol %s",
     async (role, expectedDashboard) => {
-      /*
-        Este test se repite para administrador, bibliotecario y estudiante.
-        Sirve para validar la lógica del mapa de roles.
-      */
+      
       global.fetch.mockResolvedValue(createMockResponse(buildLoginResponse(role)));
 
       const result = await login("usuario@test.com", "123456");
@@ -147,10 +109,7 @@ describe("auth.js - login()", () => {
   );
 
   test("debe devolver error si el backend rechaza las credenciales", async () => {
-    /*
-      Simulamos una respuesta fallida del backend.
-      Por ejemplo: correo o contraseña incorrectos.
-    */
+    
     global.fetch.mockResolvedValue(
       createMockResponse(
         {
@@ -163,23 +122,15 @@ describe("auth.js - login()", () => {
 
     const result = await login("mal@correo.com", "incorrecto");
 
-    /*
-      El resultado debe indicar error.
-    */
     expect(result.ok).toBe(false);
     expect(result.message).toBe("Credenciales inválidas");
 
-    /*
-      No debe guardar sesión si el login falló.
-    */
+
     expect(sessionStorage.getItem(SESSION_KEY)).toBeNull();
   });
 
   test("debe usar mensaje por defecto si el backend no envía error", async () => {
-    /*
-      Simulamos que el backend responde mal,
-      pero no manda un campo error.
-    */
+    
     global.fetch.mockResolvedValue(createMockResponse({}, false, 401));
 
     const result = await login("test@test.com", "123456");
@@ -189,10 +140,7 @@ describe("auth.js - login()", () => {
   });
 
   test("debe manejar error de conexión con el servidor", async () => {
-    /*
-      Aquí simulamos que fetch falla completamente.
-      Ejemplo real: backend apagado o puerto incorrecto.
-    */
+   
     global.fetch.mockRejectedValue(new Error("Servidor apagado"));
 
     const result = await login("admin@biblioteca.com", "admin123");
@@ -226,10 +174,7 @@ describe("auth.js - getSession()", () => {
   });
 
   test("debe devolver null si la sesión guardada no es JSON válido", () => {
-    /*
-      Este caso cubre corrupción de datos en sessionStorage.
-      Por ejemplo, si alguien guardó texto que no es JSON.
-    */
+   
     sessionStorage.setItem(SESSION_KEY, "esto-no-es-json");
 
     const session = getSession();
@@ -258,10 +203,7 @@ describe("auth.js - getToken()", () => {
 
 describe("auth.js - apiFetch()", () => {
   test("debe llamar al endpoint sin Authorization cuando no hay sesión", async () => {
-    /*
-      apiFetch es un wrapper de fetch.
-      Si no hay token, solo debe mandar Content-Type.
-    */
+    
     global.fetch.mockResolvedValue(createMockResponse({ data: [] }));
 
     await apiFetch("/libros");
@@ -277,10 +219,7 @@ describe("auth.js - apiFetch()", () => {
   });
 
   test("debe agregar Authorization Bearer cuando existe token", async () => {
-    /*
-      Guardamos una sesión falsa con token.
-      Luego apiFetch debería usar ese token automáticamente.
-    */
+   
     sessionStorage.setItem(
       SESSION_KEY,
       JSON.stringify({
@@ -308,10 +247,7 @@ describe("auth.js - apiFetch()", () => {
   });
 
   test("debe conservar headers personalizados", async () => {
-    /*
-      Este test valida que apiFetch no elimine headers adicionales.
-      Es útil si en el futuro enviamos algún header extra.
-    */
+    
     sessionStorage.setItem(
       SESSION_KEY,
       JSON.stringify({

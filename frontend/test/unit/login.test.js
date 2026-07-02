@@ -1,34 +1,11 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  IMPORTANTE:
-
-  Como tu frontend usa "type": "module",
-  Jest trabaja con módulos ES.
-
-  En este caso no usamos jest.mock tradicional,
-  sino jest.unstable_mockModule, que es la forma correcta
-  de mockear módulos ES con Jest.
-
-  Vamos a mockear auth.js porque login.js importa esta función:
-
-  import { login as authLogin } from "./auth.js";
-
-  No queremos llamar al backend real.
-  Queremos simular respuestas controladas.
-*/
 const authLoginMock = jest.fn();
 
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   login: authLoginMock,
 }));
 
-/*
-  Importamos login.js después de definir el mock.
-
-  Si lo importáramos antes, login.js usaría el auth.js real.
-  Como lo importamos después, usará authLoginMock.
-*/
 const {
   LOGIN_MESSAGES,
   MIN_LOGIN_PASSWORD_LENGTH,
@@ -40,10 +17,7 @@ const {
   submitLoginForm,
 } = await import("../../src/lib/login.js");
 
-/*
-  Helper para crear datos válidos de login.
-  Lo usamos para no repetir el mismo objeto en cada prueba.
-*/
+
 function buildValidLoginForm(overrides = {}) {
   return {
     correo: "admin@biblioteca.com",
@@ -52,12 +26,7 @@ function buildValidLoginForm(overrides = {}) {
   };
 }
 
-/*
-  Helper para simular una respuesta exitosa de auth.js.
 
-  Esta respuesta imita lo que normalmente devuelve login()
-  cuando auth.js autentica correctamente al usuario.
-*/
 function buildAuthSuccessResponse(overrides = {}) {
   return {
     ok: true,
@@ -75,12 +44,7 @@ function buildAuthSuccessResponse(overrides = {}) {
   };
 }
 
-/*
-  beforeEach se ejecuta antes de cada test.
 
-  Limpia el mock para que una prueba no contamine a otra.
-  Esto es clave para que los tests sean independientes.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -234,10 +198,7 @@ describe("login.js - submitLoginForm()", () => {
     expect(result.type).toBe("validation");
     expect(result.message).toBe(LOGIN_MESSAGES.validation);
 
-    /*
-      Esta verificación es muy importante:
-      Si los campos están mal, NO se debe llamar al backend.
-    */
+  
     expect(authLoginMock).not.toHaveBeenCalled();
   });
 
@@ -251,12 +212,7 @@ describe("login.js - submitLoginForm()", () => {
 
     expect(result.ok).toBe(true);
 
-    /*
-      Validamos que authLogin reciba los datos ya normalizados:
-      - correo sin espacios
-      - correo en minúsculas
-      - password igual al ingresado
-    */
+   
     expect(authLoginMock).toHaveBeenCalledWith(
       "admin@biblioteca.com",
       "admin123",
@@ -353,13 +309,7 @@ describe("login.js - submitLoginForm()", () => {
   ])(
     "debe redirigir correctamente según el rol %s",
     async (role, dashboard) => {
-      /*
-        Este test valida que submitLoginForm respete el dashboard
-        que ya viene calculado desde auth.js.
-
-        No probamos aquí cómo se calcula el dashboard,
-        porque eso ya está cubierto en auth.test.js.
-      */
+   
       authLoginMock.mockResolvedValue(
         buildAuthSuccessResponse({
           user: {

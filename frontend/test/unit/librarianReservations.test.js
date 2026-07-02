@@ -1,43 +1,13 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  FASE BIBLIOTECARIO 2 - TEST UNITARIO DE RESERVAS Y SOLICITUDES
 
-  Este archivo prueba la lógica de librarianReservations.js.
-
-  No probamos HTML.
-  No probamos botones reales.
-  No llamamos al backend real.
-
-  Aquí validamos:
-  - normalización de reservas,
-  - separación entre reservas normales y solicitudes online,
-  - filtros por estado,
-  - reglas para cancelar/completar reservas,
-  - reglas para aceptar/rechazar solicitudes,
-  - creación de payload para préstamo,
-  - carga desde /reservations,
-  - cancelación con PUT /reservations/:id,
-  - aceptación con POST /loans + PUT /reservations/:id.
-*/
 
 const apiFetchMock = jest.fn();
 
-/*
-  Mockeamos auth.js porque librarianReservations.js usa apiFetch.
-
-  Esto evita llamar al backend real durante las pruebas.
-*/
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos después del mock.
-
-  Este orden es obligatorio cuando usamos ES Modules
-  con jest.unstable_mockModule.
-*/
 const {
   LIBRARIAN_RESERVATION_STATES,
   LIBRARIAN_RESERVATION_MESSAGES,
@@ -72,12 +42,7 @@ const {
   acceptLoanRequest,
 } = await import("../../src/lib/librarianReservations.js");
 
-/*
-  Simula una respuesta del backend.
 
-  Ejemplo:
-  createMockResponse([{ id: 1 }])
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -86,9 +51,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Usuario base asociado a una reserva.
-*/
+
 function buildUser(overrides = {}) {
   return {
     id: 7,
@@ -100,9 +63,6 @@ function buildUser(overrides = {}) {
   };
 }
 
-/*
-  Libro base asociado a una reserva.
-*/
 function buildBook(overrides = {}) {
   return {
     id: 10,
@@ -114,9 +74,7 @@ function buildBook(overrides = {}) {
   };
 }
 
-/*
-  Ejemplar base asociado a una solicitud online.
-*/
+
 function buildCopy(overrides = {}) {
   return {
     id: 20,
@@ -127,11 +85,7 @@ function buildCopy(overrides = {}) {
   };
 }
 
-/*
-  Reserva base para reutilizar en pruebas.
 
-  Por defecto está en estado pendiente.
-*/
 function buildReservation(overrides = {}) {
   return {
     id: 1,
@@ -150,12 +104,7 @@ function buildReservation(overrides = {}) {
   };
 }
 
-/*
-  Solicitud online base.
 
-  En nuestro flujo actual, una solicitud online es una reserva
-  con estado "disponible".
-*/
 function buildOnlineRequest(overrides = {}) {
   return buildReservation({
     estado: "disponible",
@@ -164,11 +113,7 @@ function buildOnlineRequest(overrides = {}) {
 }
 
 beforeEach(() => {
-  /*
-    Limpiamos los mocks antes de cada prueba.
-
-    Así evitamos que una prueba contamine a otra.
-  */
+  
   jest.clearAllMocks();
 });
 
@@ -509,14 +454,7 @@ describe("librarianReservations.js - reglas de reservas y solicitudes", () => {
   });
 
 test("canAcceptLoanRequest debe rechazar solicitud sin ejemplar", () => {
-  /*
-    Para simular una solicitud sin ejemplar, debemos quitar:
-    - ejemplar_id
-    - ejemplar.id
-
-    Si solo ponemos ejemplar_id: null, el módulo puede recuperar
-    el ID desde ejemplar.id, porque buildCopy() trae id: 20 por defecto.
-  */
+  
   const result = canAcceptLoanRequest(
     buildOnlineRequest({
       ejemplar_id: null,
@@ -947,10 +885,7 @@ describe("librarianReservations.js - acceptLoanRequest()", () => {
   });
 
 test("no debe llamar al backend si la solicitud no tiene ejemplar", async () => {
-  /*
-    Simulamos una solicitud realmente inválida:
-    sin ejemplar_id y sin ejemplar.id.
-  */
+ 
   const result = await acceptLoanRequest(
     buildOnlineRequest({
       id: 2,

@@ -1,28 +1,11 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  Como el proyecto usa "type": "module",
-  usamos jest.unstable_mockModule para mockear módulos ES.
-
-  catalog.js importa apiFetch desde auth.js.
-
-  En el test NO queremos llamar al backend real.
-  Queremos simular respuestas controladas.
-
-  Por eso mockeamos apiFetch.
-*/
 const apiFetchMock = jest.fn();
 
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos catalog.js después de crear el mock.
-
-  Si importamos catalog.js antes del mock,
-  usaría el apiFetch real y no el simulado.
-*/
 const {
   BACKEND_BASE,
   DEFAULT_BOOK_COVER,
@@ -39,15 +22,7 @@ const {
   loadCatalogFromApi,
 } = await import("../../src/lib/catalog.js");
 
-/*
-  Helper para simular una respuesta HTTP.
 
-  apiFetch normalmente devuelve un objeto Response.
-  En los tests creamos una versión falsa con:
-  - ok
-  - status
-  - json()
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -56,17 +31,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Datos base para las pruebas.
 
-  Creamos libros parecidos a los reales:
-  - titulo
-  - autor
-  - isbn
-  - categoria
-  - anio
-  - status calculado
-*/
 function buildBooks() {
   return [
     {
@@ -116,11 +81,7 @@ function buildBooks() {
   ];
 }
 
-/*
-  beforeEach limpia el mock antes de cada test.
 
-  Así cada prueba empieza limpia y no arrastra llamadas anteriores.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -303,10 +264,6 @@ describe("catalog.js - sortLatestBooks()", () => {
 
     const result = sortLatestBooks(books, 2);
 
-    /*
-      El libro 3 tiene fecha más reciente.
-      Luego viene el libro 1.
-    */
     expect(result.map((book) => book.id)).toEqual([3, 1]);
   });
 });
@@ -396,12 +353,7 @@ describe("catalog.js - filterCatalogBooks()", () => {
 
 describe("catalog.js - loadCatalogFromApi()", () => {
   test("debe cargar libros, ejemplares y libros populares desde apiFetch", async () => {
-    /*
-      Simulamos respuestas del backend según la ruta que recibe apiFetch.
-
-      Esto evita conectarse al backend real.
-      Es el punto clave del uso de Jest mock en este módulo.
-    */
+    
     apiFetchMock.mockImplementation((url) => {
       if (url === "/libros") {
         return Promise.resolve(

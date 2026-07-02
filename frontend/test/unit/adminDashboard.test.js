@@ -1,26 +1,12 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  adminDashboard.js importa apiFetch desde auth.js.
 
-  Para unit test NO queremos llamar al backend real.
-  Por eso mockeamos apiFetch.
-
-  Como el frontend usa "type": "module",
-  usamos jest.unstable_mockModule.
-*/
 const apiFetchMock = jest.fn();
 
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos adminDashboard.js después de declarar el mock.
-
-  Este orden es obligatorio:
-  si importamos antes, usaría el apiFetch real.
-*/
 const {
   ADMIN_DASHBOARD_MESSAGES,
   ADMIN_SUMMARY_DEFAULTS,
@@ -32,15 +18,7 @@ const {
   getAdminSummaryValue,
 } = await import("../../src/lib/adminDashboard.js");
 
-/*
-  Helper para simular una respuesta HTTP.
 
-  apiFetch normalmente devuelve un objeto Response.
-  En test creamos una respuesta falsa con:
-  - ok
-  - status
-  - json()
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -49,9 +27,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Datos de resumen similares a los que debería devolver el backend.
-*/
+
 function buildSummary(overrides = {}) {
   return {
     usuarios: 3,
@@ -64,11 +40,7 @@ function buildSummary(overrides = {}) {
   };
 }
 
-/*
-  beforeEach limpia el mock antes de cada prueba.
 
-  Así cada test empieza sin datos heredados del anterior.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });

@@ -1,46 +1,14 @@
 /// <reference types="cypress" />
 
-/*
-  E2E - Fase 6: Flujo administrador
 
-  Objetivo:
-  Validar el flujo principal del administrador en navegador real.
-
-  En esta fase no probamos funciones internas.
-  Eso ya se probó con Jest en:
-  - adminDashboard.test.js
-  - adminBooks.test.js
-  - adminCategories.test.js
-
-  Aquí probamos comportamiento real:
-  - login como administrador,
-  - carga del dashboard,
-  - navegación entre secciones,
-  - búsqueda básica,
-  - apertura de modales,
-  - cierre de sesión,
-  - protección de ruta.
-*/
 
 describe("Fase 6 - Flujo administrador", () => {
-  /*
-    Usuario administrador inicial del sistema.
-
-    Este usuario se crea desde el backend/seed inicial:
-    correo: admin@biblioteca.com
-    password: admin123
-  */
+ 
   const adminUser = {
     correo: "admin@biblioteca.com",
     password: "admin123",
   };
 
-  /*
-    Antes de cada prueba:
-    1. Visitamos login limpiando sesión antes de cargar.
-    2. Iniciamos sesión como administrador.
-    3. Validamos que llegue al dashboard admin.
-  */
   beforeEach(() => {
     cy.visit("/login", {
       onBeforeLoad(window) {
@@ -54,23 +22,13 @@ describe("Fase 6 - Flujo administrador", () => {
     cy.location("pathname").should("eq", "/admin/dashboard");
   });
 
-  /*
-    Helper para iniciar sesión desde la interfaz.
-
-    Usamos los selectores reales del login:
-    - #uid
-    - #password
-    - .login-submit
-  */
+  
   function loginAsAdmin() {
     cy.get("#uid").clear().type(adminUser.correo);
     cy.get("#password").clear().type(adminUser.password);
     cy.get(".login-submit").click();
   }
 
-  /*
-    Valida que la sesión del administrador exista en sessionStorage.
-  */
   function expectAdminSession() {
     cy.window().then((window) => {
       const rawSession = window.sessionStorage.getItem("biblioteca_session");
@@ -79,10 +37,6 @@ describe("Fase 6 - Flujo administrador", () => {
 
       const session = JSON.parse(rawSession);
 
-      /*
-        En el proyecto se ha manejado admin/administrador.
-        Por eso aceptamos cualquiera de los dos valores.
-      */
       expect(["admin", "administrador"]).to.include(session.role);
       expect(session.correo).to.eq(adminUser.correo);
       expect(session.dashboard).to.eq("/admin/dashboard");
@@ -90,9 +44,7 @@ describe("Fase 6 - Flujo administrador", () => {
   }
 
   it("debe cargar el dashboard del administrador", () => {
-    /*
-      El dashboard admin inicia en Resumen.
-    */
+    
     cy.get("#sec-resumen")
       .should("have.class", "is-active")
       .and("be.visible");
@@ -101,10 +53,6 @@ describe("Fase 6 - Flujo administrador", () => {
       .contains("Resumen general")
       .should("be.visible");
 
-    /*
-      El grid de estadísticas debe existir.
-      No exigimos cantidades exactas porque dependen de la base de datos.
-    */
     cy.get("#stats-grid").should("exist");
 
     expectAdminSession();
@@ -127,11 +75,7 @@ describe("Fase 6 - Flujo administrador", () => {
   it("debe permitir buscar libros", () => {
     cy.get('[data-nav="libros"]').click();
 
-    /*
-      Validamos que el buscador exista y permita escribir.
-
-      No exigimos resultados porque eso depende de los datos cargados.
-    */
+    
     cy.get('[data-search="libros"]')
       .should("be.visible")
       .clear()
@@ -146,24 +90,15 @@ describe("Fase 6 - Flujo administrador", () => {
 
     cy.get("#btn-nuevo-libro").click();
 
-    /*
-      Validamos que el modal se abra.
-    */
+   
     cy.get("#modal-overlay").should("have.class", "is-open");
 
     cy.get("#modal-title")
       .should("be.visible")
       .and("contain", "Nuevo Libro");
 
-    /*
-      Validamos que el formulario de libro exista.
-      No enviamos el formulario porque esta fase solo valida apertura del flujo.
-    */
     cy.get("#form-libro").should("exist");
 
-    /*
-      Cerramos el modal usando el botón X.
-    */
     cy.get("#modal-close").click();
 
     cy.get("#modal-overlay").should("not.have.class", "is-open");
@@ -186,9 +121,6 @@ describe("Fase 6 - Flujo administrador", () => {
   it("debe permitir buscar categorías", () => {
     cy.get('[data-nav="categorias"]').click();
 
-    /*
-      Validamos que el buscador de categorías exista y permita escribir.
-    */
     cy.get('[data-search="categorias"]')
       .should("be.visible")
       .clear()
@@ -299,20 +231,9 @@ describe("Fase 6 - Flujo administrador", () => {
   });
 });
 
-/*
-  E2E - Protección de rutas del administrador
-
-  Este bloque está separado porque NO debe usar el beforeEach
-  del flujo administrador.
-
-  En el flujo principal, beforeEach siempre inicia sesión.
-  Aquí queremos probar acceso sin sesión.
-*/
 describe("Fase 6 - Protección de rutas del administrador", () => {
   it("debe redirigir a login si intenta entrar al dashboard sin sesión", () => {
-    /*
-      Primero visitamos una ruta pública y limpiamos sesión.
-    */
+    
     cy.visit("/login", {
       onBeforeLoad(window) {
         window.sessionStorage.clear();
@@ -320,16 +241,10 @@ describe("Fase 6 - Protección de rutas del administrador", () => {
       },
     });
 
-    /*
-      Confirmamos que no exista sesión.
-    */
     cy.window().then((window) => {
       expect(window.sessionStorage.getItem("biblioteca_session")).to.be.null;
     });
 
-    /*
-      Intentamos entrar directamente al dashboard protegido.
-    */
     cy.visit("/admin/dashboard", {
       onBeforeLoad(window) {
         window.sessionStorage.clear();
@@ -337,12 +252,6 @@ describe("Fase 6 - Protección de rutas del administrador", () => {
       },
     });
 
-    /*
-      RoleGuard puede redirigir a:
-      /login
-      o
-      /login?next=%2F...
-    */
     cy.url().should("include", "/login");
   });
 });

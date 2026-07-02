@@ -1,47 +1,12 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  FASE BIBLIOTECARIO 3 - TEST UNITARIO DE CREACIÓN MANUAL DE PRÉSTAMOS
-
-  Este archivo prueba la lógica de librarianCreateLoan.js.
-
-  No probamos HTML.
-  No probamos modales reales.
-  No llamamos al backend real.
-
-  Aquí validamos:
-  - normalización de usuarios,
-  - normalización de libros,
-  - normalización de ejemplares,
-  - filtro de ejemplares disponibles,
-  - fechas por defecto,
-  - validación del formulario,
-  - construcción del payload,
-  - carga de usuarios desde /users,
-  - carga de libros desde /libros,
-  - carga de ejemplares desde /ejemplares/libro/:id,
-  - creación de préstamo con POST /loans,
-  - manejo de errores del backend,
-  - manejo de errores de conexión.
-*/
 
 const apiFetchMock = jest.fn();
 
-/*
-  Mockeamos auth.js porque librarianCreateLoan.js usa apiFetch.
-
-  Esto evita que el test llame al backend real.
-*/
 jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   apiFetch: apiFetchMock,
 }));
 
-/*
-  Importamos después del mock.
-
-  Este orden es obligatorio cuando usamos ES Modules
-  con jest.unstable_mockModule.
-*/
 const {
   LIBRARIAN_CREATE_LOAN_MESSAGES,
   toSafeText,
@@ -64,12 +29,7 @@ const {
   createManualLoan,
 } = await import("../../src/lib/librarianCreateLoan.js");
 
-/*
-  Simula una respuesta del backend.
 
-  Ejemplo:
-  createMockResponse([{ id: 1 }])
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -78,9 +38,7 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Usuario base para el formulario de préstamo.
-*/
+
 function buildUser(overrides = {}) {
   return {
     id: 7,
@@ -93,9 +51,7 @@ function buildUser(overrides = {}) {
   };
 }
 
-/*
-  Libro base para el formulario de préstamo.
-*/
+
 function buildBook(overrides = {}) {
   return {
     id: 10,
@@ -106,11 +62,7 @@ function buildBook(overrides = {}) {
   };
 }
 
-/*
-  Ejemplar base para el formulario de préstamo.
 
-  Por defecto está disponible.
-*/
 function buildCopy(overrides = {}) {
   return {
     id: 20,
@@ -121,9 +73,6 @@ function buildCopy(overrides = {}) {
   };
 }
 
-/*
-  Datos base del formulario para crear préstamo.
-*/
 function buildLoanFormData(overrides = {}) {
   return {
     usuario_id: 7,
@@ -137,11 +86,7 @@ function buildLoanFormData(overrides = {}) {
 }
 
 beforeEach(() => {
-  /*
-    Limpiamos los mocks antes de cada prueba.
-
-    Así evitamos que una prueba contamine a otra.
-  */
+  
   jest.clearAllMocks();
 });
 

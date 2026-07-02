@@ -1,19 +1,5 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  Usamos Jest mock con módulos ES.
-
-  landing.js importa funciones desde catalog.js:
-  - getBookImageUrl
-  - sortLatestBooks
-  - API_BASE
-  - DEFAULT_BOOK_COVER
-
-  Para este unit test, no queremos probar catalog.js otra vez.
-  Eso ya está cubierto en catalog.test.js.
-
-  Aquí queremos probar que landing.js use correctamente esas funciones.
-*/
 const getBookImageUrlMock = jest.fn();
 const sortLatestBooksMock = jest.fn();
 
@@ -21,12 +7,7 @@ const MOCK_API_BASE = "http://localhost:3000/api";
 const MOCK_DEFAULT_BOOK_COVER =
   "https://placehold.co/600x800/e8e8ea/000666?text=Biblioteca+XYZ";
 
-/*
-  Este mock reemplaza catalog.js durante la prueba.
 
-  Así, cuando landing.js importe desde catalog.js,
-  recibirá estas funciones simuladas.
-*/
 jest.unstable_mockModule("../../src/lib/catalog.js", () => ({
   API_BASE: MOCK_API_BASE,
   DEFAULT_BOOK_COVER: MOCK_DEFAULT_BOOK_COVER,
@@ -34,12 +15,6 @@ jest.unstable_mockModule("../../src/lib/catalog.js", () => ({
   sortLatestBooks: sortLatestBooksMock,
 }));
 
-/*
-  Importamos landing.js después de declarar el mock.
-
-  Este orden es obligatorio:
-  si importamos landing.js antes, usaría catalog.js real.
-*/
 const {
   LANDING_MESSAGES,
   DEFAULT_ACQUISITIONS_LIMIT,
@@ -50,11 +25,7 @@ const {
   hasAcquisitions,
 } = await import("../../src/lib/landing.js");
 
-/*
-  Helper para crear libros de prueba.
 
-  Simulan los datos que normalmente devuelve el backend.
-*/
 function buildBooks() {
   return [
     {
@@ -84,15 +55,6 @@ function buildBooks() {
   ];
 }
 
-/*
-  Helper para simular una respuesta HTTP.
-
-  fetch normalmente devuelve un objeto Response.
-  Para el test fabricamos uno con:
-  - ok
-  - status
-  - json()
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -101,30 +63,14 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  beforeEach limpia los mocks antes de cada prueba.
-
-  También definimos cómo deben comportarse por defecto.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 
-  /*
-    Simulamos que getBookImageUrl convierte el valor recibido
-    en una URL de imagen controlada.
-
-    Ejemplo:
-    frontend.jpg
-    → mock-image:frontend.jpg
-  */
+  
   getBookImageUrlMock.mockImplementation((value) =>
     value ? `mock-image:${value}` : MOCK_DEFAULT_BOOK_COVER,
   );
 
-  /*
-    Simulamos el comportamiento real de sortLatestBooks:
-    ordena por createdAt descendente y limita resultados.
-  */
   sortLatestBooksMock.mockImplementation((books = [], limit = 4) =>
     [...books]
       .sort((a, b) => {
@@ -172,10 +118,7 @@ describe("landing.js - normalizeLandingBook()", () => {
       createdAt: "2026-05-12T10:00:00.000Z",
     });
 
-    /*
-      Validamos que landing.js esté usando getBookImageUrl()
-      desde catalog.js.
-    */
+ 
     expect(getBookImageUrlMock).toHaveBeenCalledWith("astro.jpg");
   });
 
@@ -196,17 +139,10 @@ describe("landing.js - prepareLatestAcquisitions()", () => {
 
     const result = prepareLatestAcquisitions(books, 2);
 
-    /*
-      Por fecha createdAt:
-      libro 3 es el más nuevo,
-      luego libro 1.
-    */
+   
     expect(result.map((book) => book.id)).toEqual([3, 1]);
 
-    /*
-      Validamos que se haya usado sortLatestBooks(),
-      que viene desde catalog.js.
-    */
+   
     expect(sortLatestBooksMock).toHaveBeenCalledWith(books, 2);
   });
 
@@ -239,17 +175,13 @@ describe("landing.js - loadLatestAcquisitionsFromApi()", () => {
       fetcher: fetcherMock,
     });
 
-    /*
-      Validamos que se llame al endpoint correcto.
-    */
+    
     expect(fetcherMock).toHaveBeenCalledWith(`${MOCK_API_BASE}/libros`);
 
     expect(result.ok).toBe(true);
     expect(result.message).toBe("");
 
-    /*
-      El resultado debe venir ordenado y normalizado.
-    */
+   
     expect(result.books.map((book) => book.id)).toEqual([3, 1]);
     expect(result.books[0]).toMatchObject({
       id: 3,

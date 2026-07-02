@@ -1,16 +1,6 @@
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 
-/*
-  Como el frontend usa "type": "module",
-  usamos jest.unstable_mockModule para mockear módulos ES.
 
-  bookDetail.js importa desde auth.js:
-  - apiFetch
-  - getSession
-
-  No queremos llamar al backend real ni leer una sesión real.
-  Por eso creamos mocks controlados.
-*/
 const apiFetchMock = jest.fn();
 const getSessionMock = jest.fn();
 
@@ -19,12 +9,7 @@ jest.unstable_mockModule("../../src/lib/auth.js", () => ({
   getSession: getSessionMock,
 }));
 
-/*
-  Importamos bookDetail.js después de declarar el mock.
 
-  Este orden es clave:
-  Si importamos bookDetail.js antes del mock, usaría auth.js real.
-*/
 const {
   BOOK_DETAIL_MESSAGES,
   normalizeBookId,
@@ -41,15 +26,7 @@ const {
   requestBookCopy,
 } = await import("../../src/lib/bookDetail.js");
 
-/*
-  Helper para simular una respuesta HTTP.
 
-  apiFetch normalmente devuelve un objeto Response.
-  En test creamos una respuesta falsa con:
-  - ok
-  - status
-  - json()
-*/
 function createMockResponse(body, ok = true, status = 200) {
   return {
     ok,
@@ -58,9 +35,6 @@ function createMockResponse(body, ok = true, status = 200) {
   };
 }
 
-/*
-  Libro de prueba parecido al que devuelve tu backend.
-*/
 function buildBook(overrides = {}) {
   return {
     id: 1,
@@ -78,9 +52,6 @@ function buildBook(overrides = {}) {
   };
 }
 
-/*
-  Ejemplares de prueba.
-*/
 function buildCopies() {
   return [
     {
@@ -99,9 +70,7 @@ function buildCopies() {
   ];
 }
 
-/*
-  Sesión de estudiante.
-*/
+
 function buildStudentSession() {
   return {
     id: 7,
@@ -112,11 +81,6 @@ function buildStudentSession() {
   };
 }
 
-/*
-  beforeEach limpia los mocks antes de cada prueba.
-
-  Así cada test empieza limpio.
-*/
 beforeEach(() => {
   jest.clearAllMocks();
 });
@@ -318,10 +282,7 @@ describe("bookDetail.js - buildBookDetailViewModel()", () => {
 
 describe("bookDetail.js - loadBookDetailFromApi()", () => {
   test("debe cargar libro y ejemplares desde el backend mockeado", async () => {
-    /*
-      Simulamos que apiFetch responde diferente según la ruta.
-      Así probamos el flujo sin usar backend real.
-    */
+   
     apiFetchMock.mockImplementation((url) => {
       if (url === "/libros/1") {
         return Promise.resolve(createMockResponse(buildBook()));
@@ -350,9 +311,7 @@ describe("bookDetail.js - loadBookDetailFromApi()", () => {
       BOOK_DETAIL_MESSAGES.missingId,
     );
 
-    /*
-      Si el id es inválido, no debe llamar al backend.
-    */
+    
     expect(apiFetchMock).not.toHaveBeenCalled();
   });
 
@@ -411,9 +370,7 @@ describe("bookDetail.js - requestBookCopy()", () => {
       redirectTo: "/login?intent=loan&next=%2Fcatalogo%2Fdetalle%3Fid%3D1",
     });
 
-    /*
-      Si no hay sesión, no debe intentar crear reserva.
-    */
+    
     expect(apiFetchMock).not.toHaveBeenCalled();
   });
 
@@ -525,10 +482,7 @@ describe("bookDetail.js - requestBookCopy()", () => {
   });
 
   test("debe permitir pasar una sesión directamente sin usar getSession", async () => {
-    /*
-      Este caso es útil porque a veces la pantalla ya tiene la sesión cargada
-      y no necesita llamar nuevamente a getSession().
-    */
+    
     apiFetchMock.mockResolvedValue(
       createMockResponse({
         message: "Solicitud enviada correctamente.",
@@ -543,9 +497,7 @@ describe("bookDetail.js - requestBookCopy()", () => {
 
     expect(result.ok).toBe(true);
 
-    /*
-      Como pasamos session manualmente, getSession no debería llamarse.
-    */
+    
     expect(getSessionMock).not.toHaveBeenCalled();
   });
 });
